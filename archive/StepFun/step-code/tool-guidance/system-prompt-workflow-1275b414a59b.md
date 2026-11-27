@@ -1,0 +1,1 @@
+Use workflow only when the user has opted in (see # Workflow orchestration). It fits broad audits, migrations, multi-way parallel review, and spec-driven convergence via iterate(). For a single delegated task, once delegation is authorized, prefer subagent; for calendar or wall-clock deferral prefer cron_create.

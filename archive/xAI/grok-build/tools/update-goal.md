@@ -1,0 +1,1 @@
+Report progress on the active goal. Use the parameters to log a status message, mark the goal completed, or flag that you're blocked.

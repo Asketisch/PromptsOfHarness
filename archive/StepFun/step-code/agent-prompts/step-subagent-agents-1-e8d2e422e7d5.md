@@ -1,0 +1,1 @@
+Implementation and edits; full tool access, including file writes

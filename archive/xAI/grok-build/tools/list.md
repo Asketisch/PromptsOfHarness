@@ -1,0 +1,1 @@
+List all active scheduled tasks with their IDs, prompts, intervals, and next fire times.

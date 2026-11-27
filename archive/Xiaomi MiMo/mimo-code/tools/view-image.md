@@ -1,0 +1,21 @@
+## 模板：`view-image.txt`
+
+View a local image file from the filesystem when visual inspection is needed. Use this for images already available on disk.
+
+Usage:
+- The `path` parameter identifies the image file to view.
+- Supported image formats are JPEG, PNG, GIF, and WebP.
+- The detail parameter defaults to `high`; use `original` to request the original image detail when the provider supports it.
+- You may issue several view-image calls in one step for independent images.
+
+---
+
+## 参数及其他工具说明
+
+## 参数描述 1
+
+Path to a local image file.
+
+## 参数描述 2
+
+Image detail level. Defaults to `high`; use `original` to preserve exact resolution.

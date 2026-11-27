@@ -1,0 +1,1 @@
+Use run_command for non-interactive tests, builds, formatters, and git commands. Keep scope minimal, use its cwd parameter for another directory, and treat truncated output as incomplete. For long-running processes such as dev servers, set run_in_background:true — it returns a pid and a log path; read the log to confirm readiness and kill the pid to stop.

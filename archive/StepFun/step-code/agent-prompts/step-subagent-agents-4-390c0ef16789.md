@@ -1,0 +1,1 @@
+Read-only analysis producing an implementation plan; can run commands

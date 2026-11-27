@@ -1,0 +1,1 @@
+Ask the user one or more questions to gather preferences, clarify requirements, or make decisions.

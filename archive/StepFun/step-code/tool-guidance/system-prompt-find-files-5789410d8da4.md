@@ -1,0 +1,1 @@
+Use find_files for glob searches and prefer it over recursive shell find or ls.

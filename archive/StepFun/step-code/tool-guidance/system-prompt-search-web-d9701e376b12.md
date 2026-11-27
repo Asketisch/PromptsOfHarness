@@ -1,0 +1,1 @@
+Use search_web for current or external information; when it informs the answer, cite relevant URLs in a final Sources: section.

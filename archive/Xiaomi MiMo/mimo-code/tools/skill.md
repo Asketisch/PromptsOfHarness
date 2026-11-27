@@ -1,0 +1,15 @@
+## 模板：`skill.txt`
+
+Load a specialized skill when the task at hand matches one of the skills in this conversation's skill catalog reminders (the most recent catalog state wins).
+
+Use this tool to inject the skill's instructions and resources into current conversation. The output may contain detailed workflow guidance as well as references to scripts, files, etc in the same directory as the skill.
+
+The skill name must match a skill in the current catalog.
+
+---
+
+## 参数及其他工具说明
+
+## 参数描述 1
+
+The name of the skill from available_skills

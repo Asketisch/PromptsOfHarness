@@ -1,0 +1,1 @@
+Read the current session goal, including the id and revision that update_goal requires.

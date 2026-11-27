@@ -1,0 +1,1 @@
+Returns the content of Gemini CLI internal documentation files. If no path is provided, returns a list of all available documentation paths.
