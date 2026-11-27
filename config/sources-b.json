@@ -1,0 +1,536 @@
+[
+  {
+    "id": "qwen-code",
+    "vendor": "Qwen",
+    "repo": "https://github.com/QwenLM/qwen-code",
+    "local": "qwen-code",
+    "kind": "official",
+    "license": "Apache-2.0",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/core/src/core/prompts.ts"
+        ],
+        "required": true,
+        "description": "Base system text, model-specific tool-call examples, compression, planning and other prompt variants.",
+        "classification": "source-template"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/core/src/core/prompt-context-order.ts",
+          "packages/core/src/core/agent-loop.ts",
+          "packages/core/src/managed-runtime/managed-prompt-admission.ts",
+          "packages/core/src/prompts/prompt-registry.ts",
+          "packages/core/src/goals/goal-continuation-prompt.ts",
+          "packages/core/src/agents/team/promptAddendum.ts"
+        ],
+        "required": true,
+        "description": "System context ordering, managed admission, provider prompt registration and goal and team overlays.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "packages/core/src/tools/advisor.ts",
+          "packages/core/src/tools/agent/agent.ts",
+          "packages/core/src/tools/askUserQuestion.ts",
+          "packages/core/src/tools/autofix-pr.ts",
+          "packages/core/src/tools/code-mode.ts",
+          "packages/core/src/tools/create-sub-session.ts",
+          "packages/core/src/tools/cron-create.ts",
+          "packages/core/src/tools/cron-delete.ts",
+          "packages/core/src/tools/cron-list.ts",
+          "packages/core/src/tools/display-image.ts",
+          "packages/core/src/tools/edit.ts",
+          "packages/core/src/tools/enter-worktree.ts",
+          "packages/core/src/tools/enterPlanMode.ts",
+          "packages/core/src/tools/exec.ts",
+          "packages/core/src/tools/exit-worktree.ts",
+          "packages/core/src/tools/exitPlanMode.ts",
+          "packages/core/src/tools/glob-search.ts",
+          "packages/core/src/tools/glob.ts",
+          "packages/core/src/tools/grep.ts",
+          "packages/core/src/tools/image-gen.ts",
+          "packages/core/src/tools/list-agents.ts",
+          "packages/core/src/tools/loop-wakeup.ts",
+          "packages/core/src/tools/ls.ts",
+          "packages/core/src/tools/lsp.ts",
+          "packages/core/src/tools/manage-memory.ts",
+          "packages/core/src/tools/mcp-tool.ts",
+          "packages/core/src/tools/monitor.ts",
+          "packages/core/src/tools/notebook-edit.ts",
+          "packages/core/src/tools/read-file.ts",
+          "packages/core/src/tools/read-mcp-resource.ts",
+          "packages/core/src/tools/readManyFiles.ts",
+          "packages/core/src/tools/record-artifact.ts",
+          "packages/core/src/tools/record-source.ts",
+          "packages/core/src/tools/report-findings.ts",
+          "packages/core/src/tools/request-shutdown.ts",
+          "packages/core/src/tools/ripGrep.ts",
+          "packages/core/src/tools/search-memory.ts",
+          "packages/core/src/tools/send-message.ts",
+          "packages/core/src/tools/shell.ts",
+          "packages/core/src/tools/skill.ts",
+          "packages/core/src/tools/task-create.ts",
+          "packages/core/src/tools/task-list.ts",
+          "packages/core/src/tools/task-stop.ts",
+          "packages/core/src/tools/task-update.ts",
+          "packages/core/src/tools/team-create.ts",
+          "packages/core/src/tools/team-delete.ts",
+          "packages/core/src/tools/team-plan-approval.ts",
+          "packages/core/src/tools/todoWrite.ts",
+          "packages/core/src/tools/tool-call.ts",
+          "packages/core/src/tools/tool-names.ts",
+          "packages/core/src/tools/tool-registry.ts",
+          "packages/core/src/tools/tool-search.ts",
+          "packages/core/src/tools/tools.ts",
+          "packages/core/src/tools/web-fetch.ts",
+          "packages/core/src/tools/web-search-dashscope.ts",
+          "packages/core/src/tools/web-search-subscription.ts",
+          "packages/core/src/tools/web-search.ts",
+          "packages/core/src/tools/workflow/workflow.ts",
+          "packages/core/src/tools/write-file.ts",
+          "packages/core/src/tools/zoom-image.ts",
+          "packages/core/src/tools/artifact/artifact-tool.ts"
+        ],
+        "required": true,
+        "description": "Native tool names, declaration helpers, registry and source definitions, including per-tool runtime filtering.",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "packages/core/src/config/config.ts"
+        ],
+        "required": true,
+        "description": "Capability-, mode- and feature-dependent tool registration.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/core/src/skills/bundled/**/*"
+        ],
+        "required": true,
+        "description": "Bundled skill entries and their co-located references, scripts and resources.",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "scripts/copy_bundle_assets.js",
+          "packages/core/src/skills/skill-manager.ts",
+          "packages/core/src/skills/skill-load.ts",
+          "packages/core/src/skills/skill-activation.ts"
+        ],
+        "required": true,
+        "description": "Bundled asset packaging and skill discovery and activation.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "models",
+        "patterns": [
+          "packages/core/src/core/prompts.ts",
+          "packages/core/src/core/openaiResponsesContentGenerator/prompt-caching.ts",
+          "packages/core/src/config/*model*.ts",
+          "packages/core/src/models/**/*.ts"
+        ],
+        "required": true,
+        "description": "Model/provider configuration and model-facing tool example selection in the system source.",
+        "classification": "model-metadata"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "packages/core/src/core/__snapshots__/prompts.test.ts.snap",
+          "packages/core/src/core/prompts.test.ts"
+        ],
+        "required": true,
+        "description": "Upstream tests and snapshots that fix the rendered prompt under declared test settings.",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE",
+          "packages/browser-use/NOTICE",
+          "packages/cua-driver/typescript/NOTICE.md"
+        ],
+        "required": true,
+        "description": "Upstream license and tracked notices relevant to bundled browser tooling.",
+        "classification": "legal"
+      }
+    ],
+    "candidate_roots": [
+      "packages/core/src/core",
+      "packages/core/src/tools",
+      "packages/core/src/config",
+      "packages/core/src/skills/bundled"
+    ],
+    "notes": [
+      "Model-sensitive direct tool-call examples branch for Qwen Coder, Qwen VL and Gemma 4. QWEN_CODE_TOOL_CALL_STYLE can override selection. CodeModeOnly uses its own examples.",
+      "Interactive, headless and ACP modes, user context files, style, tool surface and QWEN_SYSTEM_MD can alter the rendered prompt. An upstream snapshot records its test settings.",
+      "Project development skills under .qwen/skills and SDK fixture skills have different provenance from bundled runtime skills."
+    ]
+  },
+  {
+    "id": "deepseek-harness",
+    "vendor": "DeepSeek",
+    "repo": "https://github.com/deepseek-ai/deepseek-harness",
+    "local": "deepseek-harness",
+    "kind": "official",
+    "license": "MIT",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/core/system-prompt/src/*.ts",
+          "packages/core/tools/src/index.ts",
+          "packages/preset/persona/src/index.ts",
+          "packages/context/*/src/index.ts",
+          "packages/plan/plan-mode/src/index.ts",
+          "packages/goal/goal-round-driver/src/prompt.ts",
+          "packages/subagent/subagent/src/child-agent.ts",
+          "packages/subagent/subagent/src/structured.ts"
+        ],
+        "required": true,
+        "description": "Ordered prompt section assembly and scoped admission plus persona, tool, context, coordinator and mode contributions.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/bundle/base/cordis.patch.yml",
+          "packages/bundle/web-app/cordis.patch.yml",
+          "packages/bundle/headless/cordis.patch.yml",
+          "packages/bundle/acp-app/cordis.patch.yml",
+          "packages/bundle/sdk-app/cordis.patch.yml",
+          "packages/bundle/sdk-minimal/cordis.patch.yml"
+        ],
+        "required": true,
+        "description": "Base runtime configuration and deployment profiles containing persona and tool composition.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "packages/*/tool-*/src/*.ts"
+        ],
+        "required": true,
+        "description": "Plugin tool descriptions, schemas and per-tool prompt contributors.",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/preset/agent-preset/skills/**/*",
+          "packages/connector/*/skills/**/*",
+          "packages/skill/skill-office/assets/office/**/*",
+          "packages/sandbox/sandbox-windows-acl/assets/diagnose-windows-sandbox-acl/**/*"
+        ],
+        "required": true,
+        "description": "Packaged skill entries and accompanying per-skill references, templates and scripts.",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/skill/tool-skill/src/*.ts",
+          "packages/api/session-controller/src/skill-catalog.ts",
+          "packages/connector/*/src/skills.ts"
+        ],
+        "required": true,
+        "description": "Skill load tool, catalog and connector-specific skill wiring.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "models",
+        "patterns": [
+          "packages/llm/llm-deepseek/src/models.ts",
+          "packages/llm/llm-deepseek/src/model-info.ts",
+          "packages/llm/llm-deepseek/src/listed-catalog.ts",
+          "packages/llm/llm-deepseek/src/config.ts",
+          "packages/llm/llm-deepseek/src/defaults.ts",
+          "packages/llm/llm-deepseek/src/serialize.ts"
+        ],
+        "required": true,
+        "description": "DeepSeek model catalog, negotiated capabilities and model protocol serialization.",
+        "classification": "model-metadata"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "snapshots/session/*/system-prompt.expected.md"
+        ],
+        "required": true,
+        "description": "Upstream rendered system prompt expectations for named scenario replays.",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE",
+          "THIRD_PARTY_NOTICES.md"
+        ],
+        "required": true,
+        "description": "Upstream license and third-party notices.",
+        "classification": "legal"
+      }
+    ],
+    "candidate_roots": [
+      "packages/core/system-prompt",
+      "packages/bundle",
+      "packages/skill",
+      "packages/connector",
+      "packages/preset",
+      "packages/llm/llm-deepseek",
+      "snapshots/session"
+    ],
+    "notes": [
+      "DeepSeek-V4.1-Flash and DeepSeek-V4-Pro are catalog entries. Deployment personas may interpolate the active model name. The model catalog supplies no independent full prompt text.",
+      "Live system sections and tool schemas are registered by scoped plugins and can change per step. Ordered snapshot expectations are scenario-level evidence.",
+      "Connector and office skills are activated according to the selected plugin profile. Files under .agents/skills and snapshot workspace fixtures are project or test material."
+    ]
+  },
+  {
+    "id": "grok-build",
+    "vendor": "xAI",
+    "repo": "https://github.com/xai-org/grok-build",
+    "local": "grok-build",
+    "kind": "official",
+    "license": "Apache-2.0",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "crates/codegen/xai-grok-agent/templates/*.md",
+          "crates/codegen/xai-grok-shell/src/session/templates/*.md",
+          "crates/common/xai-grok-compaction/src/templates/*.txt",
+          "crates/common/xai-grok-compaction/src/code_compaction/templates/*.txt",
+          "crates/codegen/xai-grok-workspace/templates/*.md"
+        ],
+        "required": true,
+        "description": "Plaintext base, Codex apply-patch override and subagent templates, plus goal and compaction prompt assets.",
+        "classification": "source-template"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "crates/codegen/xai-grok-agent/src/prompt/context.rs",
+          "crates/codegen/xai-grok-agent/src/prompt/template.rs",
+          "crates/codegen/xai-grok-agent/src/prompt/user_message.rs",
+          "crates/codegen/xai-grok-agent/src/prompt/subagent_prompts.rs",
+          "crates/codegen/xai-grok-agent/src/prompt/browser_verification.rs",
+          "SOURCE_REV"
+        ],
+        "required": true,
+        "description": "Prompt template rendering, context and user-message layers, compact prompt, subagent selection and upstream source revision marker.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "crates/codegen/xai-grok-tools/src/implementations/grok_build/*.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/grok_build/*/mod.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/grok_build/*/types.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/grok_build/*/versions/*.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/grok_build_concise/*.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/grok_build_hashline/*.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/grok_build_hashline/*/mod.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/opencode/*/mod.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/*/mod.rs",
+          "crates/codegen/xai-grok-tools/src/types/definition.rs",
+          "crates/codegen/xai-grok-tools/src/types/template_renderer.rs",
+          "crates/common/xai-tool-types/src/*.rs"
+        ],
+        "required": true,
+        "description": "Grok Build and alternate toolset definitions, model-facing tool types and schema rendering.",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "crates/codegen/xai-grok-agent/src/tool_list.rs",
+          "crates/codegen/xai-grok-agent/src/builder.rs",
+          "crates/codegen/xai-grok-shell/src/tools/config.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/mod.rs"
+        ],
+        "required": true,
+        "description": "Advertised tool visibility, registry construction and toolset selection.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "crates/codegen/xai-grok-agent/src/prompt/skills.rs",
+          "crates/codegen/xai-grok-tools/src/implementations/skills/*.rs",
+          "crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md"
+        ],
+        "required": true,
+        "description": "Skill discovery, scopes, local and plugin registration and pager usage documentation.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "**/SKILL.md"
+        ],
+        "required": false,
+        "description": "Tracked standalone skill entries if a later upstream revision provides them.",
+        "classification": "skill-content"
+      },
+      {
+        "category": "models",
+        "patterns": [
+          "crates/codegen/xai-grok-shell/src/cli_models.rs",
+          "crates/codegen/xai-grok-pager/src/models.rs",
+          "crates/codegen/xai-grok-shell/src/agent/handlers/models.rs"
+        ],
+        "required": true,
+        "description": "CLI model listing, provider selection and the dynamically advertised catalog.",
+        "classification": "model-metadata"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "crates/codegen/xai-grok-agent/src/tool_list_tests.rs"
+        ],
+        "required": true,
+        "description": "Upstream tool visibility expectations. Prompt rendering expectations are embedded in context.rs and template.rs.",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE",
+          "THIRD-PARTY-NOTICES",
+          "crates/codegen/xai-grok-tools/THIRD_PARTY_NOTICES.md"
+        ],
+        "required": true,
+        "description": "Upstream copyright, license and third-party notices.",
+        "classification": "legal"
+      }
+    ],
+    "candidate_roots": [
+      "crates/codegen/xai-grok-agent",
+      "crates/codegen/xai-grok-tools",
+      "crates/codegen/xai-grok-shell",
+      "crates/common/xai-grok-compaction"
+    ],
+    "notes": [
+      "SOURCE_REV records the upstream source revision associated with this checkout. The extractor records the actual checkout commit separately.",
+      "The source templates are MiniJinja inputs. The source test verifies their equality with the obfuscated runtime copy. Template and toolset selection depend on feature, configuration, mode and audience.",
+      "This revision has no tracked SKILL.md. The loader discovers worktree, user, configured and plugin sources and supports compatible skill directories."
+    ]
+  },
+  {
+    "id": "mimo-code",
+    "vendor": "Xiaomi MiMo",
+    "repo": "https://github.com/XiaomiMiMo/MiMo-Code",
+    "local": "MiMo-Code",
+    "kind": "official",
+    "license": "MIT",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/cli/src/session/prompt/*.txt",
+          "packages/cli/src/agent/prompt/*.txt"
+        ],
+        "required": true,
+        "description": "Default and Codex harness system prompts, mode switch and step prompts, agent roles and auxiliary prompts.",
+        "classification": "source-template"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/cli/src/session/system.ts",
+          "packages/cli/src/session/prompt.ts",
+          "packages/cli/src/session/llm.ts"
+        ],
+        "required": true,
+        "description": "Prompt selection, environment and skill catalog composition, session injection and LLM request assembly.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "packages/cli/src/tool/*.txt",
+          "packages/cli/src/tool/*.ts",
+          "packages/cli/src/tool/websearch/*.ts",
+          "packages/cli/src/tool/websearch/*.txt"
+        ],
+        "required": true,
+        "description": "Tool descriptions, parameter schemas and visibility rules including the exec gateway.",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/cli/src/skill/builtin/.bundle/**/*"
+        ],
+        "required": true,
+        "description": "Bundled hidden skill directories, nested workflows, references and supporting assets.",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/cli/src/skill/*.ts",
+          "packages/cli/src/skill/builtin/*.ts",
+          "packages/cli/src/config/skills.ts"
+        ],
+        "required": true,
+        "description": "Discovery, configuration, bundling and activation of skills.",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "models",
+        "patterns": [
+          "packages/cli/src/provider/models.ts",
+          "packages/cli/src/provider/provider.ts",
+          "packages/cli/src/tool/gpt.ts",
+          "packages/cli/src/session/system.ts"
+        ],
+        "required": true,
+        "description": "Provider and model catalog, capability-derived environment and Codex harness selection.",
+        "classification": "model-metadata"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "packages/cli/test/session/llm-system-prompt.test.ts",
+          "packages/cli/test/session/skill-catalog.test.ts"
+        ],
+        "required": true,
+        "description": "Upstream prompt assembly and skill catalog behavior tests.",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE",
+          "USE_RESTRICTIONS.md",
+          "packages/cli/src/skill/builtin/.bundle/playwright/NOTICE.txt"
+        ],
+        "required": true,
+        "description": "Upstream MIT license, use restrictions and bundled Playwright notice.",
+        "classification": "legal"
+      }
+    ],
+    "candidate_roots": [
+      "packages/cli/src/session",
+      "packages/cli/src/agent/prompt",
+      "packages/cli/src/tool",
+      "packages/cli/src/skill",
+      "packages/cli/src/provider"
+    ],
+    "notes": [
+      "The main prompt defaults to the same template across models. Explicit Codex harness mode supplies a different template and tool surface. Dynamic environment and vision guidance depend on runtime capabilities.",
+      "The hidden .bundle directory is tracked and includes nested workflows. Repository engineering skills under .agents/skills have separate provenance.",
+      "The upstream MIT notice and the separate use restrictions are both part of the source record."
+    ]
+  }
+]

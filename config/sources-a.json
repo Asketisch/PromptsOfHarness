@@ -1,0 +1,516 @@
+[
+  {
+    "id": "codex",
+    "vendor": "OpenAI",
+    "repo": "https://github.com/openai/codex",
+    "local": "codex",
+    "kind": "official",
+    "license": "Apache-2.0",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "codex-rs/protocol/src/prompts/base_instructions/default.md",
+          "codex-rs/models-manager/prompt.md",
+          "codex-rs/core/*prompt.md"
+        ],
+        "required": true,
+        "description": "协议默认指令、模型管理器备用指令及仓库保留的模型模板。",
+        "classification": "source-template"
+      },
+      {
+        "category": "models",
+        "patterns": [
+          "codex-rs/models-manager/models.json"
+        ],
+        "required": true,
+        "description": "内嵌模型目录及模型相关指令模板和能力元数据。",
+        "classification": "model-metadata"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "codex-rs/models-manager/src/lib.rs",
+          "codex-rs/models-manager/src/model_info.rs",
+          "codex-rs/models-manager/src/manager.rs",
+          "codex-rs/core/src/session/mod.rs",
+          "codex-rs/core/src/session/turn.rs"
+        ],
+        "required": true,
+        "description": "模型与配置决策、会话上下文和发送前组装。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "codex-rs/prompts/templates/permissions/sandbox_mode/*.md",
+          "codex-rs/prompts/templates/permissions/approval_policy/*.md",
+          "codex-rs/prompts/templates/review/rubric.md",
+          "codex-rs/prompts/templates/compact/*.md",
+          "codex-rs/core/templates/collab/experimental_prompt.md",
+          "codex-rs/prompts/templates/guardian/*.md",
+          "codex-rs/prompts/templates/permissions/approved_prefixes.md",
+          "codex-rs/prompts/templates/persistent_mode.md",
+          "codex-rs/prompts/templates/realtime/*.md",
+          "codex-rs/prompts/templates/review/*.xml"
+        ],
+        "required": true,
+        "description": "权限、守护审查、实时会话、持久模式、协作、审查退出与压缩场景使用的运行时模板。",
+        "classification": "source-template"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "codex-rs/core/src/tools/spec_plan.rs",
+          "codex-rs/core/src/tools/registry.rs",
+          "codex-rs/core/src/tools/handlers/*_spec.rs",
+          "codex-rs/tools/src/tool_spec.rs",
+          "codex-rs/tools/src/tool_config.rs",
+          "codex-rs/tools/src/responses_api.rs"
+        ],
+        "required": true,
+        "description": "工具规格、核心路由、模型投影及各处理器的声明模块。",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "codex-rs/skills/src/assets/samples/*/SKILL.md",
+          "codex-rs/skills/src/assets/samples/*/references/*.md",
+          "codex-rs/skills/src/assets/samples/*/agents/*.yaml",
+          "codex-rs/skills/src/assets/samples/*/scripts/*.py",
+          "codex-rs/skills/src/assets/samples/*/scripts/*.mjs",
+          "codex-rs/skills/src/assets/samples/*/scripts/*.cjs",
+          "codex-rs/skills/src/assets/samples/openai-docs/scripts/resolve-latest-model-info",
+          "codex-rs/skills/src/assets/samples/create-statusline/references/statusline.d.ts",
+          "codex-rs/skills/src/assets/samples/create-statusline/assets/statusline.py",
+          "codex-rs/skills/src/assets/samples/*/assets/*.svg",
+          "codex-rs/skills/src/assets/samples/*/assets/*.png"
+        ],
+        "required": true,
+        "description": "仓库样本技能的正文、参考资料、辅助脚本和元数据。",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "codex-rs/ext/skills/src/sources.rs",
+          "codex-rs/ext/skills/src/catalog_prompt.rs",
+          "codex-rs/ext/skills/src/invocation.rs",
+          "codex-rs/ext/skills/src/render.rs",
+          "codex-rs/ext/skills/src/loader/discovery.rs",
+          "codex-rs/ext/skills/src/loader/environment.rs",
+          "codex-rs/ext/skills/src/loader/host.rs"
+        ],
+        "required": true,
+        "description": "技能发现、宿主和运行环境来源、渲染与调用路径。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "codex-rs/core/tests/suite/snapshots/all__suite__scenarios__exec_tools__incremental_exec_tools_catalog_messages.snap",
+          "codex-rs/core/tests/suite/snapshots/all__suite__scenarios__context_management_tools__catalog_context_tool_definitions_follow_captured_models.snap"
+        ],
+        "required": true,
+        "description": "官方自动化测试的工具目录和分模型定义样例。",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE",
+          "NOTICE",
+          "codex-rs/skills/src/assets/samples/*/LICENSE.txt",
+          "codex-rs/skills/src/assets/samples/skill-creator/license.txt"
+        ],
+        "required": true,
+        "description": "上游许可与适用的版权归属说明。",
+        "classification": "legal"
+      }
+    ],
+    "candidate_roots": [
+      "codex-rs/models-manager",
+      "codex-rs/protocol/src/prompts",
+      "codex-rs/prompts/templates",
+      "codex-rs/core/src/tools",
+      "codex-rs/ext/skills",
+      "codex-rs/skills/src/assets/samples"
+    ],
+    "notes": [
+      "模型目录可由服务端刷新或由本地配置覆写。目录、默认文本与历史模型模板各自有独立用途。",
+      "权限、协作模式、环境、技能及插件说明可在后续消息中注入。工具集合受模型、能力开关、MCP 和运行环境影响。"
+    ]
+  },
+  {
+    "id": "zcode",
+    "vendor": "Z.ai",
+    "repo": "https://github.com/zai-org/ZCode",
+    "local": "ZCode",
+    "kind": "official",
+    "license": "Apache-2.0",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "apps/zcode-cli/packages/core/src/context/builder.ts",
+          "apps/zcode-cli/packages/core/src/context/dynamic-sections.ts",
+          "apps/zcode-cli/packages/core/src/context/sections/*.ts",
+          "apps/zcode-cli/packages/core/src/subagent/system-prompt.ts",
+          "apps/zcode-cli/packages/core/src/subagent/explore.ts",
+          "apps/zcode-cli/packages/core/src/compact/prompt.ts",
+          "apps/zcode-cli/packages/core/src/runtime/helpers/runtime-provider-request-messages.ts"
+        ],
+        "required": true,
+        "description": "默认提示词静态与动态拼装、子代理、压缩及模型投影分支。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "apps/zcode-cli/docs/design/v2/loop/system-prompt-contract.md"
+        ],
+        "required": true,
+        "description": "官方设计说明提供 system 角色块和条件差异。",
+        "classification": "source-template"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "apps/zcode-cli/packages/core/src/tool/registry.ts",
+          "apps/zcode-cli/packages/core/src/tool/model-contract.ts",
+          "apps/zcode-cli/packages/core/src/tool/tool-visibility.ts",
+          "apps/zcode-cli/packages/core/src/tool/provider-visible-order.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/index.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/agent.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/ask-user-question.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/bash-metadata.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/bash-prompt.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/edit.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/glob.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/grep.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/node-repl.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/plan-mode.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/plan-mode-prompts.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/read.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/skill.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/todo.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/tool-search.ts",
+          "apps/zcode-cli/packages/core/src/tool/handlers/write.ts"
+        ],
+        "required": true,
+        "description": "声明注册、可见性与代表性的内置文件、搜索、终端、模式和技能工具。",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "apps/zcode-cli/packages/bundled-skills/skills/dynamic-workflows/*.md",
+          "apps/zcode-cli/packages/skill-creator-plugin/skills/skill-creator/SKILL.md",
+          "apps/zcode-cli/packages/zcode-guide-plugin/skills/*/SKILL.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/*/SKILL.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/brainstorming/spec-document-reviewer-prompt.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/brainstorming/visual-companion.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/requesting-code-review/code-reviewer.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/subagent-driven-development/*-prompt.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/systematic-debugging/condition-based-waiting.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/systematic-debugging/defense-in-depth.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/systematic-debugging/root-cause-tracing.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/test-driven-development/testing-anti-patterns.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/using-superpowers/references/*.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/writing-skills/*.md",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/writing-skills/examples/*.md"
+        ],
+        "required": true,
+        "description": "随 CLI 和精选插件提供的技能正文与参考文档。",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "apps/zcode-cli/packages/core/src/skills/listing.ts",
+          "apps/zcode-cli/packages/core/src/skills/listing-metadata.ts",
+          "apps/zcode-cli/packages/core/src/context/sections/skills.ts",
+          "apps/zcode-cli/packages/adapters/src/skills/catalog.ts",
+          "apps/zcode-cli/packages/bootstrap/src/app/dynamic-skill-catalog.ts"
+        ],
+        "required": true,
+        "description": "技能目录发现与会话模型可见列表的增量生成。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "apps/zcode-cli/packages/core/tests/context-builder.test.ts",
+          "apps/zcode-cli/packages/core/tests/subagent-prompt-assembly.test.ts"
+        ],
+        "required": true,
+        "description": "官方用例断言主会话和子代理的模型可见消息。",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE",
+          "NOTICE.md",
+          "apps/zcode-cli/packages/superpowers-plugin/LICENSE"
+        ],
+        "required": true,
+        "description": "上游许可与适用的版权归属说明。",
+        "classification": "legal"
+      }
+    ],
+    "candidate_roots": [
+      "apps/zcode-cli/packages/core/src/context",
+      "apps/zcode-cli/packages/core/src/tool/handlers",
+      "apps/zcode-cli/packages/bundled-skills/skills",
+      "apps/zcode-cli/packages/superpowers-plugin/skills"
+    ],
+    "notes": [
+      "短 CLI 前缀、静态和动态块有独立缓存与角色边界。模型能力决定中途更新的投影形式，自定义指令、工作流、子代理也有各自分支。",
+      "技能条目以运行时提醒增量发布。选取自带动态工作流、内置文档技能及 Superpowers 子集。设计资源中的嵌套模板与索引不在本组规则内。",
+      "整套发行依赖的版权清单见上游 THIRD-PARTY-NOTICES.md。归档保留仓库声明和入选 Superpowers 插件的独立许可证。"
+    ]
+  },
+  {
+    "id": "gemini-cli",
+    "vendor": "Google",
+    "repo": "https://github.com/google-gemini/gemini-cli",
+    "local": "gemini-cli",
+    "kind": "official",
+    "license": "Apache-2.0",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/core/src/prompts/snippets.ts",
+          "packages/core/src/prompts/snippets.legacy.ts",
+          "docs/cli/system-prompt.md"
+        ],
+        "required": true,
+        "description": "现代与旧模型提示片段及替换与导出说明。",
+        "classification": "source-template"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/core/src/prompts/promptProvider.ts",
+          "packages/core/src/prompts/prompt-registry.ts",
+          "packages/core/src/core/prompts.ts",
+          "packages/core/src/core/client.ts"
+        ],
+        "required": true,
+        "description": "按模型能力、审批模式、交互设置和已启用工具组装并注入提示词。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "packages/core/src/config/config.ts",
+          "packages/core/src/tools/tools.ts",
+          "packages/core/src/tools/tool-registry.ts",
+          "packages/core/src/tools/tool-names.ts",
+          "packages/core/src/tools/activate-skill.ts",
+          "packages/core/src/tools/ask-user.ts",
+          "packages/core/src/tools/complete-task.ts",
+          "packages/core/src/tools/edit.ts",
+          "packages/core/src/tools/enter-plan-mode.ts",
+          "packages/core/src/tools/exit-plan-mode.ts",
+          "packages/core/src/tools/get-internal-docs.ts",
+          "packages/core/src/tools/glob.ts",
+          "packages/core/src/tools/grep.ts",
+          "packages/core/src/tools/jit-context.ts",
+          "packages/core/src/tools/list-mcp-resources.ts",
+          "packages/core/src/tools/ls.ts",
+          "packages/core/src/tools/mcp-tool.ts",
+          "packages/core/src/tools/memoryTool.ts",
+          "packages/core/src/tools/read-file.ts",
+          "packages/core/src/tools/read-many-files.ts",
+          "packages/core/src/tools/read-mcp-resource.ts",
+          "packages/core/src/tools/ripGrep.ts",
+          "packages/core/src/tools/shell.ts",
+          "packages/core/src/tools/shellBackgroundTools.ts",
+          "packages/core/src/tools/topicTool.ts",
+          "packages/core/src/tools/trackerTools.ts",
+          "packages/core/src/tools/web-fetch.ts",
+          "packages/core/src/tools/web-search.ts",
+          "packages/core/src/tools/write-file.ts",
+          "packages/core/src/tools/write-todos.ts"
+        ],
+        "required": true,
+        "description": "核心注册、模型函数声明和内置工具的描述及参数源。",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/core/src/skills/builtin/*/SKILL.md",
+          "packages/core/src/skills/builtin/skill-creator/scripts/*.cjs"
+        ],
+        "required": true,
+        "description": "内置技能正文和 skill-creator 随附脚本。",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/core/src/skills/skillLoader.ts",
+          "packages/core/src/skills/skillManager.ts"
+        ],
+        "required": true,
+        "description": "技能发现、加载和同名优先级的实现。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "packages/core/src/prompts/promptProvider.test.ts",
+          "packages/core/src/prompts/planModeNonInteractive.test.ts",
+          "packages/core/src/core/__snapshots__/prompts.test.ts.snap",
+          "packages/core/src/core/prompts.test.ts"
+        ],
+        "required": true,
+        "description": "官方测试及提交的完整系统指令快照，记录合成环境中的模型和配置分支。",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE"
+        ],
+        "required": true,
+        "description": "上游许可与适用的版权归属说明。",
+        "classification": "legal"
+      },
+      {
+        "category": "models",
+        "patterns": [
+          "packages/core/src/config/models.ts"
+        ],
+        "required": true,
+        "description": "模型标识和能力选择元数据，含提示词测试引用的活动模型常量。",
+        "classification": "model-metadata"
+      }
+    ],
+    "candidate_roots": [
+      "packages/core/src/prompts",
+      "packages/core/src/tools",
+      "packages/core/src/skills",
+      "docs/cli"
+    ],
+    "notes": [
+      "模型能力决定 modern 或 legacy 模板。项目记忆、审批模式、工具存在性和交互设置改变最终提示词。环境变量支持本地替换和导出。",
+      "工作区信任、扩展及同名优先级影响技能发现，工具声明会按模型和配置变化。"
+    ]
+  },
+  {
+    "id": "kimi-code",
+    "vendor": "MoonshotAI",
+    "repo": "https://github.com/MoonshotAI/kimi-code",
+    "local": "kimi-code",
+    "kind": "official",
+    "license": "MIT",
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/agent-core-v2/src/app/agentProfileCatalog/*.md",
+          "packages/agent-core-v2/src/features/sessionInit/profile/init.md",
+          "packages/agent-core-v2/src/session/agentLifecycle/profile/explore-overlay.md"
+        ],
+        "required": true,
+        "description": "角色系统模板、只读和交付等条件段以及初始化和探索模板。",
+        "classification": "source-template"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "packages/agent-core-v2/src/app/agentProfileCatalog/profile-shared.ts",
+          "packages/agent-core-v2/src/app/agentProfileCatalog/promptPrefix.ts",
+          "packages/agent-core-v2/src/app/agentProfileCatalog/builtinAgentProfileLoaderService.ts",
+          "packages/agent-core-v2/src/agent/profile/profileService.ts",
+          "packages/agent-core-v2/src/agent/loop/profileAdapter.ts",
+          "packages/agent-core-v2/src/agent/loop/promptProjection.ts"
+        ],
+        "required": true,
+        "description": "角色模板渲染、角色配置绑定和请求投影。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "packages/agent-core-v2/src/agent/toolRegistry/*.ts",
+          "packages/agent-core-v2/src/agent/tools/*/*.md",
+          "packages/agent-core-v2/src/agent/tools/*/*/*.md",
+          "packages/agent-core-v2/src/features/*/tools/*/*.md",
+          "packages/agent-core-v2/src/features/skill/tools/skill.md",
+          "packages/agent-core-v2/src/features/skill/tools/skill.ts",
+          "packages/agent-core-v2/src/agent/tools/agent/agentTool.ts",
+          "packages/agent-core-v2/src/agent/tools/edit/editTool.ts",
+          "packages/agent-core-v2/src/agent/tools/os/bash/bashTool.ts",
+          "packages/agent-core-v2/src/agent/tools/os/read/readTool.ts"
+        ],
+        "required": true,
+        "description": "注册入口、内置工具 Markdown 描述及代表性的 TypeScript 声明。",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/agent-core-v2/src/features/skill/catalog/builtin/*.md",
+          "packages/agent-core-v2/src/features/skill/catalog/builtin/sub-skill/SKILL.md",
+          "packages/agent-core-v2/src/features/skill/catalog/builtin/sub-skill/review/SKILL.md",
+          "packages/agent-core-v2/src/features/skill/catalog/builtin/sub-skill/consolidate/SKILL.md",
+          "skills/use-kimi-code/SKILL.md"
+        ],
+        "required": true,
+        "description": "内置目录型与单文件技能及独立技能正文。",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "packages/agent-core-v2/src/features/skill/catalog/builtin/registry.ts",
+          "packages/agent-core-v2/src/features/skill/catalog/builtinSkillSource.ts",
+          "packages/agent-core-v2/src/features/skill/catalog/skillDiscovery.ts",
+          "packages/agent-core-v2/src/features/skill/project/projectSkillCatalog.ts",
+          "packages/agent-core-v2/src/features/skill/session/skillCatalog.ts",
+          "packages/agent-core-v2/src/features/skill/prompt.ts"
+        ],
+        "required": true,
+        "description": "内置技能注册、项目与会话技能目录以及提示词汇入。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "packages/agent-core-v2/test/app/agentProfileCatalog/profile-shared.test.ts",
+          "packages/agent-core-v2/test/project/projectAgentProfileLoader/systemFile.test.ts"
+        ],
+        "required": true,
+        "description": "官方测试覆盖默认和项目自定义角色配置的模板渲染。",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE"
+        ],
+        "required": true,
+        "description": "上游许可与适用的版权归属说明。",
+        "classification": "legal"
+      }
+    ],
+    "candidate_roots": [
+      "packages/agent-core-v2/src/app/agentProfileCatalog",
+      "packages/agent-core-v2/src/agent/toolRegistry",
+      "packages/agent-core-v2/src/agent/tools",
+      "packages/agent-core-v2/src/features/skill",
+      "skills/use-kimi-code"
+    ],
+    "notes": [
+      "权限、产品身份、项目说明、技能目录、工具和角色配置会影响模板变量和提示词覆盖。请求投影也受会话状态影响。",
+      "技能包含注册的单文件 Markdown 和目录型技能。仓库顶层 use-kimi-code 属于独立分发的技能素材。"
+    ]
+  }
+]
