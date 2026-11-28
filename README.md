@@ -34,4 +34,4 @@ python3 -m prompt_archive --clone --output archive
 
 `config/sources-*.json` 定义来源、必需入口和候选目录。每个必需匹配模式都要找到上游文件；已明确验证的模型场景、工具和系统提示词抽取不成功也会报错。静态工具只解析可确认的字面说明，不执行源码或外部变量。`INDEX.md` 中的候选项 列出待检查的候选源文件；它是启发式清单，会有误报，也无法发现所有动态注入。上游结构变化时，按报错和来源核对并更新相应的 Markdown 适配器与测试。
 
-`.github/workflows/archive.yml` 在每天北京时间 08:00 和手动触发时全量浅克隆；所有来源及测试均通过后才创建或更新 `automation/prompt-archive` PR，无变化不会创建空 PR。PR 汇总上游提交；推送与 PR 运行离线测试。GitHub 仓库需要允许 Actions 创建 pull request 并授予工作流中声明的权限。默认 `GITHUB_TOKEN` 创建的 PR 可能不触发其他工作流，如需联动必需检查，应按 GitHub 的令牌策略配置凭据。
+`.github/workflows/archive.yml` 在每天北京时间 08:00 和手动触发时全量浅克隆；所有来源及测试均通过后，若有变化则以 `github-actions[bot]` 身份直接提交并推送到 `main`，无变化则跳过提交，提交信息附触发该次更新的 workflow run 链接。推送与定时/手动触发均运行离线测试。只需授予工作流中声明的权限。默认 `GITHUB_TOKEN` 的推送不会触发其他工作流，如需联动必需检查，应按 GitHub 的令牌策略配置凭据。
