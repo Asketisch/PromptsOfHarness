@@ -20,48 +20,52 @@ GitHub host (prepare, snapshot): --host.
 
 ## 描述 6
 
---in-place (prepare): fix in the user's own checkout of the PR head branch — attended, one round per start, nothing ever discarded.
+--in-place (prepare): fix in the user's own checkout of the PR head branch — attended, never unattended or background, nothing ever discarded.
 
 ## 描述 7
 
-The round's task id (snapshot, ci-log, push, sync, reply, rerun): --task.
+--watch (prepare, with --in-place): record consent for scheduled in-place rounds.
 
 ## 描述 8
 
-The workflow run id (ci-log, rerun).
+The round's task id (snapshot, ci-log, push, sync, reply, rerun): --task.
 
 ## 描述 9
 
-ci-log --lines.
+The workflow run id (ci-log, rerun).
 
 ## 描述 10
 
-Path of the reply plan (reply).
+ci-log --lines.
 
 ## 描述 11
 
-reply --no-post.
+Path of the reply plan (reply).
 
 ## 描述 12
 
-sync --discard.
+reply --no-post.
 
 ## 描述 13
 
-schedule --every <minutes>.
+sync --discard.
 
 ## 描述 14
 
-schedule --no-reply.
+schedule --every <minutes>.
 
 ## 描述 15
 
-schedule --instructions.
+schedule --no-reply.
 
 ## 描述 16
 
-schedule --again.
+schedule --instructions.
 
 ## 描述 17
+
+schedule --again.
+
+## 描述 18
 
 The background fix's attempt, from its completion notification (fix-end): --attempt.
