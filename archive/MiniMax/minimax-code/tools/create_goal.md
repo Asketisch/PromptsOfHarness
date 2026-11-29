@@ -12,4 +12,4 @@ Required. The concrete objective to start pursuing. This starts a new active goa
 
 ## 字段说明 2
 
-Optional positive token budget for the goal. Omit unless the user explicitly asked for a cap. When set, the runtime automatically marks the goal as `budget_limited` and stops auto-continuation the moment cumulative model tokens reach this value.
+Optional positive token budget for the goal. Omit unless the user explicitly asked for a cap. When set, the runtime automatically marks the goal as `budget_limited` and stops auto-continuation the moment cumulative model tokens reach this value. Token usage counts input, cache writes, cache reads and output of every request, and each request re-reads the cached context, so usage grows much faster than the new text exchanged; size the budget for that.
