@@ -1,1 +1,0 @@
-Read-only exploration and codebase reconnaissance; cannot edit files or run commands

@@ -1,4 +1,20 @@
-## 模板：`bash.txt`
+---
+tool: bash
+harness: mimo-code
+source_path: packages/cli/src/tool/bash.ts
+evidence_paths:
+  - packages/cli/src/tool/bash.ts
+  - packages/cli/src/tool/bash.txt
+  - packages/cli/src/tool/bash.gpt.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `bash`
+
+## 1. Description（模型可见描述）
+
+### bash.txt
 
 Executes a given bash command in a persistent shell session with an optional timeout measured in milliseconds, ensuring proper handling and security measures.
 
@@ -113,9 +129,7 @@ gh pr create --title "Short PR title" --body-file "$body_file"
 
 Use `gh api` to inspect PR comments when needed. Return the PR URL after creation. Do not push or create a PR unless the user explicitly asks.
 
----
-
-## 模板：`bash.gpt.txt`
+### bash.gpt.txt
 
 Runs a shell command and returns its output, with an optional timeout measured in milliseconds and interactive terminal support.
 
@@ -179,37 +193,54 @@ When asked to create a pull request:
 
 Do not use the task or Actor tools for commit or pull-request workflows.
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `command` | `string` | Yes | `-` | The command to execute |
+| `timeout` | `number` | No | `-` | Optional timeout in milliseconds |
+| `max_output_tokens` | `string` | No | `-` |  |
+| `workdir` | `string` | No | `-` |  |
+| `interactive` | `string` | No | `-` |  |
+| `description` | `string` | Yes | `-` |  |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-The command to execute
+```ts
+z.object({
+  command: z.string().describe("The command to execute"),
+  timeout: z.number().describe("Optional timeout in milliseconds").optional(),
+  max_output_tokens: z
+    .number()
+    .int()
+    .positive()
+    .describe(
+      `Maximum approximate tokens returned inline. Defaults to ${DEFAULT_MAX_OUTPUT_TOKENS}. Full output is saved to tool storage when this limit is exceeded.`,
+    )
+    .optional(),
+  workdir: z
+    .string()
+    .describe(
+      `Working directory for the command.`,
+    )
+    .optional(),
+  interactive: z
+    .boolean()
+    .describe(
+      "Set to true when the command requires user interaction (password input, y/N confirmation, SSH key passphrase, etc). The terminal will be handed to the user for direct interaction.",
+    )
+    .optional(),
+  description: z
+    .string()
+    .describe(
+      "Clear, concise description of what this command does in 5-10 words. Examples:\nInput: ls\nOutput: Lists files in current directory\n\nInput: git status\nOutput: Shows working tree status\n\nInput: npm install\nOutput: Installs package dependencies\n\nInput: mkdir foo\nOutput: Creates directory 'foo'",
+    ),
+})
+```
 
-## 参数描述 2
+</details>
 
-Optional timeout in milliseconds
+## 3. Output / Return Contract（出参 / 返回语义）
 
-## 参数描述 3
-
-Working directory for the command.
-
-## 参数描述 4
-
-Set to true when the command requires user interaction (password input, y/N confirmation, SSH key passphrase, etc). The terminal will be handed to the user for direct interaction.
-
-## 参数描述 5
-
-Clear, concise description of what this command does in 5-10 words. Examples:
-Input: ls
-Output: Lists files in current directory
-
-Input: git status
-Output: Shows working tree status
-
-Input: npm install
-Output: Installs package dependencies
-
-Input: mkdir foo
-Output: Creates directory 'foo'
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

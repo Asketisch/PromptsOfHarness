@@ -16,6 +16,7 @@
           "packages/local-runtime-v2/assets/agents/_default/*.md.hbs",
           "packages/local-runtime-v2/assets/agents/[a-z]*/PERSONA*.md",
           "packages/local-runtime-v2/assets/agents/[a-z]*/system-prompt.md.hbs",
+          "packages/local-runtime-v2/assets/agents/[a-z]*/agent.md",
           "packages/local-runtime-v2/assets/agents/mavis/prompt-session-root.md*",
           "packages/local-runtime-v2/assets/agents/mavis/features/*.md.hbs",
           "packages/local-runtime-v2/assets/agents/workflow/*/*.md",
@@ -168,6 +169,7 @@
         "patterns": [
           "packages/coding-agent/src/core/system-prompt.ts",
           "packages/coding-agent/src/step/system-prompt.ts",
+          "packages/coding-agent/src/step/mcp-environment.ts",
           "apps/cli/src/main.ts",
           "packages/coding-agent/src/step/init-prompt.ts",
           "packages/coding-agent/src/core/prompt-templates.ts"
@@ -216,11 +218,12 @@
       {
         "category": "skill-examples",
         "patterns": [
-          "packages/coding-agent/examples/extensions/dynamic-resources/SKILL.md",
+          "packages/coding-agent/examples/extensions/dynamic-resources/*",
+          "packages/coding-agent/examples/extensions/subagent/agents/*.md",
           "packages/coding-agent/examples/extensions/subagent/prompts/*.md"
         ],
         "required": true,
-        "description": "Example skill content and subagent example prompt templates.",
+        "description": "Example skill content, bundled assets, and subagent example definitions.",
         "classification": "example"
       },
       {
@@ -278,6 +281,24 @@
         "required": true,
         "description": "Vendor prompt snapshots, skill text, output styles, and Markdown reference files in the community archive.",
         "classification": "third-party-reference"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "Anthropic/claude-code/skills/**/*",
+          "Anthropic/claude-design/skills/**/*",
+          "Anthropic/artifact-types/**/*",
+          "Google/antigravity/skills/**/*",
+          "GLM/skills/**/*",
+          "Meta/muse-agent/skills/**/*",
+          "Meta/muse-code/skills/**/*",
+          "OpenAI/Codex/skills/**/*",
+          "OpenAI/Codex/plugins/*/skills/**/*",
+          "OpenAI/dots/skills/**/*"
+        ],
+        "required": true,
+        "description": "Companion scripts, schemas, templates, and assets scoped inside third-party skill directories.",
+        "classification": "skill-content"
       },
       {
         "category": "archive-index",

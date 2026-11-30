@@ -1,4 +1,20 @@
-## 模板：`memory.txt`
+---
+tool: memory
+harness: mimo-code
+source_path: packages/cli/src/tool/memory.ts
+evidence_paths:
+  - packages/cli/src/tool/memory.ts
+  - packages/cli/src/tool/memory.txt
+  - packages/cli/src/tool/memory.checkpoint.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `memory`
+
+## 1. Description（模型可见描述）
+
+### memory.txt
 
 Search session/project/global memory using BM25 over markdown
 bodies. Use this to recall content persisted previously: project
@@ -71,37 +87,38 @@ that may be exposed to prompt-injected content. If that's not desired,
 keep cc_index disabled or filter `type` at search time to exclude
 the more sensitive categories.
 
----
-
-## 模板：`memory.checkpoint.txt`
+### memory.checkpoint.txt
 
 Session checkpoints (`sessions/<sid>/checkpoint.md`) written by the
 checkpoint-writer subagent are also indexed.
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `operation` | `enum (search)` | No | `"search"` | Memory operation to perform |
+| `query` | `string` | Yes | `-` | Search query (BM25 over markdown bodies) |
+| `scope` | `enum (global, projects, sessions, cc)` | No | `-` | Filter by memory scope |
+| `scope_id` | `string` | No | `-` | Filter by scope id (e.g., session id, task id, project id hash) |
+| `type` | `string` | No | `-` | Filter by memory type (pinned, snapshot, learning, progress, free, ...) |
+| `limit` | `number` | No | `-` | Max results (default 10) |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-Memory operation to perform
+```ts
+z.object({
+  operation: z.enum(["search"]).default("search").describe("Memory operation to perform"),
+  query: z.string().describe("Search query (BM25 over markdown bodies)"),
+  scope: z.enum(["global", "projects", "sessions", "cc"]).optional().describe("Filter by memory scope"),
+  scope_id: z.string().optional().describe("Filter by scope id (e.g., session id, task id, project id hash)"),
+  type: z.string().optional().describe("Filter by memory type (pinned, snapshot, learning, progress, free, ...)"),
+  limit: z.number().optional().describe("Max results (default 10)"),
+})
+```
 
-## 参数描述 2
+</details>
 
-Search query (BM25 over markdown bodies)
+## 3. Output / Return Contract（出参 / 返回语义）
 
-## 参数描述 3
-
-Filter by memory scope
-
-## 参数描述 4
-
-Filter by scope id (e.g., session id, task id, project id hash)
-
-## 参数描述 5
-
-Filter by memory type (pinned, snapshot, learning, progress, free, ...)
-
-## 参数描述 6
-
-Max results (default 10)
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

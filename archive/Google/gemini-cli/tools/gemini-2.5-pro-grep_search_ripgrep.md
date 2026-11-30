@@ -1,1 +1,0 @@
-Searches for a regular expression pattern within file contents.

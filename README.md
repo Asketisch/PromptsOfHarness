@@ -1,37 +1,83 @@
-# Agent 提示词抽取
+# Agent 提示词拆分组装与规范化归档
 
-从 10 个官方产品仓库及两个第三方参考仓库，抽取系统提示词、模型相关变体、工具与参数说明、内置 skill 文本。**抽取结果是 Markdown 文本**：上游源码仅作为解析依据，不复制到结果目录。结果目录只包含 `.md` 文件；`archive/INDEX.md` 保存来源和条件等机器可读元数据，`archive/README.md` 是浏览入口。
+从 10 个官方产品仓库及 2 个第三方参考仓库，按统一规范拆分抽取**系统提示词、工具契约（含入参/出参模型）、内置 Subagent（提示词与工具配置）、MCP 协议与服务端指令、内置 Skill 及其配套 Python/Shell/JS 脚本**，并在每个 Harness 根目录生成可机读的组装协议 `assembly.md` 与 CLI 组装预览器。
+
+上游核心实现源码仅作为静态解析依据，不复制到结果目录；除 `skills/` 作用域内白名单配套脚本与资源外，其余所有目录严格限制为 `.md` 文件。`archive/INDEX.md`（`format_version: 2`）保存全部来源、提交 SHA 与文件哈希元数据，`archive/README.md` 为总索引入口。
 
 ## 使用
 
-需要 Git 和 Python 3.12.8；无需安装 Python 第三方依赖。若已将上游仓库克隆到 `tmp/` 对应目录：
+需要 Git 和 Python 3.12.8；无需安装 Python 第三方依赖。
+
+### 1. 抽取与构建归档
+
+若已将上游仓库克隆到 `tmp/` 对应目录：
 
 ```sh
 python3 -m prompt_archive --sources-dir tmp --output archive
 python3 -m unittest discover -s tests -v
 ```
 
-从 GitHub 默认分支全新浅克隆后抽取：
+从 GitHub 默认分支全新浅克隆后抽取（`extract` 子命令与默认模式等价）：
 
 ```sh
-python3 -m prompt_archive --clone --output archive
+python3 -m prompt_archive extract --clone --output archive
 ```
 
-每次从各仓库的固定 HEAD Git 对象读取，校验 origin 并记录完整 commit；不会读取本机未提交的修改，也不会执行上游代码。所有来源抽取和校验成功后才替换旧归档；失败时旧归档不变。输出目录必须不存在或已有合法归档，且不能与上游目录重叠。
+每次仅从各仓库固定 `HEAD` Git tree blob 静态读取并校验 `origin`，不读取本机未提交修改，不跟随越界/循环软链接，**从不执行上游代码或迁移的脚本**。所有来源均通过必选规则与扩展名/路径安全检查后，再原子替换旧归档。
 
-## 阅读结果
+### 2. CLI 动态组装预览 (`assemble`)
 
-- 优先查看 `archive/<厂商>/<来源>/system-prompts/`：每个已确认的模型或共享提示词对应一个 Markdown 文件，按调用链顺序合并已确认的片段。互斥的产品模式或消息投影集中在同一文件的不同场景中；角色、系统消息边界、条件分支与变量均予以保留。
-- `tools/` 按可确认的工具归档工具描述和参数说明；同一工具的条件模板单独标识，不能盲目视为同时启用。`skills/` 保存技能正文及 Markdown 指引；第三方资料按 agent、reminder 和参数等细分。
-- 每个来源的 `README.md` 提供文件、适用条件及固定提交的源码与调用链链接；`INDEX.md` 在 Markdown 注释中保存机器可读的完整索引，`UNCLASSIFIED.md` 列出待核对候选。原文中的模板变量会保留，不会捏造运行时值。
-- Codex 的模型文件是内置目录中的 developer 基础指令，假定显式启用 `tools.update_plan`；Gemini 是上游模拟环境中的系统指令快照；Qwen 是上游测试的核心基础提示词；DeepSeek 是上游 headless 测试中的初始系统消息。它们不包含独立的工具声明及所有运行时追加消息。
-- `other-prompts/other-independent-system-prompts.md` 集中保存不同角色、独立任务或尚不能证明属于同一次请求的片段；这不是按运行顺序拼接的系统提示词。第三方 Claude Code 组件同样无法证明完整的运行顺序，会集中标注为未组装；参考库中的完整模型快照仍按模型分别保存。
-- 部分内容依赖变量、外部上下文和插件。无法静态还原时，只保留经源码确认的模板或条件，**不声称其为完整实发请求**。工具参数仅输出可可靠提取的说明；Grok 当前没有随仓库跟踪的内置技能。
-- 可执行的 skill 配套脚本、二进制资源及源码不会复制；Markdown 中原本属于提示词的代码示例则按原文保留。完整 skill 执行包请查阅对应上游仓库。
-- `PiebaldAI` 和 `asgeirtj` 的资料为第三方整理，不等同于官方源码或完整会话。参考仓库自身的许可声明不证明第三方原文的再分发授权；提交或发布归档前请评估具体文本的权利范围。
+根据目标 Harness 的 `assembly.md` 消息角色、缓存边界与注入顺序，从拆分后的目录按需拼接完整上下文预览：
+
+```sh
+python3 -m prompt_archive assemble \
+  --archive archive \
+  --harness Anthropic/claude-code \
+  --model opus-5.5 \
+  --tools read,write,bash \
+  --subagents explore,plan \
+  --skills docx,skill-creator \
+  --mcp claude-in-chrome
+```
+
+支持 `--json` 输出结构化消息数组与侧通道负载（`role: developer | system`、`tools`、`subagents`、`mcp_instructions`、`skills_catalog`）。
+
+## 统一归档目录结构
+
+每个 Harness 统一按 `archive/<Vendor>/<harness>/` 组织（包括从 `asgeirtj/system_prompts_leaks` 拆出的独立 Harness 目录，并严格保留 `kind: third-party` 与来源 commit 溯源）：
+
+```text
+archive/<Vendor>/<harness>/
+├── README.md               # 来源仓库、commit SHA、许可声明、目录计数与调用链证据
+├── UNCLASSIFIED.md         # 启发式待核对候选清单（如有）
+├── assembly.md             # 注入顺序 Mermaid 图、机制拆解与机读 YAML/JSON 元数据
+├── system-prompts/         # 纯净系统提示词（已剥离内联 Tools/MCP/Skills/Agents），按模型或产品模式分文件
+│   ├── <model-or-mode>.md
+│   └── layers/             # （可选）模块化层级、reminder、output-style 等碎片
+├── tools/                  # 每个工具独立 Markdown（描述、Input Schema 表格+原文、Output/Return 契约、运行变体）
+│   └── <tool>.md
+├── subagents/              # 每个内置子代理独立目录
+│   └── <agent>/
+│       ├── prompt.md       # whenToUse / description 触发条件与子代理系统提示词
+│       └── tool-config.md  # 工具白/黑名单、模型路由、只读/权限策略与输入输出 Schema
+├── mcp/                    # MCP 发现、延迟加载（ToolSearch/mcp_invoke）协议与每 Server 指令/工具文档
+│   ├── protocol.md
+│   └── servers/<server>.md
+└── skills/                 # 保留上游原生目录结构与配套可执行脚本（*.py/*.sh/*.js/*.cjs/*.mjs）及 references/assets
+    └── <skill>/
+        ├── SKILL.md
+        ├── references/
+        └── scripts/
+```
+
+## 阅读指南与安全边界
+
+- **工具入参/出参标准化**：[tool_schema.py](prompt_archive/tool_schema.py) 将 Rust `JsonSchema`、`Zod`、`TypeBox`、`DeepSeek DSL`、`@google/genai` `FunctionDeclaration` 以及 JSONSchema 快照统一渲染为 4 节模板（`1. Description`、`2. Input Schema` 规范表 + 原始契约折叠块、`3. Output / Return Contract` 区分 `output_schema` / `llmContent` / `returnDisplay` 等语义、`4. Runtime Guidance & Variants`）。
+- **互斥模式不混拼**：ZCode、Grok、MiMo、MiniMax 的互斥场景均拆分为独立文件（不再拼接为单文件）；第三方参考库中不具备权威拼接顺序的切片以组件/片段形式分别保存，完整快照（如 Claude Code、Antigravity、Grok Bot）则剥离内联工具并留下 `<!-- slot: ... -->` 插槽标记。
+- **Skill 脚本迁移边界**：[skills.py](prompt_archive/skills.py) 仅在受控的内置 Skill 根目录内迁移 `.py`、`.sh`、`.ps1`、`.js`/`.cjs`/`.mjs` 等伴随脚本及 `references/`、`assets/` 资源，同时过滤 `test/fixtures/`、`*.test.*`、`*.spec.*` 及 Harness 运行时核心业务代码；非 `skills/` 目录仍强制纯 `.md` 校验。
+- **第三方许可边界**：`PiebaldAI` 与 `asgeirtj` 拆出目录及其脚本均保留 `kind: third-party` 与固定提交溯源；第三方库自身的归档声明不代表上游版权授权，使用前请核对各自许可证。
 
 ## 上游变化和 CI
 
-`config/sources-*.json` 定义来源、必需入口和候选目录。每个必需匹配模式都要找到上游文件；已明确验证的模型场景、工具和系统提示词抽取不成功也会报错。静态工具只解析可确认的字面说明，不执行源码或外部变量。`INDEX.md` 中的候选项 列出待检查的候选源文件；它是启发式清单，会有误报，也无法发现所有动态注入。上游结构变化时，按报错和来源核对并更新相应的 Markdown 适配器与测试。
-
-`.github/workflows/archive.yml` 在每天北京时间 08:00 和手动触发时全量浅克隆；所有来源及测试均通过后，若有变化则以 `github-actions[bot]` 身份直接提交并推送到 `main`，无变化则跳过提交，提交信息附触发该次更新的 workflow run 链接。推送与定时/手动触发均运行离线测试。只需授予工作流中声明的权限。默认 `GITHUB_TOKEN` 的推送不会触发其他工作流，如需联动必需检查，应按 GitHub 的令牌策略配置凭据。
+- `config/sources-*.json` 定义各上游来源、必选路径规则、空文件豁免（如 Codex 故意留空的 `explorer.toml` 占位符及 MiniMax Python `__init__.py`）与候选根目录。
+- `.github/workflows/archive.yml` 在每日定时及手动触发时运行离线全量 `unittest` 并执行 `python -m prompt_archive --clone --output archive`，无变动时跳过提交。

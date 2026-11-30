@@ -1,4 +1,17 @@
-## 模板：`multiedit.txt`
+---
+tool: multiedit
+harness: mimo-code
+source_path: packages/cli/src/tool/multiedit.ts
+evidence_paths:
+  - packages/cli/src/tool/multiedit.ts
+  - packages/cli/src/tool/multiedit.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `multiedit`
+
+## 1. Description（模型可见描述）
 
 This is a tool for making multiple edits to a single file in one operation. It is built on top of the `edit` tool and allows you to perform multiple find-and-replace operations efficiently. Prefer this tool over the `edit` tool when you need to make multiple edits to the same file.
 
@@ -41,26 +54,25 @@ If you want to create a new file, use:
 - First edit: empty old_string and the new file's contents as new_string
 - Subsequent edits: normal edit operations on the created content
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `file_path` | `string` | Yes | `-` | Path to the file to modify |
+| `edits` | `array` | Yes | `-` | Array of edit operations to perform sequentially on the file |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-The text to replace
+```ts
+z.object({
+  file_path: z.string().describe("Path to the file to modify"),
+  edits: z.array(EditEntry).describe("Array of edit operations to perform sequentially on the file"),
+})
+```
 
-## 参数描述 2
+</details>
 
-The text to replace it with (must be different from old_string)
+## 3. Output / Return Contract（出参 / 返回语义）
 
-## 参数描述 3
-
-Replace all occurrences of old_string (default false)
-
-## 参数描述 4
-
-Path to the file to modify
-
-## 参数描述 5
-
-Array of edit operations to perform sequentially on the file
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

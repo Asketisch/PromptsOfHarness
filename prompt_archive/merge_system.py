@@ -1,74 +1,120 @@
-"""Present verified prompt assemblies together and group unassembled fragments."""
+"""Normalize split system-prompt files per model/mode and preserve layer provenance."""
 from __future__ import annotations
 
 from collections.abc import Iterable
+import re
+
+from .common import slugify
 
 
-VARIANTS = {
-    'zcode': ('zcode-main-system-prompt', 'ZCode 主会话的两种消息投影；两种场景互斥，不应连接起来发送。'),
-    'grok-build': ('grok-system-prompts', 'Grok 默认、Codex 覆盖和子代理是不同场景；各场景内部按调用顺序排列。'),
-    'mimo-code': ('mimo-system-prompts', 'MiMo 默认和 Codex harness 是互斥场景；各场景内部按调用顺序排列。'),
-    'minimax-code': ('minimax-system-prompts', 'MiniMax tui、coding 和 work 是不同产品模式；各场景内部按调用顺序排列。'),
-}
+OTHER_KEYWORDS = ('compact', 'summarization', 'summary', 'review', 'greeting', 'desktop-task', 'workflow', 'dream', 'distill')
 
 
 def _unique(values: Iterable[str]) -> list[str]:
     return list(dict.fromkeys(values))
 
 
-def _group(name: str, records: list[dict], category: str, introduction: str, ordered: bool) -> dict:
-    """Group alternatives or unrelated fragments without asserting a fake order."""
-    if not records:
-        raise ValueError('cannot group empty prompt records')
-    sections = ['# ' + name, '', '> ' + introduction, '']
-    for record in records:
-        title = record['name'].replace('-', ' ')
-        description = ' '.join(str(record.get('description', '')).split())
-        sections += [f'## {title}', '', f"> 来源：`{record['source_path']}`。{description}", '', record['text'].rstrip(), '']
-    evidence = _unique(path for record in records for path in
-                       [record['source_path'], *record.get('evidence_paths', [])])
-    return {'category': category, 'name': name, 'text': '\n'.join(sections).rstrip() + '\n',
-            'source_path': records[0]['source_path'], 'evidence_paths': evidence,
-            'description': introduction, 'runtime_order_known': ordered}
+def normalize_system_slug(source_id: str, raw_name: str, model: str | None = None) -> str:
+    """Turn verbose fixture/assembly names into concise model/mode filenames under system-prompts/."""
+    name = slugify(raw_name)
+    if source_id == 'codex':
+        name = re.sub(r'^bundled-(.+)-base-instructions(?:-assembly)?$', r'\1', name)
+    elif source_id == 'gemini-cli':
+        name = re.sub(r'^fixture-(.+)-system-instructions$', r'\1', name)
+    elif source_id == 'qwen-code':
+        name = re.sub(r'^qwen-core-base-(.+)-assembly$', r'\1', name)
+        name = re.sub(r'^qwen-core-base-', '', name)
+    elif source_id == 'deepseek-harness':
+        name = re.sub(r'-assembly$', '', name)
+    elif source_id == 'zcode':
+        name = re.sub(r'^zcode-', '', name)
+    elif source_id == 'kimi-code':
+        if name == 'kimi-default-agent-template':
+            name = 'default'
+    elif source_id == 'grok-build':
+        name = re.sub(r'^grok-(.+)-extend$', r'\1', name)
+    elif source_id == 'mimo-code':
+        name = re.sub(r'^mimo-(.+)-assembly$', r'\1', name)
+    elif source_id == 'minimax-code':
+        name = re.sub(r'^minimax-(.+)-interactive$', r'\1', name)
+    elif source_id == 'step-code':
+        if name == 'stepcode-cli-default':
+            name = 'cli-default'
+    if model and not name:
+        name = slugify(model)
+    return name
+
+
+def _dedup_name(used: set[str], base: str) -> str:
+    candidate = base
+    idx = 2
+    while candidate in used:
+        candidate = f'{base}-{idx}'
+        idx += 1
+    used.add(candidate)
+    return candidate
 
 
 def consolidate(source_id: str, kind: str, records: list[dict]) -> list[dict]:
-    """One assembled file per model, retaining unrelated prompts in one reference file."""
-    if source_id == 'claude-code-system-prompts':
-        parts = [r for r in records if r['category'] == 'system-prompts']
-        other = [r for r in records if r['category'] != 'system-prompts']
-        if not parts:
-            raise ValueError('Claude Code system-prompt components are missing')
-        other.append(_group('claude-code-unassembled-system-prompt-components', parts, 'system-prompts',
-            '第三方仓库提供的是多个不同场景的独立片段，没有可靠的完整模型提示词顺序；以下标题只用于查找，不代表运行时拼接顺序。', False))
-        return other
-    if kind != 'official':
-        # Community files are snapshots of distinct products, models, or versions;
-        # merging them would create a prompt that was never used.
+    """Keep each model/mode system prompt separate, attribute incorporated fragments, and organize layers cleanly."""
+    if source_id in ('system-prompts-leaks', 'claude-code-system-prompts') or kind != 'official':
         return records
 
-    assembled = [r for r in records if r['category'] == 'assembled-system-prompts']
+    assembled = [r for r in records if r.get('category') == 'assembled-system-prompts']
+    originals = [r for r in records if r.get('category') in ('system-prompts', 'mode-prompts')]
+    passthrough = [
+        r for r in records
+        if r.get('category') not in ('system-prompts', 'mode-prompts', 'assembled-system-prompts')
+    ]
+
     if not assembled:
-        return records
-    originals = [r for r in records if r['category'] in ('system-prompts', 'mode-prompts')]
-    output = [r for r in records if r['category'] not in ('system-prompts', 'mode-prompts', 'assembled-system-prompts')]
+        out = list(passthrough)
+        for rec in originals:
+            slug = normalize_system_slug(source_id, rec['name'], rec.get('model'))
+            updated = dict(rec, category='system-prompts', name=slug, rel_path=rec.get('rel_path', f'{slug}.md'))
+            out.append(updated)
+        return out
+
+    used_sys: set[str] = set()
+    used_layers: set[str] = set()
+    used_other: set[str] = set()
     full_texts = [r['text'] for r in assembled]
-    incorporated, separate = [], []
+
+    # Attribute verbatim-included fragments onto assembled prompts so evidence chain remains intact.
+    incorporated: list[dict] = []
+    separate: list[dict] = []
     for record in originals:
         content = record['text'].strip()
-        (incorporated if content and any(content in full for full in full_texts) else separate).append(record)
-    for record in incorporated:
-        content = record['text'].strip()
-        for item in assembled:
-            if content in item['text']:
-                item['evidence_paths'] = _unique([*item.get('evidence_paths', []), record['source_path']])
-    if source_id in VARIANTS and len(assembled) > 1:
-        name, intro = VARIANTS[source_id]
-        output.append(_group(name, assembled, 'system-prompts', intro, True))
-    else:
-        for record in assembled:
-            output.append(dict(record, category='system-prompts', runtime_order_known=True))
-    if separate:
-        output.append(_group('other-independent-system-prompts', separate, 'other-prompts',
-            '这些是其他角色、模式、独立任务或动态片段，未证实属于同一次模型请求。标题顺序仅供查找，不代表运行时顺序。', False))
-    return output
+        if content and any(content in full for full in full_texts):
+            incorporated.append(record)
+        else:
+            separate.append(record)
+
+    final_assembled: list[dict] = []
+    for item in assembled:
+        ev = list(item.get('evidence_paths', []))
+        for inc in incorporated:
+            if inc['text'].strip() in item['text']:
+                ev.append(inc['source_path'])
+        slug = _dedup_name(used_sys, normalize_system_slug(source_id, item['name'], item.get('model')))
+        final_assembled.append(dict(
+            item,
+            category='system-prompts',
+            name=slug,
+            rel_path=f'{slug}.md',
+            evidence_paths=_unique(ev),
+            runtime_order_known=True,
+        ))
+
+    extra_records: list[dict] = []
+    for record in separate:
+        raw_slug = slugify(record['name'])
+        is_other = any(kw in raw_slug for kw in OTHER_KEYWORDS)
+        if is_other:
+            slug = _dedup_name(used_other, raw_slug)
+            extra_records.append(dict(record, category='other-prompts', name=slug, rel_path=f'{slug}.md'))
+        else:
+            slug = _dedup_name(used_layers, raw_slug)
+            extra_records.append(dict(record, category='system-prompts', name=f'layer-{slug}', rel_path=f'layers/{slug}.md'))
+
+    return [*passthrough, *final_assembled, *extra_records]

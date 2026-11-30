@@ -1,1 +1,0 @@
-Use list_directory for one directory listing; it returns directories first and hides dotfiles by default.

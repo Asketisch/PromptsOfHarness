@@ -1,4 +1,30 @@
-## 模板：`agent.md`
+---
+tool: agent
+harness: kimi-code
+source_path: packages/agent-core-v2/src/agent/tools/agent/agent-background-disabled.md
+evidence_paths:
+  - packages/agent-core-v2/src/agent/tools/agent/agent-background-disabled.md
+  - packages/agent-core-v2/src/agent/tools/agent/agent-background-enabled.md
+  - packages/agent-core-v2/src/agent/tools/agent/agent.md
+  - packages/agent-core-v2/src/agent/tools/agent/agent.ts
+  - packages/agent-core-v2/src/agent/tools/agent/agentTool.ts
+schema_origin: markdown-and-zod
+output_contract: structured-and-rendered
+---
+
+# `agent`
+
+## 1. Description（模型可见描述）
+
+### agent-background-disabled
+
+Background agent execution is disabled for this agent. Do not set `run_in_background=true` — any call that sets it is rejected before the subagent launches. Run every subagent in the foreground and wait for its result.
+
+### agent-background-enabled
+
+With `run_in_background=true`, the subagent runs detached and its result arrives automatically in a later turn; continue with other work or respond to the user, and never fabricate or predict the result. Use it only when you have other work to do meanwhile. When your next step needs the result, run the subagent in the foreground instead of launching it in the background and waiting on it.
+
+### agent
 
 Launch a subagent to handle a task in its own context.
 
@@ -16,14 +42,29 @@ Usage notes:
 
 Once a subagent is running, leave that scope to it: do not redo its searches or reads in parallel, and do not abandon it midway and finish the job manually. Both undo the context savings the delegation was meant to buy.
 
----
+## 2. Input Schema（入参）
 
-## 模板：`agent-background-enabled.md`
+*(No parameters or schema dynamically composed at runtime.)*
 
-With `run_in_background=true`, the subagent runs detached and its result arrives automatically in a later turn; continue with other work or respond to the user, and never fabricate or predict the result. Use it only when you have other work to do meanwhile. When your next step needs the result, run the subagent in the foreground instead of launching it in the background and waiting on it.
+## 3. Output / Return Contract（出参 / 返回语义）
 
----
+- Zod `*OutputSchema` declared alongside tool definition.
 
-## 模板：`agent-background-disabled.md`
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
 
-Background agent execution is disabled for this agent. Do not set `run_in_background=true` — any call that sets it is rejected before the subagent launches. Run every subagent in the foreground and wait for its result.
+```ts
+z.object({
+  result: z.string().describe('Aggregated text output from the subagent'),
+  usage: z
+    .object({
+      input: z.number().int().nonnegative(),
+      output: z.number().int().nonnegative(),
+      cache_read: z.number().int().nonnegative().optional(),
+      cache_write: z.number().int().nonnegative().optional(),
+    })
+    .describe('Cumulative token usage'),
+})
+```
+
+</details>

@@ -1,0 +1,123 @@
+---
+tool: ExitPlanMode
+harness: claude-code
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+evidence_paths:
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+  - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
+  - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
+  - Anthropic/claude-code/claude-code-desktop-fable-5.md
+  - Anthropic/claude-code/claude-code-fable-5.1.md
+  - Anthropic/claude-code/claude-code-fable-5.2.md
+  - Anthropic/claude-code/claude-code-fable-5.md
+  - Anthropic/claude-code/claude-code-haiku-4.5.md
+  - Anthropic/claude-code/claude-code-haiku-5.5.md
+  - Anthropic/claude-code/claude-code-opus-4.6.md
+  - Anthropic/claude-code/claude-code-opus-4.7.md
+  - Anthropic/claude-code/claude-code-opus-4.8.md
+  - Anthropic/claude-code/claude-code-opus-5.5.md
+  - Anthropic/claude-code/claude-code-opus-5.md
+  - Anthropic/claude-code/claude-code-sonnet-4.6.md
+  - Anthropic/claude-code/claude-code-sonnet-5.5.md
+  - Anthropic/claude-code/claude-code-sonnet-5.md
+schema_origin: json-schema-snapshot
+output_contract: unstructured-text
+models:
+  - cloud-fable-5.1
+  - cloud-fable-5.2
+  - desktop-fable-5.1
+  - desktop-fable-5.2
+  - desktop-fable-5
+  - fable-5.1
+  - fable-5.2
+  - fable-5
+  - haiku-4.5
+  - haiku-5.5
+  - opus-4.6
+  - opus-4.7
+  - opus-4.8
+  - opus-5.5
+  - opus-5
+  - sonnet-4.6
+  - sonnet-5.5
+  - sonnet-5
+---
+
+# `ExitPlanMode`
+
+## 1. Description（模型可见描述）
+
+Use this tool when you are in plan mode and have finished writing your plan to the plan file and are ready for user approval.
+
+### How This Tool Works
+- You should have already written your plan to the plan file specified in the plan mode system message
+- This tool does NOT take the plan content as a parameter - it will read the plan from the file you wrote
+- This tool simply signals that you're done planning and ready for the user to review and approve
+- The user will see the contents of your plan file when they review it
+
+### When to Use This Tool
+IMPORTANT: Only use this tool when the task requires planning the implementation steps of a task that requires writing code. For research tasks where you're gathering information, searching files, reading files or in general trying to understand the codebase - do NOT use this tool.
+
+### Before Using This Tool
+Ensure your plan is complete and unambiguous:
+- If you have unresolved questions about requirements or approach, use AskUserQuestion first (in earlier phases)
+- Once your plan is finalized, use THIS tool to request approval
+
+**Important:** Do NOT use AskUserQuestion to ask "Is this plan okay?" or "Should I proceed?" - that's exactly what THIS tool does. ExitPlanMode inherently requests user approval of your plan.
+
+### Examples
+
+1. Initial task: "Search for and understand the implementation of vim mode in the codebase" - Do not use the exit plan mode tool because you are not planning the implementation steps of a task.
+2. Initial task: "Help me implement yank mode for vim" - Use the exit plan mode tool after you have finished planning the implementation steps of the task.
+3. Initial task: "Add a new feature to handle user authentication" - If unsure about auth method (OAuth, JWT, etc.), use AskUserQuestion first, then use exit plan mode tool after clarifying the approach.
+
+## 2. Input Schema（入参）
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `allowedPrompts` | `string (`Bash`)` | No | `-` | Deprecated: no longer used. |
+
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": {},
+  "properties": {
+    "allowedPrompts": {
+      "description": "Deprecated: no longer used.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "prompt": {
+            "description": "Semantic description of the action, e.g. "run tests", "install dependencies"",
+            "type": "string"
+          },
+          "tool": {
+            "description": "The tool this prompt applies to",
+            "enum": [
+              "Bash"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "prompt"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "type": "object"
+}
+```
+
+</details>
+
+## 3. Output / Return Contract（出参 / 返回语义）
+
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.

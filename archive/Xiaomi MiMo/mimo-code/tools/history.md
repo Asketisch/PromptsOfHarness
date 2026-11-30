@@ -1,4 +1,17 @@
-## 模板：`history.txt`
+---
+tool: history
+harness: mimo-code
+source_path: packages/cli/src/tool/history.ts
+evidence_paths:
+  - packages/cli/src/tool/history.ts
+  - packages/cli/src/tool/history.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `history`
+
+## 1. Description（模型可见描述）
 
 Search RAW conversation trajectory: prior user/assistant messages, tool inputs, tool errors.
 
@@ -16,18 +29,51 @@ Search and around return summaries only — one get call per part_id for full te
 
 Default scope is current project; pass scope="global" to search every project on this machine.
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `operation` | `enum (search, around, get)` | Yes | `-` |  |
+| `query` | `string` | No | `-` |  |
+| `scope` | `enum (project, global)` | No | `-` |  |
+| `session_id` | `string` | No | `-` |  |
+| `tool_name` | `string` | No | `-` |  |
+| `time_after` | `number` | No | `-` |  |
+| `time_before` | `number` | No | `-` |  |
+| `limit` | `integer` | No | `-` |  |
+| `message_id` | `string` | No | `-` |  |
+| `before` | `integer` | No | `-` |  |
+| `after` | `integer` | No | `-` |  |
+| `part_id` | `string` | No | `-` |  |
+| `offset` | `integer` | No | `-` | UTF-16 cursor; use next_offset from the previous page |
+| `length` | `integer` | No | `-` | Default 4000 |
+| `attachment` | `string` | No | `-` | Explicit single attachment locator from get |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-UTF-16 cursor; use next_offset from the previous page
+```ts
+z.object({
+    operation: z.enum(["search", "around", "get"]),
+    query: z.string().optional(),
+    scope: z.enum(["project", "global"]).optional(),
+    session_id: z.string().optional(),
+    tool_name: z.string().optional(),
+    time_after: z.number().finite().optional(),
+    time_before: z.number().finite().optional(),
+    limit: z.number().int().min(1).max(50).optional(),
+    message_id: z.string().optional(),
+    before: z.number().int().min(0).max(50).optional(),
+    after: z.number().int().min(0).max(50).optional(),
+    part_id: z.string().optional(),
+    offset: z.number().int().min(0).optional().describe("UTF-16 cursor; use next_offset from the previous page"),
+    length: z.number().int().min(1).max(8000).optional().describe("Default 4000"),
+    attachment: z.string().min(1).optional().describe("Explicit single attachment locator from get"),
+  })
+```
 
-## 参数描述 2
+</details>
 
-Default 4000
+## 3. Output / Return Contract（出参 / 返回语义）
 
-## 参数描述 3
-
-Explicit single attachment locator from get
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

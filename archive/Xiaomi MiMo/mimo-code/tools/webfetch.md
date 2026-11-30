@@ -1,4 +1,17 @@
-## 模板：`webfetch.txt`
+---
+tool: webfetch
+harness: mimo-code
+source_path: packages/cli/src/tool/webfetch.ts
+evidence_paths:
+  - packages/cli/src/tool/webfetch.ts
+  - packages/cli/src/tool/webfetch.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `webfetch`
+
+## 1. Description（模型可见描述）
 
 - Fetches content from a specified URL
 - Takes a URL and optional format as input
@@ -14,18 +27,30 @@ Usage notes:
   - This tool is read-only and does not modify any files
   - Results may be summarized if the content is very large
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `url` | `string` | Yes | `-` | The URL to fetch content from |
+| `format` | `string` | No | `"markdown"` | The format to return the content in (text, markdown, or html). Defaults to markdown. |
+| `timeout` | `number` | No | `-` | Optional timeout in seconds (max 120) |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-The URL to fetch content from
+```ts
+z.object({
+  url: z.string().describe("The URL to fetch content from"),
+  format: z
+    .enum(["text", "markdown", "html"])
+    .default("markdown")
+    .describe("The format to return the content in (text, markdown, or html). Defaults to markdown."),
+  timeout: z.number().describe("Optional timeout in seconds (max 120)").optional(),
+})
+```
 
-## 参数描述 2
+</details>
 
-The format to return the content in (text, markdown, or html). Defaults to markdown.
+## 3. Output / Return Contract（出参 / 返回语义）
 
-## 参数描述 3
-
-Optional timeout in seconds (max 120)
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

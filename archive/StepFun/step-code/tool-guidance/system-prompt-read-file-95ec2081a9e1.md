@@ -1,1 +1,0 @@
-Use read_file to inspect text with optional line ranges; if output is truncated, narrow the range or increase max_chars; supported image files are returned as images.

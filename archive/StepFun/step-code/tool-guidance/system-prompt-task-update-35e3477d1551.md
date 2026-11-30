@@ -1,1 +1,0 @@
-Use task_update to update todo progress, details, or dependencies; resumePlanId alone explicitly restores a historical checklist. It does not execute or schedule work.

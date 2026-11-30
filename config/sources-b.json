@@ -24,10 +24,11 @@
           "packages/core/src/managed-runtime/managed-prompt-admission.ts",
           "packages/core/src/prompts/prompt-registry.ts",
           "packages/core/src/goals/goal-continuation-prompt.ts",
-          "packages/core/src/agents/team/promptAddendum.ts"
+          "packages/core/src/agents/team/promptAddendum.ts",
+          "packages/core/src/subagents/builtin-agents.ts"
         ],
         "required": true,
-        "description": "System context ordering, managed admission, provider prompt registration and goal and team overlays.",
+        "description": "System context ordering, managed admission, provider prompt registration, built-in subagents, and goal/team overlays.",
         "classification": "runtime-source"
       },
       {
@@ -193,7 +194,8 @@
           "packages/plan/plan-mode/src/index.ts",
           "packages/goal/goal-round-driver/src/prompt.ts",
           "packages/subagent/subagent/src/child-agent.ts",
-          "packages/subagent/subagent/src/structured.ts"
+          "packages/subagent/subagent/src/structured.ts",
+          "packages/subagent/tool-subagent/src/index.ts"
         ],
         "required": true,
         "description": "Ordered prompt section assembly and scoped admission plus persona, tool, context, coordinator and mode contributions.",
@@ -448,7 +450,8 @@
         "patterns": [
           "packages/cli/src/session/system.ts",
           "packages/cli/src/session/prompt.ts",
-          "packages/cli/src/session/llm.ts"
+          "packages/cli/src/session/llm.ts",
+          "packages/cli/src/agent/agent.ts"
         ],
         "required": true,
         "description": "Prompt selection, environment and skill catalog composition, session injection and LLM request assembly.",

@@ -1,31 +1,55 @@
-Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call.
-
+---
+tool: edit
+harness: step-code
+source_path: packages/coding-agent/src/core/tools/edit.ts
+schema_origin: typebox
+output_contract: llm-content-and-display
 ---
 
-One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.
+# `edit`
 
----
+## 1. Description（模型可见描述）
 
 Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.
 
----
+## 2. Input Schema（入参）
 
-## 描述 1
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `oldText` | `string` | Yes | `-` | Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call. |
+| `newText` | `string` | Yes | `-` | Replacement text for this targeted edit. |
 
-Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call.
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-## 描述 2
+```ts
+Type.Object({
+		oldText: Type.String({
+			description:
+				"Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call.",
+		}),
+		newText: Type.String({ description: "Replacement text for this targeted edit." }),
+	})
+```
 
-Replacement text for this targeted edit.
+</details>
 
-## 描述 3
+## 3. Output / Return Contract（出参 / 返回语义）
 
-Path to the file to edit (relative or absolute)
+- Pi-mono `AgentToolResult`: returns `{ content: (TextContent | ImageContent)[], details }` (LLM receives `content`, UI reads `details`).
 
-## 描述 4
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
 
-One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead.
+```ts
+export interface EditToolDetails {
+	/** Display-oriented diff of the changes made */
+	diff: string;
+	/** Standard unified patch of the changes made */
+	patch: string;
+	/** Line number of the first change in the new file (for editor navigation) */
+	firstChangedLine?: number;
+}
+```
 
-## 描述 5
-
-Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.
+</details>

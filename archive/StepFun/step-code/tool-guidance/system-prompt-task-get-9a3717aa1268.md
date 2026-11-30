@@ -1,1 +1,0 @@
-Use task_get to read a todo item's full details and recorded dependencies, including completed ones.

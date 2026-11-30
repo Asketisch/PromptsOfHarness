@@ -1,1 +1,0 @@
-Use task_create to add a todo item to the active execution plan; newPlan starts a separate checklist and archives the current one. It records work rather than starting it.

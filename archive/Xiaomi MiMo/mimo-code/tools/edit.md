@@ -1,4 +1,17 @@
-## 模板：`edit.txt`
+---
+tool: edit
+harness: mimo-code
+source_path: packages/cli/src/tool/edit.ts
+evidence_paths:
+  - packages/cli/src/tool/edit.ts
+  - packages/cli/src/tool/edit.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `edit`
+
+## 1. Description（模型可见描述）
 
 Performs exact string replacements in files.
 
@@ -11,22 +24,29 @@ Usage:
 - The edit will FAIL if `old_string` is found multiple times in the file with an error "Found multiple matches for old_string. Provide more surrounding lines in old_string to identify the correct match." Either provide a larger string with more surrounding context to make it unique or use `replace_all` to change every instance of `old_string`.
 - Use `replace_all` for replacing and renaming strings across the file. This parameter is useful if you want to rename a variable for instance.
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `file_path` | `string` | Yes | `-` | Path to the file to modify |
+| `old_string` | `string` | Yes | `-` | The text to replace |
+| `new_string` | `string` | Yes | `-` | The text to replace it with (must be different from old_string) |
+| `replace_all` | `boolean` | No | `-` | Replace all occurrences of old_string (default false) |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-Path to the file to modify
+```ts
+z.object({
+  file_path: z.string().describe("Path to the file to modify"),
+  old_string: z.string().describe("The text to replace"),
+  new_string: z.string().describe("The text to replace it with (must be different from old_string)"),
+  replace_all: z.boolean().optional().describe("Replace all occurrences of old_string (default false)"),
+})
+```
 
-## 参数描述 2
+</details>
 
-The text to replace
+## 3. Output / Return Contract（出参 / 返回语义）
 
-## 参数描述 3
-
-The text to replace it with (must be different from old_string)
-
-## 参数描述 4
-
-Replace all occurrences of old_string (default false)
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

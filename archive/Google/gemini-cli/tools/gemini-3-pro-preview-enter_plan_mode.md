@@ -1,1 +1,0 @@
-Switch to Plan Mode to safely research, design, and plan complex changes using read-only tools.

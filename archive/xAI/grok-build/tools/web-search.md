@@ -1,1 +1,0 @@
-Search the web for up-to-date information, tailored for coding and software development tasks.

@@ -10,7 +10,16 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from prompt_archive import __main__ as archive, markdown_c, markdown_tools, assembled_a, assembled_b, assembled_c
+from prompt_archive import (
+    __main__ as archive,
+    assembled_a,
+    assembled_b,
+    assembled_c,
+    markdown_c,
+    skills as skills_mod,
+    subagents as subagents_mod,
+    tool_schema as tool_schema_mod,
+)
 from prompt_archive.manifest import load_manifest
 
 
@@ -119,7 +128,9 @@ class ArchiveFixtures:
         with (
             redirect_stdout(stdout), redirect_stderr(stderr),
             patch.object(markdown_c, "extract", side_effect=self.extract_fixture),
-            patch.object(markdown_tools, "extract", return_value=[]),
+            patch.object(tool_schema_mod, "extract_tools", return_value=[]),
+            patch.object(subagents_mod, "extract_subagents", return_value=[]),
+            patch.object(skills_mod, "extract_skills", return_value=[]),
             patch.object(assembled_a, "extract", return_value=[]),
             patch.object(assembled_b, "extract", return_value=[]),
             patch.object(assembled_c, "extract", return_value=[]),
@@ -135,7 +146,7 @@ class ArchiveFixtures:
         code, stderr = self.run_archive(*sources)
         self.assertEqual(code, 0, stderr)
         index = load_manifest((self.output / "INDEX.md").read_text(encoding="utf-8"))
-        self.assertEqual(index["format_version"], 1)
+        self.assertEqual(index["format_version"], 2)
         return index["sources"][0]
 
 class ArchiveTests(ArchiveFixtures, unittest.TestCase):
@@ -247,7 +258,7 @@ class ArchiveTests(ArchiveFixtures, unittest.TestCase):
 
         self.assertEqual(first, self.read_source(source))
         self.assertEqual([rule["count"] for rule in first["rules"]], [1, 1])
-        self.assertEqual(len(first["files"]), 2)
+        self.assertEqual(len(first["files"]), 3)
         self.assertEqual(self.archive_files(), before)
 
     def test_required_pattern_fails_even_when_another_pattern_matches(self):

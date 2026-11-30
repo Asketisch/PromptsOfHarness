@@ -1,0 +1,123 @@
+---
+tool: Edit
+harness: claude-code
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+evidence_paths:
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+  - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
+  - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
+  - Anthropic/claude-code/claude-code-desktop-fable-5.md
+  - Anthropic/claude-code/claude-code-fable-5.1.md
+  - Anthropic/claude-code/claude-code-fable-5.2.md
+  - Anthropic/claude-code/claude-code-fable-5.md
+  - Anthropic/claude-code/claude-code-haiku-4.5.md
+  - Anthropic/claude-code/claude-code-haiku-5.5.md
+  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
+  - Anthropic/claude-code/claude-code-headless-fable-5.2.md
+  - Anthropic/claude-code/claude-code-opus-4.6.md
+  - Anthropic/claude-code/claude-code-opus-4.7.md
+  - Anthropic/claude-code/claude-code-opus-4.8.md
+  - Anthropic/claude-code/claude-code-opus-5.5.md
+  - Anthropic/claude-code/claude-code-opus-5.md
+  - Anthropic/claude-code/claude-code-sonnet-4.6.md
+  - Anthropic/claude-code/claude-code-sonnet-5.5.md
+  - Anthropic/claude-code/claude-code-sonnet-5.md
+schema_origin: json-schema-snapshot
+output_contract: unstructured-text
+models:
+  - cloud-fable-5.1
+  - cloud-fable-5.2
+  - desktop-fable-5.1
+  - desktop-fable-5.2
+  - desktop-fable-5
+  - fable-5.1
+  - fable-5.2
+  - fable-5
+  - haiku-4.5
+  - haiku-5.5
+  - headless-fable-5.1
+  - headless-fable-5.2
+  - opus-4.6
+  - opus-4.7
+  - opus-4.8
+  - opus-5.5
+  - opus-5
+  - sonnet-4.6
+  - sonnet-5.5
+  - sonnet-5
+---
+
+# `Edit`
+
+## 1. Description（模型可见描述）
+
+### cloud-fable-5.1
+
+Performs exact string replacement in a file.
+
+- You must Read the file in this conversation before editing, or the call will fail.
+- `old_string` must match the file exactly, including indentation, and be unique — the edit fails otherwise. Strip the Read line prefix (line number + tab) before matching.
+- `replace_all: true` replaces every occurrence instead.
+
+### haiku-4.5
+
+Performs exact string replacements in files.
+
+Usage:
+- You must use your `Read` tool at least once in the conversation before editing. This tool will error if you attempt an edit without reading the file.
+- When editing text from Read tool output, ensure you preserve the exact indentation (tabs/spaces) as it appears AFTER the line number prefix. The line number prefix format is: line number + tab. Everything after that is the actual file content to match. Never include any part of the line number prefix in the old_string or new_string.
+- ALWAYS prefer editing existing files in the codebase. NEVER write new files unless explicitly required.
+- Only use emojis if the user explicitly requests it. Avoid adding emojis to files unless asked.
+- The edit will FAIL if `old_string` is not unique in the file. Either provide a larger string with more surrounding context to make it unique or use `replace_all` to change every instance of `old_string`.
+- Use `replace_all` for replacing and renaming strings across the file. This parameter is useful if you want to rename a variable for instance.
+
+## 2. Input Schema（入参）
+
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `file_path` | `string` | Yes | `-` | The absolute path to the file to modify |
+| `new_string` | `string` | Yes | `-` | The text to replace it with (must be different from old_string) |
+| `old_string` | `string` | Yes | `-` | The text to replace |
+| `replace_all` | `boolean` | No | `false` | Replace all occurrences of old_string (default false) |
+
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "file_path": {
+      "description": "The absolute path to the file to modify",
+      "type": "string"
+    },
+    "new_string": {
+      "description": "The text to replace it with (must be different from old_string)",
+      "type": "string"
+    },
+    "old_string": {
+      "description": "The text to replace",
+      "type": "string"
+    },
+    "replace_all": {
+      "default": false,
+      "description": "Replace all occurrences of old_string (default false)",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "file_path",
+    "old_string",
+    "new_string"
+  ],
+  "type": "object"
+}
+```
+
+</details>
+
+## 3. Output / Return Contract（出参 / 返回语义）
+
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.

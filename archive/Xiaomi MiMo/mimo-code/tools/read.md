@@ -1,4 +1,17 @@
-## 模板：`read.txt`
+---
+tool: read
+harness: mimo-code
+source_path: packages/cli/src/tool/read.ts
+evidence_paths:
+  - packages/cli/src/tool/read.ts
+  - packages/cli/src/tool/read.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `read`
+
+## 1. Description（模型可见描述）
 
 Read a file or directory from the local filesystem. If the path does not exist, an error is returned.
 
@@ -15,18 +28,27 @@ Usage:
 - Avoid tiny repeated slices (30 line chunks). If you need more context, read a larger window.
 - This tool reads text files and directories only. Binary files, including images, PDFs, audio and video, are not read by this tool.
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `file_path` | `string` | Yes | `-` | Path to the file or directory |
+| `offset` | `number` | No | `-` | The line number to start reading from (1-indexed) |
+| `limit` | `number` | No | `-` | The maximum number of lines to read (defaults to 2000) |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-Path to the file or directory
+```ts
+z.object({
+  file_path: z.string().describe("Path to the file or directory"),
+  offset: z.coerce.number().describe("The line number to start reading from (1-indexed)").optional(),
+  limit: z.coerce.number().describe("The maximum number of lines to read (defaults to 2000)").optional(),
+})
+```
 
-## 参数描述 2
+</details>
 
-The line number to start reading from (1-indexed)
+## 3. Output / Return Contract（出参 / 返回语义）
 
-## 参数描述 3
-
-The maximum number of lines to read (defaults to 2000)
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

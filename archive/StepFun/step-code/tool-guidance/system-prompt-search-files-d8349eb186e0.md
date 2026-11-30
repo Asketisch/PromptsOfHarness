@@ -1,1 +1,0 @@
-Use search_files for regular-expression content searches and prefer it over shell grep.

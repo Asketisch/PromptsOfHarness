@@ -1,1 +1,0 @@
-Use edit_file for precise literal search/replace edits; the search text must match the current file exactly, and use replace_all only when every occurrence should change.

@@ -1,4 +1,17 @@
-## 模板：`write.txt`
+---
+tool: write
+harness: mimo-code
+source_path: packages/cli/src/tool/write.ts
+evidence_paths:
+  - packages/cli/src/tool/write.ts
+  - packages/cli/src/tool/write.txt
+schema_origin: zod-contract
+output_contract: tool-result-with-metadata
+---
+
+# `write`
+
+## 1. Description（模型可见描述）
 
 Writes a file to the local filesystem.
 
@@ -11,14 +24,25 @@ Usage:
 - Only use emojis if the user explicitly requests it. Avoid writing emojis to files unless asked.
 - For large files, prefer writing the content in multiple smaller steps rather than one big call: a single very large write may exceed the output limit and get truncated, leaving the file incomplete or corrupted. Write an initial portion with this tool, then add the remaining sections with follow-up Edit tool calls.
 
----
+## 2. Input Schema（入参）
 
-## 参数及其他工具说明
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `content` | `string` | Yes | `-` | The content to write to the file |
+| `file_path` | `string` | Yes | `-` | Path to the file to write |
 
-## 参数描述 1
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-The content to write to the file
+```ts
+z.object({
+        content: z.string().describe("The content to write to the file"),
+        file_path: z.string().describe("Path to the file to write"),
+      })
+```
 
-## 参数描述 2
+</details>
 
-Path to the file to write
+## 3. Output / Return Contract（出参 / 返回语义）
+
+- Returns MiMo `Tool.Result` `{ title, metadata, output }` where `output` goes to the model and `metadata` to session/UI state.

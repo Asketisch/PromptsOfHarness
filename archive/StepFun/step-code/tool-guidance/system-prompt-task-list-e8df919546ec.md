@@ -1,1 +1,0 @@
-Use task_list to recover todo progress or choose the next open item; blockedBy contains only unfinished prerequisites.

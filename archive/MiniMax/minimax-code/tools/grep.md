@@ -1,31 +1,63 @@
-Search file contents for a pattern. Returns matching lines with file paths and line numbers. Respects .gitignore. Output is truncated to ${DEFAULT_LIMIT} matches or ${DEFAULT_MAX_BYTES / 1024}KB (whichever is hit first). Long lines are truncated to ${GREP_MAX_LINE_LENGTH} chars.
-
+---
+tool: grep
+harness: minimax-code
+source_path: third_party/pi-mono/packages/coding-agent/src/core/tools/grep.ts
+schema_origin: typebox
+output_contract: llm-content-and-display
 ---
 
-## 描述 1
+# `grep`
 
-Search pattern (regex or literal string)
+## 1. Description（模型可见描述）
 
-## 描述 2
+Search file contents for a pattern. Returns matching lines with file paths and line numbers. Respects .gitignore. Output is truncated to ${DEFAULT_LIMIT} matches or ${DEFAULT_MAX_BYTES / 1024}KB (whichever is hit first). Long lines are truncated to ${GREP_MAX_LINE_LENGTH} chars.
 
-Directory or file to search (default: current directory)
+## 2. Input Schema（入参）
 
-## 描述 3
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `pattern` | `string` | Yes | `-` | Search pattern (regex or literal string) |
+| `path` | `string` | No | `current directory)"` | Directory or file to search (default: current directory) |
+| `glob` | `string` | No | `-` | Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts' |
+| `ignoreCase` | `boolean` | No | `false)"` | Case-insensitive search (default: false) |
+| `literal` | `boolean` | No | `false)"` | Treat pattern as literal string instead of regex (default: false) |
+| `context` | `number` | No | `0)"` | Number of lines to show before and after each match (default: 0) |
+| `limit` | `number` | No | `100)"` | Maximum number of matches to return (default: 100) |
 
-Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'
+<details>
+<summary>Raw Input Schema / Source Contract</summary>
 
-## 描述 4
+```ts
+Type.Object({
+	pattern: Type.String({ description: "Search pattern (regex or literal string)" }),
+	path: Type.Optional(Type.String({ description: "Directory or file to search (default: current directory)" })),
+	glob: Type.Optional(Type.String({ description: "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'" })),
+	ignoreCase: Type.Optional(Type.Boolean({ description: "Case-insensitive search (default: false)" })),
+	literal: Type.Optional(
+		Type.Boolean({ description: "Treat pattern as literal string instead of regex (default: false)" }),
+	),
+	context: Type.Optional(
+		Type.Number({ description: "Number of lines to show before and after each match (default: 0)" }),
+	),
+	limit: Type.Optional(Type.Number({ description: "Maximum number of matches to return (default: 100)" })),
+})
+```
 
-Case-insensitive search (default: false)
+</details>
 
-## 描述 5
+## 3. Output / Return Contract（出参 / 返回语义）
 
-Treat pattern as literal string instead of regex (default: false)
+- Pi-mono `AgentToolResult`: returns `{ content: (TextContent | ImageContent)[], details }` (LLM receives `content`, UI reads `details`).
 
-## 描述 6
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
 
-Number of lines to show before and after each match (default: 0)
+```ts
+export interface GrepToolDetails {
+	truncation?: TruncationResult;
+	matchLimitReached?: number;
+	linesTruncated?: boolean;
+}
+```
 
-## 描述 7
-
-Maximum number of matches to return (default: 100)
+</details>

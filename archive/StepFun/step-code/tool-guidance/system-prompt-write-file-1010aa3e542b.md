@@ -1,1 +1,0 @@
-Use write_file for new files or deliberate full replacement; for an existing file prefer edit_file and preserve its line-ending style.

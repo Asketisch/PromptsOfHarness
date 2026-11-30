@@ -34,10 +34,12 @@
           "codex-rs/models-manager/src/model_info.rs",
           "codex-rs/models-manager/src/manager.rs",
           "codex-rs/core/src/session/mod.rs",
-          "codex-rs/core/src/session/turn.rs"
+          "codex-rs/core/src/session/turn.rs",
+          "codex-rs/core/src/agent/role.rs",
+          "codex-rs/core/assets/agent/builtins/*.toml"
         ],
         "required": true,
-        "description": "模型与配置决策、会话上下文和发送前组装。",
+        "description": "模型与配置决策、内置 subagent 角色定义及 TOML 覆盖、会话上下文与发送前组装。",
         "classification": "runtime-source"
       },
       {
@@ -140,6 +142,9 @@
     "notes": [
       "模型目录可由服务端刷新或由本地配置覆写。目录、默认文本与历史模型模板各自有独立用途。",
       "权限、协作模式、环境、技能及插件说明可在后续消息中注入。工具集合受模型、能力开关、MCP 和运行环境影响。"
+    ],
+    "allow_empty": [
+      "codex-rs/core/assets/agent/builtins/explorer.toml"
     ]
   },
   {
@@ -156,13 +161,12 @@
           "apps/zcode-cli/packages/core/src/context/builder.ts",
           "apps/zcode-cli/packages/core/src/context/dynamic-sections.ts",
           "apps/zcode-cli/packages/core/src/context/sections/*.ts",
-          "apps/zcode-cli/packages/core/src/subagent/system-prompt.ts",
-          "apps/zcode-cli/packages/core/src/subagent/explore.ts",
+          "apps/zcode-cli/packages/core/src/subagent/*.ts",
           "apps/zcode-cli/packages/core/src/compact/prompt.ts",
           "apps/zcode-cli/packages/core/src/runtime/helpers/runtime-provider-request-messages.ts"
         ],
         "required": true,
-        "description": "默认提示词静态与动态拼装、子代理、压缩及模型投影分支。",
+        "description": "默认提示词静态与动态拼装、内置子代理与 MCP 配置、压缩及模型投影分支。",
         "classification": "runtime-source"
       },
       {
@@ -181,48 +185,24 @@
           "apps/zcode-cli/packages/core/src/tool/model-contract.ts",
           "apps/zcode-cli/packages/core/src/tool/tool-visibility.ts",
           "apps/zcode-cli/packages/core/src/tool/provider-visible-order.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/index.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/agent.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/ask-user-question.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/bash-metadata.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/bash-prompt.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/edit.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/glob.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/grep.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/node-repl.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/plan-mode.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/plan-mode-prompts.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/read.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/skill.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/todo.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/tool-search.ts",
-          "apps/zcode-cli/packages/core/src/tool/handlers/write.ts"
+          "apps/zcode-cli/packages/core/src/tool/handlers/*.ts",
+          "apps/zcode-cli/packages/core/src/tool/search/description.ts",
+          "apps/zcode-cli/packages/contracts/src/tools/*.ts"
         ],
         "required": true,
-        "description": "声明注册、可见性与代表性的内置文件、搜索、终端、模式和技能工具。",
+        "description": "声明注册、可见性、内置工具处理器与 `@zcode/contracts` 入参/出参契约定义。",
         "classification": "tool-definition"
       },
       {
         "category": "skills",
         "patterns": [
-          "apps/zcode-cli/packages/bundled-skills/skills/dynamic-workflows/*.md",
-          "apps/zcode-cli/packages/skill-creator-plugin/skills/skill-creator/SKILL.md",
-          "apps/zcode-cli/packages/zcode-guide-plugin/skills/*/SKILL.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/*/SKILL.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/brainstorming/spec-document-reviewer-prompt.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/brainstorming/visual-companion.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/requesting-code-review/code-reviewer.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/subagent-driven-development/*-prompt.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/systematic-debugging/condition-based-waiting.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/systematic-debugging/defense-in-depth.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/systematic-debugging/root-cause-tracing.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/test-driven-development/testing-anti-patterns.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/using-superpowers/references/*.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/writing-skills/*.md",
-          "apps/zcode-cli/packages/superpowers-plugin/skills/writing-skills/examples/*.md"
+          "apps/zcode-cli/packages/bundled-skills/skills/**/*",
+          "apps/zcode-cli/packages/skill-creator-plugin/skills/**/*",
+          "apps/zcode-cli/packages/zcode-guide-plugin/skills/**/*",
+          "apps/zcode-cli/packages/superpowers-plugin/skills/**/*"
         ],
         "required": true,
-        "description": "随 CLI 和精选插件提供的技能正文与参考文档。",
+        "description": "随 CLI 和精选插件提供的技能正文、配套脚本及参考资源。",
         "classification": "skill-content"
       },
       {
@@ -296,11 +276,17 @@
         "patterns": [
           "packages/core/src/prompts/promptProvider.ts",
           "packages/core/src/prompts/prompt-registry.ts",
+          "packages/core/src/prompts/mcp-prompts.ts",
           "packages/core/src/core/prompts.ts",
-          "packages/core/src/core/client.ts"
+          "packages/core/src/core/client.ts",
+          "packages/core/src/agents/codebase-investigator.ts",
+          "packages/core/src/agents/generalist-agent.ts",
+          "packages/core/src/agents/cli-help-agent.ts",
+          "packages/core/src/agents/browser/browserAgentDefinition.ts",
+          "packages/core/src/agents/skill-extraction-agent.ts"
         ],
         "required": true,
-        "description": "按模型能力、审批模式、交互设置和已启用工具组装并注入提示词。",
+        "description": "按模型能力、审批模式、内置 subagent 与 MCP 协议组装并注入提示词。",
         "classification": "runtime-source"
       },
       {
@@ -310,32 +296,10 @@
           "packages/core/src/tools/tools.ts",
           "packages/core/src/tools/tool-registry.ts",
           "packages/core/src/tools/tool-names.ts",
-          "packages/core/src/tools/activate-skill.ts",
-          "packages/core/src/tools/ask-user.ts",
-          "packages/core/src/tools/complete-task.ts",
-          "packages/core/src/tools/edit.ts",
-          "packages/core/src/tools/enter-plan-mode.ts",
-          "packages/core/src/tools/exit-plan-mode.ts",
-          "packages/core/src/tools/get-internal-docs.ts",
-          "packages/core/src/tools/glob.ts",
-          "packages/core/src/tools/grep.ts",
-          "packages/core/src/tools/jit-context.ts",
-          "packages/core/src/tools/list-mcp-resources.ts",
-          "packages/core/src/tools/ls.ts",
-          "packages/core/src/tools/mcp-tool.ts",
-          "packages/core/src/tools/memoryTool.ts",
-          "packages/core/src/tools/read-file.ts",
-          "packages/core/src/tools/read-many-files.ts",
-          "packages/core/src/tools/read-mcp-resource.ts",
-          "packages/core/src/tools/ripGrep.ts",
-          "packages/core/src/tools/shell.ts",
-          "packages/core/src/tools/shellBackgroundTools.ts",
-          "packages/core/src/tools/topicTool.ts",
-          "packages/core/src/tools/trackerTools.ts",
-          "packages/core/src/tools/web-fetch.ts",
-          "packages/core/src/tools/web-search.ts",
-          "packages/core/src/tools/write-file.ts",
-          "packages/core/src/tools/write-todos.ts"
+          "packages/core/src/tools/definitions/coreTools.ts",
+          "packages/core/src/tools/definitions/base-declarations.ts",
+          "packages/core/src/tools/definitions/__snapshots__/coreToolsModelSnapshots.test.ts.snap",
+          "packages/core/src/tools/*.ts"
         ],
         "required": true,
         "description": "核心注册、模型函数声明和内置工具的描述及参数源。",
@@ -430,10 +394,11 @@
           "packages/agent-core-v2/src/app/agentProfileCatalog/builtinAgentProfileLoaderService.ts",
           "packages/agent-core-v2/src/agent/profile/profileService.ts",
           "packages/agent-core-v2/src/agent/loop/profileAdapter.ts",
-          "packages/agent-core-v2/src/agent/loop/promptProjection.ts"
+          "packages/agent-core-v2/src/agent/loop/promptProjection.ts",
+          "packages/agent-core-v2/src/session/agentLifecycle/profile/profiles.ts"
         ],
         "required": true,
-        "description": "角色模板渲染、角色配置绑定和请求投影。",
+        "description": "角色模板渲染、内置 subagent 注册、角色配置绑定与请求投影。",
         "classification": "runtime-source"
       },
       {
@@ -442,13 +407,12 @@
           "packages/agent-core-v2/src/agent/toolRegistry/*.ts",
           "packages/agent-core-v2/src/agent/tools/*/*.md",
           "packages/agent-core-v2/src/agent/tools/*/*/*.md",
+          "packages/agent-core-v2/src/agent/tools/*/*.ts",
+          "packages/agent-core-v2/src/agent/tools/*/*/*.ts",
           "packages/agent-core-v2/src/features/*/tools/*/*.md",
+          "packages/agent-core-v2/src/features/*/tools/*/*.ts",
           "packages/agent-core-v2/src/features/skill/tools/skill.md",
-          "packages/agent-core-v2/src/features/skill/tools/skill.ts",
-          "packages/agent-core-v2/src/agent/tools/agent/agentTool.ts",
-          "packages/agent-core-v2/src/agent/tools/edit/editTool.ts",
-          "packages/agent-core-v2/src/agent/tools/os/bash/bashTool.ts",
-          "packages/agent-core-v2/src/agent/tools/os/read/readTool.ts"
+          "packages/agent-core-v2/src/features/skill/tools/skill.ts"
         ],
         "required": true,
         "description": "注册入口、内置工具 Markdown 描述及代表性的 TypeScript 声明。",
