@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -52,7 +53,13 @@ models:
 
 ## 1. Description（模型可见描述）
 
+### cloud-fable-5.1
+
 Cancel a cron job previously scheduled with CronCreate. Removes it from the in-memory session store.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `CronDeleteInput` / `CronDeleteOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -85,3 +92,17 @@ Cancel a cron job previously scheduled with CronCreate. Removes it from the in-m
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `CronDeleteOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `id` (`string`), `endedLoopWakeup` (`true`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface CronDeleteOutput {
+  id: string;
+  endedLoopWakeup?: true;
+}
+```
+
+</details>

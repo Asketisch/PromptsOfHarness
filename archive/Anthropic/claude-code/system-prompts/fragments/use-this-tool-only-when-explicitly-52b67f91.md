@@ -1,0 +1,46 @@
+<!--
+source_module: "/$bunfs/root/chunk-phrexq3n.js"
+ccVersion: "2.1.332"
+expressions:
+  - var_0: "e?\"working copy\":\"git worktree\""
+  - var_1: "e?\"version control\":\"git\""
+  - var_2: "e?\"the normal\":\"normal git\""
+  - var_3: "e?\"\":`- ${o?\"To create a new worktree, must\":\"Must\"} be in a git repository, OR have WorktreeCreate/WorktreeRemove hooks"
+  - var_4: "e?\"- Creates a working copy with the project's version control; the result gives its path. What it starts from is govern"
+  - var_5: "o?\"worktree that already exists. The path must be a working copy that the project's version control lists for the curren"
+  - var_6: "o?\"a git worktree must lie\":\"the target must be a worktree\""
+  - var_7: "\"\""
+-->
+Use this tool ONLY when explicitly instructed to work in a worktree — either by the user directly, or by project instructions (CLAUDE.md / memory). This tool creates an isolated ${var_0} and switches the current session into it.
+
+## When to Use
+
+- The user explicitly says "worktree" (e.g., "start a worktree", "work in a worktree", "create a worktree", "use a worktree")
+- CLAUDE.md or memory instructions direct you to work in a worktree for the current task
+
+## When NOT to Use
+
+- The user asks to create a branch, switch branches, or work on a different branch — use ${var_1} commands instead
+- The user asks to fix a bug or work on a feature — use ${var_2} workflow unless worktrees are explicitly requested by the user or project instructions
+- Never use this tool unless "worktree" is explicitly mentioned by the user or in CLAUDE.md / memory instructions
+
+## Requirements
+
+${var_3}- Must not already be in a worktree session when creating a new worktree (`name`); switching into another existing worktree via `path` is allowed
+
+## Behavior
+
+${var_4}
+- Switches the session's working directory to the new worktree
+- Use ExitWorktree to leave the worktree mid-session (keep or remove). On session exit, if still in the worktree, the user will be prompted to keep or remove it
+
+## Entering an existing worktree
+
+Pass `path` instead of `name` to switch the session into a ${var_5} ExitWorktree will not remove a worktree entered this way; use `action: "keep"` to return to the original directory.
+
+Switching with `path` also works when the session is already in a worktree (the previous worktree is left on disk, untouched, and only the new one is tracked for exit-time cleanup), and from agents whose working directory was pinned at launch (subagent isolation or explicit cwd). In both cases ${var_6} under `.claude/worktrees/` of the same repository, and from a pinned agent the switch only affects this agent, not the parent session. After a further switch, previously-visited worktrees are no longer writable — re-issue EnterWorktree with `path` to return to one.
+${var_7}
+## Parameters
+
+- `name` (optional): A name for a new worktree. If neither `name` nor `path` is provided, a random name is generated.
+- `path` (optional): Path to an existing worktree to enter instead of creating one — of the current repository, or (on first entry from the launch directory) of a repository nested inside it. Mutually exclusive with `name`.

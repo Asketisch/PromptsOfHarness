@@ -1,0 +1,5 @@
+<!--
+source_module: "/$bunfs/root/chunk-2xfa5tj2.js"
+ccVersion: "2.1.332"
+-->
+Only with `type_url` and no `file_path`: when the new Artifact opens for the person. Claude passes "after_first_write" when it will fill the Artifact right after creating it with a files publish to its url, so the person does not first see it empty. The Artifact then opens on that first write. Otherwise Claude omits it, and the Artifact opens when created; Claude always omits it for a type whose content it writes through a connector, such as a Claude Docs document, since no publish or store write follows to open it.

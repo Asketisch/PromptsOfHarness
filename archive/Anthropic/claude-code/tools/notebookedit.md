@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -52,6 +53,8 @@ models:
 
 ## 1. Description（模型可见描述）
 
+### cloud-fable-5.1
+
 Replaces, inserts, or deletes a single cell in a Jupyter notebook (.ipynb file).
 
 Usage:
@@ -59,6 +62,10 @@ Usage:
 - `notebook_path` must be an absolute path.
 - `cell_id` is the `id` attribute shown in the Read tool's `<cell id="...">` output. It is required for `replace` and `delete`.
 - `edit_mode` defaults to `replace`. Use `insert` to add a new cell after the cell with the given `cell_id` (or at the beginning of the notebook if `cell_id` is omitted) — `cell_type` is required when inserting. Use `delete` to remove the cell.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `NotebookEditInput` / `NotebookEditOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -121,3 +128,55 @@ Usage:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `NotebookEditOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `new_source` (`string`), `old_source` (`string`), `cell_id` (`string`), `cell_type` (`"code" | "markdown"`), `language` (`string`), `edit_mode` (`string`), `error` (`string`), `notebook_path` (`string`), `original_file` (`string`), `updated_file` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface NotebookEditOutput {
+  /**
+   * The new source code that was written to the cell
+   */
+  new_source: string;
+  /**
+   * The previous cell source (replace/delete only). Enables cell-relative diff rendering without re-reading the notebook.
+   */
+  old_source?: string;
+  /**
+   * The ID of the cell that was edited
+   */
+  cell_id?: string;
+  /**
+   * The type of the cell
+   */
+  cell_type: "code" | "markdown";
+  /**
+   * The programming language of the notebook
+   */
+  language: string;
+  /**
+   * The edit mode that was used
+   */
+  edit_mode: string;
+  /**
+   * Error message if the operation failed
+   */
+  error?: string;
+  /**
+   * The path to the notebook file
+   */
+  notebook_path: string;
+  /**
+   * The original notebook content before modification
+   */
+  original_file: string;
+  /**
+   * The updated notebook content after modification
+   */
+  updated_file: string;
+}
+```
+
+</details>

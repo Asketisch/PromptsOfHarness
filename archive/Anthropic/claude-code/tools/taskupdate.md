@@ -10,8 +10,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -133,9 +134,23 @@ Make sure to read a task's latest state using `TaskGet` before updating it.
 
 Mark task as in progress when starting work:
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskUpdateInput` / `TaskUpdateOutput`.
+
 ## 2. Input Schema（入参）
 
-*(No parameters or schema dynamically composed at runtime.)*
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `taskId` | `string` | Yes | `-` | The ID of the task to update |
+| `subject` | `string` | No | `-` | New subject for the task |
+| `description` | `string` | No | `-` | New description for the task |
+| `activeForm` | `string` | No | `-` | Present continuous form shown in spinner when in_progress (e.g., "Running tests") |
+| `status` | `("pending" | "in_progress" | "completed") | "deleted"` | No | `-` | New status for the task |
+| `addBlocks` | `string[]` | No | `-` | Task IDs that this task blocks |
+| `addBlockedBy` | `string[]` | No | `-` | Task IDs that block this task |
+| `owner` | `string` | No | `-` | New owner for the task |
+| `metadata` | `{ [k: string]: unknown; }` | No | `-` | Metadata keys to merge into the task. Set a key to null to delete it. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -149,3 +164,23 @@ Mark task as in progress when starting work:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `TaskUpdateOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `success` (`boolean`), `taskId` (`string`), `updatedFields` (`string[]`), `error` (`string`), `statusChange` (`{ from: string; to: string; }`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface TaskUpdateOutput {
+  success: boolean;
+  taskId: string;
+  updatedFields: string[];
+  error?: string;
+  statusChange?: {
+    from: string;
+    to: string;
+  };
+}
+```
+
+</details>

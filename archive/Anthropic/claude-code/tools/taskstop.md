@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -70,6 +71,10 @@ models:
 - Returns a success or failure status
 - Use this tool when you need to terminate a long-running task
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskStopInput` / `TaskStopOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -103,3 +108,31 @@ models:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `TaskStopOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `message` (`string`), `task_id` (`string`), `task_type` (`string`), `command` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface TaskStopOutput {
+  /**
+   * Status message about the operation
+   */
+  message: string;
+  /**
+   * The ID of the task that was stopped
+   */
+  task_id: string;
+  /**
+   * The type of the task that was stopped
+   */
+  task_type: string;
+  /**
+   * The command or description of the stopped task
+   */
+  command?: string;
+}
+```
+
+</details>

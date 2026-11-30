@@ -275,11 +275,24 @@
       {
         "category": "snapshots",
         "patterns": [
-          "*/*.md",
-          "*/**/*.md"
+          "Anthropic/*.md",
+          "Anthropic/**/*.md",
+          "DeepSeek/*.md",
+          "GLM/**/*.md",
+          "Google/*.md",
+          "Google/**/*.md",
+          "Kimi/*.md",
+          "Meta/*.md",
+          "Meta/**/*.md",
+          "MiniMax/*.md",
+          "OpenAI/*.md",
+          "OpenAI/**/*.md",
+          "Qwen/*.md",
+          "xAI/*.md",
+          "xAI/**/*.md"
         ],
         "required": true,
-        "description": "Vendor prompt snapshots, skill text, output styles, and Markdown reference files in the community archive.",
+        "description": "Official AI vendor prompt snapshots, skill text, output styles, and Markdown reference files from the community archive (excluding Cursor and miscellaneous third-party apps).",
         "classification": "third-party-reference"
       },
       {
@@ -325,20 +338,13 @@
     ],
     "candidate_roots": [
       "Anthropic",
-      "Cursor",
       "DeepSeek",
       "GLM",
       "Google",
       "Kimi",
       "Meta",
-      "Microsoft",
       "MiniMax",
-      "Misc",
-      "Mistral",
-      "Notion",
       "OpenAI",
-      "Perplexity",
-      "Pi",
       "Qwen",
       "xAI"
     ],
@@ -348,95 +354,39 @@
     ]
   },
   {
-    "id": "claude-code-system-prompts",
-    "vendor": "PiebaldAI",
-    "repo": "https://github.com/Piebald-AI/claude-code-system-prompts",
-    "local": "claude-code-system-prompts",
+    "id": "claude-code-npm",
+    "vendor": "Anthropic",
+    "repo": "https://github.com/anthropics/claude-code",
+    "npm_package": "@anthropic-ai/claude-code",
+    "npm_binary_package": "@anthropic-ai/claude-code-linux-x64",
+    "transport": "npm",
+    "local": "claude-code-npm",
     "kind": "third-party",
-    "license": "The project carries a Piebald LLC MIT license. Anthropic text is identified as extracted third-party material.",
+    "license": "Proprietary Anthropic license (LICENSE.md in @anthropic-ai/claude-code). Static schema and literal string reference extraction only; native binaries are never executed.",
     "rules": [
-      {
-        "category": "system-prompts",
-        "patterns": [
-          "system-prompts/system-prompt-*.md"
-        ],
-        "required": true,
-        "description": "System prompt fragments extracted from Claude Code.",
-        "classification": "third-party-reference"
-      },
-      {
-        "category": "runtime-reminders",
-        "patterns": [
-          "system-prompts/system-reminder-*.md"
-        ],
-        "required": true,
-        "description": "Context-dependent system reminders extracted from Claude Code.",
-        "classification": "third-party-reference"
-      },
-      {
-        "category": "agent-workflows",
-        "patterns": [
-          "system-prompts/agent-prompt-*.md"
-        ],
-        "required": true,
-        "description": "Built-in agents and utility prompts, including Explore and Plan.",
-        "classification": "third-party-reference"
-      },
       {
         "category": "tool-definitions",
         "patterns": [
-          "system-prompts/tool-description-*.md",
-          "system-prompts/tool-parameter-*.md"
+          "package/sdk-tools.d.ts"
         ],
         "required": true,
-        "description": "Built-in tool descriptions and parameter guidance.",
-        "classification": "third-party-reference"
+        "description": "Official TypeScript ToolInputSchemas and ToolOutputSchemas distributed in `@anthropic-ai/claude-code`.",
+        "classification": "npm-package-definition"
       },
       {
-        "category": "skills",
+        "category": "npm-binary-bundle",
         "patterns": [
-          "system-prompts/skill-*.md"
+          "package/claude"
         ],
-        "required": true,
-        "description": "Embedded skill and feature instructions.",
-        "classification": "third-party-reference"
-      },
-      {
-        "category": "embedded-data",
-        "patterns": [
-          "system-prompts/data-*.md"
-        ],
-        "required": true,
-        "description": "Additional extracted templates and application strings.",
-        "classification": "third-party-reference"
-      },
-      {
-        "category": "archive-index",
-        "patterns": [
-          "README.md",
-          "CHANGELOG.md"
-        ],
-        "required": true,
-        "description": "Catalog, extraction scope, and release history.",
-        "classification": "third-party-reference"
-      },
-      {
-        "category": "licenses",
-        "patterns": [
-          "LICENSE"
-        ],
-        "required": true,
-        "description": "Piebald LLC license declaration.",
-        "classification": "license"
+        "required": false,
+        "description": "Bundled JS modules read statically from the ELF `.bun` section without executing the binary.",
+        "classification": "npm-binary-bundle"
       }
     ],
-    "candidate_roots": [
-      "system-prompts"
-    ],
+    "candidate_roots": [],
     "notes": [
-      "The pinned repository snapshot documents Claude Code v2.1.331. The extractor reports individual strings from the compiled npm distribution.",
-      "Conditionally included fragments retain interpolation placeholders. Active configuration and session state determine the runtime assembly.",
-      "The repository license identifies Piebald LLC. Rights in independently extracted Anthropic text are unverified."
+      "Extracted directly in pure Python from Anthropic's official npm packages (`@anthropic-ai/claude-code` and `@anthropic-ai/claude-code-linux-x64`).",
+      "Tool input/output schemas come verbatim from `package/sdk-tools.d.ts`; JS prompt fragments and built-in subagent literals are decoded statically from ELF `.bun` section modules (`loader == 1`)."
     ]
   }
 ]

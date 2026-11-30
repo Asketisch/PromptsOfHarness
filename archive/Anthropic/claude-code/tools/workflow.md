@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -442,6 +443,10 @@ Before writing a script, load the `workflow-authoring` skill — the workflow au
 
 This session has the default workflow size guideline: medium — keep workflows under 10 agents. This is a guideline, not a hard limit — follow it unless the user's prompt calls for a different scale. The user can raise or remove it with "Dynamic workflow size" in /config.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `WorkflowInput` / `WorkflowOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -501,3 +506,50 @@ This session has the default workflow size guideline: medium — keep workflows 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `WorkflowOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `status` (`"async_launched" | "remote_launched"`), `taskId` (`string`), `taskType` (`"local_workflow" | "remote_agent"`), `workflowName` (`string`), `runId` (`string`), `summary` (`string`), `transcriptDir` (`string`), `scriptPath` (`string`), `sessionUrl` (`string`), `warning` (`string`), `error` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface WorkflowOutput {
+  status: "async_launched" | "remote_launched";
+  taskId: string;
+  /**
+   * TaskType of the registered background task — 'local_workflow' for in-process runs, 'remote_agent' when remote:true dispatches to CCR. Set on all new writes; absent only on transcripts written before this field existed.
+   */
+  taskType?: "local_workflow" | "remote_agent";
+  /**
+   * meta.name from the workflow script — same value as task_started.workflow_name. Set on all new writes; absent only on transcripts written before this field existed.
+   */
+  workflowName?: string;
+  /**
+   * Local workflow run identifier for resumeFromRunId. Absent for remote_launched (the CCR session URL is the resume handle there) and on transcripts written before this field existed.
+   */
+  runId?: string;
+  summary?: string;
+  /**
+   * Directory where subagent transcripts are written during execution
+   */
+  transcriptDir?: string;
+  /**
+   * Path to the persisted workflow script for this invocation. Editable via Write/Edit; pass back as `scriptPath` to re-run without resending the script.
+   */
+  scriptPath?: string;
+  /**
+   * CCR session URL when status is remote_launched
+   */
+  sessionUrl?: string;
+  /**
+   * Non-blocking heads-up (e.g. local git state diverges from the pushed branch the cloud session will clone)
+   */
+  warning?: string;
+  /**
+   * Set if syntax check failed
+   */
+  error?: string;
+}
+```
+
+</details>

@@ -16,8 +16,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - fable-5.1
   - fable-5.2
@@ -37,6 +38,8 @@ models:
 # `SendFeedback`
 
 ## 1. Description（模型可见描述）
+
+### fable-5.1
 
 Use this tool to draft feedback about Claude Code when you hit a high-signal moment. That includes both PRODUCT issues and MODEL-BEHAVIOR issues:
 - a reproducible tool or product failure was just resolved or abandoned
@@ -62,9 +65,19 @@ Constraints:
 - If the issue looks like a security vulnerability: describe the class of problem, never a working exploit or step-by-step extraction path.
 - Draft only at the natural moments listed above, and at most one draft per distinct issue; never re-draft the same issue in a session.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `SendFeedbackInput` / `SendFeedbackOutput`.
+
 ## 2. Input Schema（入参）
 
-*(No parameters or schema dynamically composed at runtime.)*
+| Parameter | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `type` | `"bug" | "idea" | "missing_capability"` | Yes | `-` | What kind of feedback this is. |
+| `title` | `string` | Yes | `-` | Short, specific one-line summary of the issue. |
+| `details` | `string` | Yes | `-` | Labeled bullets, in order: **What happened:** (observed vs. expected, exact error text if short); **What the user said:** (quoted, or "User didn't comment; observed by the model."); **Repro:** (minimal steps); **Evidence:** (request IDs, timestamps, paths, versions; omit if none); optionally a final **Cause:** only if verified in-session. One to three lines per bullet. No narrative paragraphs, no speculation, no secrets. |
+| `area` | `string` | No | `-` | Optional short tag naming the part of Claude Code this is about (e.g. "hooks config", "/help", "file editing"). Leave blank if unclear. |
+| `task_category` | `"code_edit" | "debug" | "explain" | "plan" | "shell" | "search" | "review" | "other"` | No | `-` | What kind of task the session was doing when the issue occurred, or `other` when it is a clear task that fits no listed value. Omit only if genuinely unclear. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -148,3 +161,17 @@ Constraints:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `SendFeedbackOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `success` (`boolean`), `message` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface SendFeedbackOutput {
+  success: boolean;
+  message: string;
+}
+```
+
+</details>

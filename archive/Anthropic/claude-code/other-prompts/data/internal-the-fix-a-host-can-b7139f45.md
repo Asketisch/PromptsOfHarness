@@ -1,0 +1,5 @@
+<!--
+source_module: "/$bunfs/root/chunk-xv20h9sv.js"
+ccVersion: "2.1.332"
+-->
+@internal The fix a host can offer for a tool result, stamped from structured producer state (never parsed from the result text). Kinds: mcp_needs_auth, mcp_disabled, mcp_required_missing, auth_expired, auth_overridden, auth_missing_scope, design_needs_authorization, sandbox_violation, outside_reads_blocked, memory_paused, feature_disabled, policy_denied, spawn_arg_limit (the command's exec image exceeded the OS argument limit), staged_for_review (a settings-file write held for the machine owner's review), container_limit (the call didn't run: a claude-code-server session's cloud environment was refused at the limit on containers running at once), needs_person (the model cannot lift the cause, so the person should see it), advice_to_claude (the error tells the model what to do next and usually asks nothing of the person; on a tool of the Artifacts server it is read from the status the error states). New kinds are additive; treat an unknown kind as absent.

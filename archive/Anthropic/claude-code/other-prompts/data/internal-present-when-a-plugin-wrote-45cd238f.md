@@ -1,0 +1,5 @@
+<!--
+source_module: "/$bunfs/root/chunk-xv20h9sv.js"
+ccVersion: "2.1.332"
+-->
+@internal Present when a plugin wrote state (`$.state.set`) that these instances read while they were drawn, or a `Client` drawn in them failed and its plugin heard it (`ui.fault`), or the theme of the session was set or cleared, or a client of a surface that draws it joined where one ever stood (`$.theme.set` and `$.theme.clear`: on each such surface a `Theme` whose `instance_id` is `theme`, and one whose `instance_id` is `backdrop` where the scene changed or a client joined), and nothing else moved: only they are stale, and the surface may re-ask them alone. Absent, every mounted instance may be stale, as before. A surface that ignores the field re-asks everything and stays correct.

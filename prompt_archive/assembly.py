@@ -282,6 +282,8 @@ def render_assembly_doc(
     commit: str,
     present_files: set[str],
     records: list[dict],
+    *,
+    extra_sources: list[dict] | None = None,
 ) -> dict:
     """Build `assembly.md` describing injection order, caching boundaries, and loading mechanisms."""
     spec = HARNESS_SPECS.get(harness) or _default_spec(harness, kind)
@@ -321,12 +323,20 @@ def render_assembly_doc(
         'slots': fm_slots,
     }, ensure_ascii=False, separators=(',', ':')) + ' -->'
 
+    def _short_rev(c: str) -> str:
+        return c if c.startswith('npm-') else c[:12]
+
+    source_desc = f'- **Source Kind**: `{kind}` · `{repo}` (`{_short_rev(commit)}`)'
+    if extra_sources:
+        joined = ', '.join(f'`{s["repo"]}` (`{_short_rev(s["commit"])}`)' for s in extra_sources)
+        source_desc += f'\n- **Merged Additional Sources**: {joined}'
+
     lines = [
         frontmatter,
         '',
         f'# `{vendor} / {harness}` Prompt & Tool Assembly Protocol',
         '',
-        f'- **Source Kind**: `{kind}` · `{repo}` (`{commit[:12]}`)',
+        source_desc,
         f'- **Primary Instruction Role**: `{spec.message_role}`',
         f'- **Prefix / Cache Boundary**: {spec.cache_boundary}',
         '',

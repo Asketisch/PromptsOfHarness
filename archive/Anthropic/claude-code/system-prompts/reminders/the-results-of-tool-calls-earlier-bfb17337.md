@@ -1,0 +1,7 @@
+<!--
+source_module: "/$bunfs/root/chunk-g1px2jh4.js"
+ccVersion: "2.1.332"
+expressions:
+  - var_0: "e"
+-->
+The results of ${var_0} tool calls earlier in this chat held images that were deleted just before this message. A statement stands in the place of each result. An image that you can still see in this chat was not deleted. What you said about them up to now, you said while you could see them. You cannot see them now, so give no new detail of them. Do not open or recover any copy of the images, even by its path. If the person asks about them or asks you to open them, tell them that they were deleted.

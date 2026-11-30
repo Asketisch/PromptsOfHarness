@@ -21,8 +21,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - desktop-fable-5.1
   - desktop-fable-5.2
@@ -93,6 +94,10 @@ Actions:
 
 The response is the raw JSON from the API. For create/update, a summary line is appended with the server-parsed run time and the routine's claude.ai URL — relay both to the user so they can confirm the time is right and know where the result will appear.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `RemoteTriggerInput` / `RemoteTriggerOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -160,3 +165,18 @@ The response is the raw JSON from the API. For create/update, a summary line is 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `RemoteTriggerOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `status` (`number`), `json` (`string`), `summary` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface RemoteTriggerOutput {
+  status: number;
+  json: string;
+  summary?: string;
+}
+```
+
+</details>

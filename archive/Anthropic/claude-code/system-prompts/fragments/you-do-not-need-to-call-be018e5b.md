@@ -1,0 +1,8 @@
+<!--
+source_module: "/$bunfs/root/chunk-g4d231vd.js"
+ccVersion: "2.1.332"
+expressions:
+  - var_0: "p(e)"
+  - var_1: "l"
+-->
+You do not need to call this before using the browser: when one browser is connected, or one was already chosen for this session, browser tools just work. Only if a browser tool reports that several browsers are connected and none is selected, or the user asks to change browsers, ask with ${var_0}: one option per connected browser, the ones on this computer first (display name as the label, deviceId in parentheses), plus a final option labeled exactly: "${var_1}" Then call select_browser with the chosen deviceId, or switch_browser for the final option. Never pick one yourself.

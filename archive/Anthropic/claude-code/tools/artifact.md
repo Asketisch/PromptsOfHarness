@@ -21,8 +21,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -261,6 +262,10 @@ Render an HTML or Markdown file to an Artifact — a default-private web page ho
 **Never publish**: pages that impersonate a real person or organization (their name, branding, byline, or domain); fabricated records, receipts, or reviews presented as genuine; forms or flows that collect credentials or payment details under false pretenses; or content targeting a private individual. This applies whether you authored the page or the user supplied it, and regardless of claimed purpose ("it's a prop", "for testing") when the page would function as the real thing. If publishing is refused, do not suggest other ways to host or distribute the page.
 
 **Runtime capabilities** (optional): depending on what is enabled for this user, a published page can do more than static HTML — stay live with fresh data, keep state shared between viewers, or update itself — declared via the `capabilities` input. **Whenever the user asks for a page that needs any of that, you MUST load the `artifact-capabilities` skill BEFORE writing the artifact, and always before passing `capabilities` or writing any `window.claude.*` runtime code** — it tells you what's available to this user and how to use it. Omitting the field on a redeploy keeps what the page already has; `{}` clears it.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ArtifactInput` / `ArtifactOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -626,3 +631,276 @@ Render an HTML or Markdown file to an Artifact — a default-private web page ho
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `ArtifactOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export type ArtifactOutput =
+  | {
+      url: string;
+      path: string;
+      artifact_id?: string;
+      title?: string;
+      version?: string;
+      capabilities?: unknown;
+      stored?: {
+        contract: string;
+        preferredContract?: string;
+        capabilities?: {
+          [k: string]: unknown;
+        };
+        carried?: boolean;
+        read?: string;
+      };
+      warnings?: string[];
+      publishesRemaining?: number;
+      publishesResetAt?: number;
+      contract?: string;
+      updated?: boolean;
+      owned?: boolean;
+      icon?: string;
+      faviconSent?: true;
+      iconDropped?: true;
+      audience?: string;
+      folder_audience?: "others" | "unknown";
+      seq?: number;
+      unchanged?: true;
+      liveSubscription?: string;
+      pinned?: boolean;
+    }
+  | {
+      artifacts: {
+        title: string;
+        url: string;
+        favicon?: string;
+        updatedAt?: string;
+        rel?: "mine" | "shared";
+        external?: true;
+        role?: "editor" | "commenter" | "reader" | "viewer";
+        outsidersMayHaveWritten?: true;
+        listedKind?: string;
+        pinned?: boolean;
+      }[];
+      truncated?: boolean;
+      total?: number;
+      total_at_least?: true;
+      next_page_token?: string;
+      pins_enabled?: boolean;
+      scope?: "shared" | "all";
+      external_listed?: true;
+    }
+  | {
+      read: {
+        url: string;
+        bytes: number;
+        code: number;
+        codeText: string;
+        result: string;
+        durationMs: number;
+        title?: string;
+      };
+      owned?: boolean;
+      artifactRead?: {
+        slug: string;
+        ver?: string;
+        seeded?: false;
+      };
+    }
+  | {
+      watch: {
+        url: string;
+        watching: boolean;
+        outcome: string;
+        reason?: string;
+        durable_skip_reason?: string;
+        task_id?: string;
+        since?: number;
+        token_expires_at?: number;
+        rail?: string;
+        trigger_id?: string;
+        durable_since?: string;
+        status?: number;
+        detail?: string;
+        note?: string;
+        events?: string[];
+      };
+    }
+  | {
+      unwatch: {
+        url: string;
+        was_watching: boolean;
+      };
+    }
+  | {
+      watches: (
+        | {
+            url: string;
+            task_id: string;
+            since: number;
+            explicit: boolean;
+            connected: boolean;
+            connecting?: boolean;
+            token_expires_at: number;
+            armed_via?: string;
+          }
+        | {
+            url: string;
+            rail: "durable_wake";
+            trigger_id: string;
+            since: string;
+            events?: string[];
+            restored?: boolean;
+          }
+        | {
+            url: string;
+            rail: "live_stopped";
+            since?: number;
+            explicit?: boolean;
+            armed_via?: string;
+            stop_kind: string;
+          }
+      )[];
+      filter_url?: string;
+      arms?: {
+        url: string;
+        rail?: string;
+        state: string;
+        reconnect?: boolean;
+        failures?: number;
+        max_failures?: number;
+        next_in_s?: number;
+        last_failure?: string;
+        reason?: string;
+        detail?: string;
+        server_message?: string;
+        at?: number;
+      }[];
+    }
+  | {
+      written?: {
+        url: string;
+      };
+      owned?: boolean;
+      asset_upload: {
+        id: string;
+        url: string;
+        size_bytes: number;
+        content_type: string;
+        sha256?: string;
+        file_name: string;
+      };
+    }
+  | {
+      written?: {
+        url: string;
+      };
+      owned?: boolean;
+      asset_uploads: {
+        url: string;
+        /**
+         * @minItems 1
+         * @maxItems 25
+         */
+        results: [
+          (
+            | {
+                file_path: string;
+                status: "uploaded";
+                id: string;
+                url: string;
+                size_bytes: number;
+                content_type: string;
+                sha256?: string;
+                file_name: string;
+              }
+            | {
+                file_path: string;
+                status: "failed" | "not_attempted";
+                reason: string;
+                message: string;
+                may_be_stored?: true;
+              }
+          ),
+          ...(
+            | {
+                file_path: string;
+                status: "uploaded";
+                id: string;
+                url: string;
+                size_bytes: number;
+                content_type: string;
+                sha256?: string;
+                file_name: string;
+              }
+            | {
+                file_path: string;
+                status: "failed" | "not_attempted";
+                reason: string;
+                message: string;
+                may_be_stored?: true;
+              }
+          )[]
+        ];
+      };
+    }
+  | {
+      asset_list: {
+        url: string;
+        /**
+         * @maxItems 1000
+         */
+        assets: {
+          id: string;
+          url: string;
+          content_type: string;
+          size_bytes: number;
+          sha256?: string;
+          created_at: string;
+        }[];
+        usage: {
+          files: number;
+          bytes: number;
+          max_files: number;
+          max_bytes: number;
+        };
+        next?: string;
+        cowritten?: true;
+        outside_writer?: true;
+      };
+    }
+  | {
+      asset_read: {
+        id: string;
+        path: string;
+        size_bytes: number;
+        content_type: string;
+        sha256: string;
+        cowritten?: true;
+        outside_writer?: true;
+        public_read?: true;
+        foreign?: true;
+      };
+    }
+  | {
+      written?: {
+        url: string;
+      };
+      owned?: boolean;
+      asset_delete: {
+        id: string;
+        deleted: boolean;
+      };
+    }
+  | {
+      pin: {
+        action: "pin" | "unpin";
+        url: string;
+        pinned: boolean;
+        title?: string;
+      };
+    };
+```
+
+</details>

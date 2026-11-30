@@ -16,17 +16,6 @@ MUSE_AGENT_LAYERS = {
     'AGENTS.md', 'HEARTBEAT.md', 'IDENTITY.md', 'MEMORY.md',
     'PROACTIVE_PREFERENCES.md', 'SOUL.md', 'TOOLS.md', 'USER.md',
 }
-PIEBALD_CORE_SUBAGENTS = {
-    'agent-prompt-explore.md',
-    'agent-prompt-plan-mode-enhanced.md',
-    'agent-prompt-general-purpose.md',
-    'agent-prompt-claude-code-guide.md',
-    'agent-prompt-status-line-setup.md',
-    'agent-prompt-worker-fork.md',
-    'agent-prompt-web-reading-specialist.md',
-    'agent-prompt-background-job-agent-instructions.md',
-    'agent-prompt-coordinator-worker-instructions.md',
-}
 
 
 def _parse_fenced_schema(block: str) -> tuple[dict | None, str]:
@@ -292,6 +281,54 @@ def _split_monolithic_generic(
     return [sys_rec], tool_specs, mcp_records
 
 
+def _extract_standalone_tool_specs(
+    path: str,
+    text: str,
+    harness: str,
+    target: tuple[str, str],
+) -> list[ToolSpecIR]:
+    if re.search(r'(?m)^## [A-Za-z0-9_:*.-]+\s*$', text):
+        _, parsed_tools, _ = _split_h2_tools(text, harness, target, path)
+        if parsed_tools:
+            return parsed_tools
+    schema_dict, raw_schema = _parse_fenced_schema(text)
+    schema_obj = schema_dict.get('parameters', schema_dict) if isinstance(schema_dict, dict) else {}
+    if not isinstance(schema_obj, dict):
+        schema_obj = {}
+    desc_only = re.sub(r'\n*```(?:yaml|json)?\r?\n\{[\s\S]*?\}\r?\n```\s*$', '', text).strip()
+    tool_name = (
+        str(schema_dict['name'])
+        if isinstance(schema_dict, dict) and isinstance(schema_dict.get('name'), str) and schema_dict['name'].strip()
+        else PurePosixPath(path).stem.removeprefix('tool-').removesuffix('-tool')
+    )
+    return [ToolSpecIR(
+        tool=tool_name.replace('.', '_'),
+        harness=harness,
+        source_path=path,
+        schema_origin='json-schema-snapshot' if raw_schema else 'third-party-fragments',
+        output_contract='unstructured-text',
+        description_sections=[(harness, desc_only)] if desc_only else [],
+        input_params=params_from_json_schema(schema_obj),
+        raw_input_schema=raw_schema,
+        raw_input_lang='json' if raw_schema else 'markdown',
+        output_summary=['Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.'],
+        target=target,
+    )]
+
+
+_VENDOR_FALLBACK_TARGETS: dict[str, tuple[str, str]] = {
+    'Anthropic': ('Anthropic', 'claude'),
+    'DeepSeek': ('DeepSeek', 'deepseek-chat'),
+    'Google': ('Google', 'gemini'),
+    'Kimi': ('MoonshotAI', 'kimi-chat'),
+    'Meta': ('Meta', 'muse-web'),
+    'MiniMax': ('MiniMax', 'minimax-chat'),
+    'OpenAI': ('OpenAI', 'chatgpt'),
+    'Qwen': ('Qwen', 'qwen-chat'),
+    'xAI': ('xAI', 'grok'),
+}
+
+
 def _extract_system_prompts_leaks(read_blob: Reader, paths: list[str]) -> list[dict]:
     records: list[dict] = []
     all_tool_specs: list[ToolSpecIR] = []
@@ -377,22 +414,8 @@ def _extract_system_prompts_leaks(read_blob: Reader, paths: list[str]) -> list[d
                 })
             continue
 
-        # 4. Cursor
+        # 4. Cursor (explicitly excluded per official-vendors-only archive scope)
         if parts[0] == 'Cursor':
-            target = ('Cursor', 'cursor')
-            if path == 'Cursor/cursor.md':
-                records.append({
-                    'category': 'system-prompts', 'name': 'cursor', 'rel_path': 'cursor.md',
-                    'text': text, 'source_path': path, 'description': 'Cursor 第三方系统提示词快照。',
-                    'target_vendor': target[0], 'target_harness': target[1],
-                })
-            else:
-                records.append({
-                    'category': 'system-prompts', 'name': slugify(p.stem),
-                    'rel_path': f'layers/{slugify(p.stem)}.md', 'text': text, 'source_path': path,
-                    'description': 'Cursor Cloud Agents 模块化系统层提示词。',
-                    'target_vendor': target[0], 'target_harness': target[1],
-                })
             continue
 
         # 5. GLM -> Z.ai/glm-leaks
@@ -510,24 +533,36 @@ def _extract_system_prompts_leaks(read_blob: Reader, paths: list[str]) -> list[d
                 })
             continue
 
-        # 10. Remaining standalone model comparison snapshots -> asgeirtj/system-prompts-leaks
-        slug_name = slugify('-'.join((*parts[:-1], p.stem)))
-        if 'tools' in parts or name.startswith(('tool-', 'tool_')):
-            cat = 'tools'
-            rel_out = f'{slug_name}.md'
-        elif 'old' in [x.lower() for x in parts]:
-            cat = 'system-prompts'
-            rel_out = f'legacy/{slug_name}.md'
+        # 10. Official vendor snapshots -> per-vendor directories (exclude misc/unrelated community apps)
+        target = _VENDOR_FALLBACK_TARGETS.get(parts[0])
+        if not target:
+            continue
+        subparts = parts[1:-1]
+        if subparts and (subparts[0] == 'tools' or (parts[0] == 'Anthropic' and subparts == ('tools',))):
+            all_tool_specs.extend(_extract_standalone_tool_specs(path, text, target[1], target))
+            continue
+        if len(parts) == 2 and name.startswith(('tool-', 'tool_')):
+            all_tool_specs.extend(_extract_standalone_tool_specs(path, text, target[1], target))
+            continue
+
+        stem_slug = slugify(p.stem)
+        if subparts:
+            folder_map = {'old': 'legacy', 'Old': 'legacy', 'API': 'api'}
+            sub_dir = '/'.join(folder_map.get(seg, slugify(seg)) for seg in subparts)
+            rel_out = f'{sub_dir}/{stem_slug}.md'
+            slug_name = slugify(f'{sub_dir}-{stem_slug}')
         else:
-            cat = 'system-prompts'
-            rel_out = f'{slug_name}.md'
+            rel_out = f'{stem_slug}.md'
+            slug_name = stem_slug
         records.append({
-            'category': cat,
+            'category': 'system-prompts',
             'name': slug_name,
             'rel_path': rel_out,
             'text': text,
             'source_path': path,
-            'description': 'Third-party standalone prompt snapshot from `asgeirtj/system_prompts_leaks`.',
+            'description': f'{target[0]} ({target[1]}) 模型/产品系统提示词快照。',
+            'target_vendor': target[0],
+            'target_harness': target[1],
         })
 
     # Merge & emit Claude Code MCP server docs + protocol
@@ -578,64 +613,7 @@ def _extract_system_prompts_leaks(read_blob: Reader, paths: list[str]) -> list[d
     return records
 
 
-def _extract_piebald_systems(read_blob: Reader, paths: list[str]) -> list[dict]:
-    """Split PiebaldAI strings into per-fragment files and internal utility helpers instead of merging into one megadoc."""
-    records: list[dict] = []
-    for path in sorted(paths):
-        if not path.startswith('system-prompts/'):
-            continue
-        fname = PurePosixPath(path).name
-        if fname in PIEBALD_CORE_SUBAGENTS or fname.startswith(('tool-description-', 'tool-parameter-', 'skill-')):
-            continue
-        text = read_utf8(read_blob, path)
-        if not text.strip():
-            continue
-        if fname.startswith('system-prompt-'):
-            slug = slugify(PurePosixPath(path).stem.removeprefix('system-prompt-'))
-            records.append({
-                'category': 'system-prompts',
-                'name': f'frag-{slug}',
-                'rel_path': f'fragments/{slug}.md',
-                'text': text,
-                'source_path': path,
-                'description': 'PiebaldAI 提取的 Claude Code 独立系统提示词片段。',
-            })
-        elif fname.startswith('system-reminder-'):
-            slug = slugify(PurePosixPath(path).stem.removeprefix('system-reminder-'))
-            records.append({
-                'category': 'system-prompts',
-                'name': f'rem-{slug}',
-                'rel_path': f'reminders/{slug}.md',
-                'text': text,
-                'source_path': path,
-                'description': 'PiebaldAI 提取的 Claude Code 运行时条件 system-reminder 片段。',
-            })
-        elif fname.startswith('agent-prompt-'):
-            slug = slugify(PurePosixPath(path).stem.removeprefix('agent-prompt-'))
-            records.append({
-                'category': 'other-prompts',
-                'name': f'internal-{slug}',
-                'rel_path': f'internal-agents/{slug}.md',
-                'text': text,
-                'source_path': path,
-                'description': 'Claude Code 内部辅助 agent / classifier / command prompt 片段。',
-            })
-        elif fname.startswith('data-'):
-            slug = slugify(PurePosixPath(path).stem.removeprefix('data-'))
-            records.append({
-                'category': 'other-prompts',
-                'name': f'data-{slug}',
-                'rel_path': f'data/{slug}.md',
-                'text': text,
-                'source_path': path,
-                'description': 'PiebaldAI 提取的 Claude Code 配置/数据结构说明文本。',
-            })
-    return records
-
-
 def extract_leaks_and_piebald(source_id: str, read_blob: Reader, paths: list[str]) -> list[dict]:
     if source_id == 'system-prompts-leaks':
         return _extract_system_prompts_leaks(read_blob, paths)
-    if source_id == 'claude-code-system-prompts':
-        return _extract_piebald_systems(read_blob, paths)
     return []

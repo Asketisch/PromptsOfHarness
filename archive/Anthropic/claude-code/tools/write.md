@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -69,6 +70,10 @@ Usage:
 - NEVER create documentation files (*.md) or README files unless explicitly requested by the User.
 - Only use emojis if the user explicitly requests it. Avoid writing emojis to files unless asked.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `FileWriteInput` / `FileWriteOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -106,3 +111,61 @@ Usage:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `FileWriteOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `type` (`"create" | "update"`), `filePath` (`string`), `content` (`string`), `structuredPatch` (`{ oldStart: number; oldLines: number; newStart: number; newLines: number; lines: string...`), `originalFile` (`string | null`), `gitDiff` (`{ filename: string; status: "modified" | "added"; additions: number; deletions: number;...`), `userModified` (`boolean`), `staged` (`boolean`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface FileWriteOutput {
+  /**
+   * Whether a new file was created or an existing file was updated
+   */
+  type: "create" | "update";
+  /**
+   * The path to the file that was written
+   */
+  filePath: string;
+  /**
+   * The content that was written to the file
+   */
+  content: string;
+  /**
+   * Diff patch showing the changes (empty when nothing changed, the diff timed out, or — with originalFile null on an update — the previous content was too large to diff)
+   */
+  structuredPatch: {
+    oldStart: number;
+    oldLines: number;
+    newStart: number;
+    newLines: number;
+    lines: string[];
+  }[];
+  /**
+   * The original file content before the write (null for new files, or when the previous content was too large to include)
+   */
+  originalFile: string | null;
+  gitDiff?: {
+    filename: string;
+    status: "modified" | "added";
+    additions: number;
+    deletions: number;
+    changes: number;
+    patch: string;
+    /**
+     * GitHub owner/repo when available
+     */
+    repository?: string | null;
+  };
+  /**
+   * True when the user edited the proposed content in the permission dialog before accepting
+   */
+  userModified?: boolean;
+  /**
+   * True when the write was held for the machine owner to review instead of written; the file is unchanged
+   */
+  staged?: boolean;
+}
+```
+
+</details>

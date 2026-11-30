@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -51,6 +52,8 @@ models:
 # `EnterWorktree`
 
 ## 1. Description（模型可见描述）
+
+### cloud-fable-5.1
 
 Use this tool ONLY when explicitly instructed to work in a worktree — either by the user directly, or by project instructions (CLAUDE.md / memory). This tool creates an isolated git worktree and switches the current session into it.
 
@@ -88,6 +91,10 @@ Switching with `path` also works when the session is already in a worktree (the 
 - `name` (optional): A name for a new worktree. If neither `name` nor `path` is provided, a random name is generated.
 - `path` (optional): Path to an existing worktree to enter instead of creating one — of the current repository, or (on first entry from the launch directory) of a repository nested inside it. Mutually exclusive with `name`.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `EnterWorktreeInput` / `EnterWorktreeOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -121,3 +128,18 @@ Switching with `path` also works when the session is already in a worktree (the 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `EnterWorktreeOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `worktreePath` (`string`), `worktreeBranch` (`string`), `message` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface EnterWorktreeOutput {
+  worktreePath: string;
+  worktreeBranch?: string;
+  message: string;
+}
+```
+
+</details>

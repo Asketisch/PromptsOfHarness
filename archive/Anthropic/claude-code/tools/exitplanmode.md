@@ -21,8 +21,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -48,6 +49,8 @@ models:
 
 ## 1. Description（模型可见描述）
 
+### cloud-fable-5.1
+
 Use this tool when you are in plan mode and have finished writing your plan to the plan file and are ready for user approval.
 
 ### How This Tool Works
@@ -71,6 +74,10 @@ Ensure your plan is complete and unambiguous:
 1. Initial task: "Search for and understand the implementation of vim mode in the codebase" - Do not use the exit plan mode tool because you are not planning the implementation steps of a task.
 2. Initial task: "Help me implement yank mode for vim" - Use the exit plan mode tool after you have finished planning the implementation steps of the task.
 3. Initial task: "Add a new feature to handle user authentication" - If unsure about auth method (OAuth, JWT, etc.), use AskUserQuestion first, then use exit plan mode tool after clarifying the approach.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -121,3 +128,40 @@ Ensure your plan is complete and unambiguous:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `ExitPlanModeOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `plan` (`string | null`), `isAgent` (`boolean`), `filePath` (`string`), `hasTaskTool` (`boolean`), `planWasEdited` (`boolean`), `awaitingLeaderApproval` (`boolean`), `requestId` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface ExitPlanModeOutput {
+  /**
+   * The plan that was presented to the user
+   */
+  plan: string | null;
+  isAgent: boolean;
+  /**
+   * The file path where the plan was saved
+   */
+  filePath?: string;
+  /**
+   * Whether the Agent tool is available in the current context
+   */
+  hasTaskTool?: boolean;
+  /**
+   * True when the user edited the plan (CCR web UI or Ctrl+G); determines whether the plan is echoed back in tool_result
+   */
+  planWasEdited?: boolean;
+  /**
+   * When true, the teammate has sent a plan approval request to the team leader
+   */
+  awaitingLeaderApproval?: boolean;
+  /**
+   * Unique identifier for the plan approval request
+   */
+  requestId?: string;
+}
+```
+
+</details>

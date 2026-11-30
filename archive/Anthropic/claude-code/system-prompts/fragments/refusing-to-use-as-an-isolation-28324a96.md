@@ -1,0 +1,10 @@
+<!--
+source_module: "/$bunfs/root/chunk-5qp151wx.js"
+ccVersion: "2.1.332"
+expressions:
+  - var_0: "e"
+  - var_1: "u"
+  - var_2: "S"
+  - var_3: "w"
+-->
+Refusing to use ${var_0} as an isolation worktree: the list of linked worktrees ${var_1} keeps in ${var_2} could not be read in full, or something other than a plain directory (a symbolic link, say) stands in its place, so whether it registers this worktree could not be checked. Look at it by hand before any git worktree command in ${var_3}: if a symbolic link stands there, remove it with unlink — not rm with a trailing slash, and not git worktree prune, which both follow the link into the directory it points to (code running in a worktree can plant one); if it is a directory that cannot be read or holds more entries than git made for your worktrees, make it readable and delete by hand every entry that is not named by the .git file of a worktree you have; then retry.

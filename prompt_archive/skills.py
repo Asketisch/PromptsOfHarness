@@ -74,11 +74,7 @@ SKILL_ROOTS: dict[str, tuple[SkillRootSpec, ...]] = {
     'system-prompts-leaks': (
         SkillRootSpec('Anthropic/claude-code/skills/', target=('Anthropic', 'claude-code')),
         SkillRootSpec('Anthropic/claude-design/skills/', target=('Anthropic', 'claude-design')),
-        SkillRootSpec(
-            'Anthropic/artifact-types/',
-            dest_prefix='Anthropic-artifact-types/',
-            target=('asgeirtj', 'system-prompts-leaks'),
-        ),
+        SkillRootSpec('Anthropic/artifact-types/', dest_prefix='artifact-types/', target=('Anthropic', 'claude')),
         SkillRootSpec('Google/antigravity/skills/', target=('Google', 'antigravity')),
         SkillRootSpec('GLM/skills/', target=('Z.ai', 'glm-leaks')),
         SkillRootSpec('Meta/muse-agent/skills/', target=('Meta', 'muse-agent')),
@@ -86,10 +82,6 @@ SKILL_ROOTS: dict[str, tuple[SkillRootSpec, ...]] = {
         SkillRootSpec('OpenAI/Codex/skills/', target=('OpenAI', 'codex-leaks')),
         SkillRootSpec('OpenAI/dots/skills/', target=('OpenAI', 'dots')),
         SkillRootSpec('xAI/grok-bot/skills/', target=('xAI', 'grok-bot')),
-        SkillRootSpec('Perplexity/skills/', dest_prefix='Perplexity/', target=('asgeirtj', 'system-prompts-leaks')),
-    ),
-    'claude-code-system-prompts': (
-        SkillRootSpec('system-prompts/skill-', dest_prefix='fragments/'),
     ),
 }
 

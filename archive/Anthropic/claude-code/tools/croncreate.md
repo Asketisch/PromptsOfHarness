@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -270,6 +271,10 @@ Recurring tasks auto-expire after 30 days — they fire one final time, with a n
 
 Returns a job ID you can pass to CronDelete.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `CronCreateInput` / `CronCreateOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -317,3 +322,35 @@ Returns a job ID you can pass to CronDelete.
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `CronCreateOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `id` (`string`), `humanSchedule` (`string`), `recurring` (`boolean`), `durable` (`boolean`), `nextFireAt` (`number`), `maxAgeMs` (`number`), `otherOneShots` (`{ id: string; humanSchedule: string; prompt: string; }[]`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface CronCreateOutput {
+  id: string;
+  humanSchedule: string;
+  recurring: boolean;
+  durable?: boolean;
+  /**
+   * Epoch ms of the job's next run, the scheduler's per-job offset included
+   */
+  nextFireAt?: number;
+  /**
+   * Age at which a recurring job ends; 0 = never
+   */
+  maxAgeMs?: number;
+  /**
+   * Other session-only one-shot tasks that have yet to fire
+   */
+  otherOneShots?: {
+    id: string;
+    humanSchedule: string;
+    prompt: string;
+  }[];
+}
+```
+
+</details>

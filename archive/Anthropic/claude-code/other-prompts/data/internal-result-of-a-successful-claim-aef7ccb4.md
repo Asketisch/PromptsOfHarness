@@ -1,0 +1,5 @@
+<!--
+source_module: "/$bunfs/root/chunk-xv20h9sv.js"
+ccVersion: "2.1.332"
+-->
+@internal Result of a successful claim_session. Failures arrive as a control_response error whose message starts with a reason token (not_a_spare, already_claimed, busy, turn_started, env_key_not_claimable:<KEY>, cwd_not_found, cwd_not_a_directory, …); the spare stays parked after any of them. The refusals that project or managed configuration causes (the claimed folder's own settings; managed settings as this machine applies them, or a plugin that the host or the account's synced list marks as the organization's; or the settings where the spare was parked when they set its env, model, fallback models or default permission mode, or those settings or the agents folders there when they chose its main agent), so that the next such claim would likely be refused too, also carry that token as error_code (project_settings_not_claimable, proxy_auth_helper_not_claimable, api_key_helper_not_claimable, provider_credentials_not_claimable): a host may stop pre-starting spares where that would happen.

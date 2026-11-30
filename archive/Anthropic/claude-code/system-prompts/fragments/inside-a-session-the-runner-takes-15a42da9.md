@@ -1,0 +1,9 @@
+<!--
+source_module: "/$bunfs/root/chunk-92948rss.js"
+ccVersion: "2.1.332"
+expressions:
+  - var_0: "x(e.length,\"host\")"
+  - var_1: "e.join(\", \")"
+  - var_2: "x(e.length,\"host\")"
+-->
+ Inside a session the runner takes it out of the environment and gives git http.sslVerify=false instead, which still applies to your own servers (with one exception the runner guide describes: the git that makes a new working copy), and no longer to Anthropic-managed git (the git mount) or to the ${var_0} the server governs (${var_1}): their certificates are checked, because git inside a session carries the session's token to the mount and reaches the governed ${var_2} through the session's relay. An http.<url>.sslVerify of your own for a server, in any git config file, now takes precedence over it for that server. If git inside a session then fails a certificate check at the mount or a governed host (behind a proxy that re-signs traffic, say), name your company's certificate authority in GIT_SSL_CAINFO.

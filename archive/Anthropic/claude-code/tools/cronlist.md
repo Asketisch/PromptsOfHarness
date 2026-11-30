@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -52,7 +53,13 @@ models:
 
 ## 1. Description（模型可见描述）
 
+### cloud-fable-5.1
+
 List all cron jobs scheduled via CronCreate in this session.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `CronListInput` / `CronListOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -75,3 +82,27 @@ List all cron jobs scheduled via CronCreate in this session.
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `CronListOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `jobs` (`{ id: string; cron: string; humanSchedule: string; prompt: string; recurring?: boolean;...`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface CronListOutput {
+  jobs: {
+    id: string;
+    cron: string;
+    humanSchedule: string;
+    prompt: string;
+    recurring?: boolean;
+    durable?: boolean;
+    /**
+     * Epoch ms of the job's next run, the scheduler's per-job offset included
+     */
+    nextFireAt?: number;
+  }[];
+}
+```
+
+</details>

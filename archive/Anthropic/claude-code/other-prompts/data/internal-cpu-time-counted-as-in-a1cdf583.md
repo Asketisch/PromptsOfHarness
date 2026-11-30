@@ -1,0 +1,5 @@
+<!--
+source_module: "/$bunfs/root/chunk-xv20h9sv.js"
+ccVersion: "2.1.332"
+-->
+@internal CPU time, counted as in shell_cpu_ms_turn, from just before the previous result of this process that carried shell_cpu_ms_turn was built until this turn's start, so it includes any turn in between that gave no result or a result without shell_cpu_ms_turn. process_cpu_ms_between_turns starts later, at the end of the previous turn. Added up over a process's results, shell_cpu_ms_turn and this field never count a millisecond twice. It always comes with shell_wall_ms_since_last_result. Present where shell_cpu_ms_turn is, except on the process's first such result, and on any other where, since the one before it, a result had time_to_request_phases_ms but not process_cpu_ms_turn (as when telemetry was off), a turn began while the process's figures were withheld (this result's own turn included), or the group's counter read lower at the end of a stretch than at its start. Where a result has shell_cpu_ms_turn but not this field, what ran from the previous result that carried shell_cpu_ms_turn to this turn's start is in neither field.

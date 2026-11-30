@@ -10,8 +10,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -25,6 +26,8 @@ models:
 # `TaskGet`
 
 ## 1. Description（模型可见描述）
+
+### cloud-fable-5.1
 
 Use this tool to retrieve a task by its ID from the task list.
 
@@ -47,6 +50,10 @@ Returns full task details:
 
 - After fetching a task, verify its blockedBy list is empty before beginning work.
 - Use TaskList to see all tasks in summary form.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -79,3 +86,23 @@ Returns full task details:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `TaskGetOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `task` (`{ id: string; subject: string; description: string; status: "pending" | "in_progress" |...`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface TaskGetOutput {
+  task: {
+    id: string;
+    subject: string;
+    description: string;
+    status: "pending" | "in_progress" | "completed";
+    blocks: string[];
+    blockedBy: string[];
+  } | null;
+}
+```
+
+</details>

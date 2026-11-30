@@ -10,8 +10,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -112,6 +113,10 @@ All tasks are created with status `pending`.
 - New tasks are created with status 'pending' and no owner - use TaskUpdate with the `owner` parameter to assign them
 - Check TaskList first to avoid creating duplicate tasks
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -163,3 +168,23 @@ All tasks are created with status `pending`.
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `TaskCreateOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `task` (`{ id: string; subject: string; /** * The task's description as saved. It can differ fro...`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface TaskCreateOutput {
+  task: {
+    id: string;
+    subject: string;
+    /**
+     * The task's description as saved. It can differ from the tool_use input if Claude Code corrects a malformed call or a PreToolUse hook changes the input. Absent in results from older Claude Code versions.
+     */
+    description?: string;
+  };
+}
+```
+
+</details>

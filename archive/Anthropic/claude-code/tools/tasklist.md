@@ -10,8 +10,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -82,6 +83,10 @@ When working as a teammate:
 4. Claim an available task using TaskUpdate (set `owner` to your name), or wait for leader assignment
 5. If blocked, focus on unblocking tasks or notify the team lead
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskListInput` / `TaskListOutput`.
+
 ## 2. Input Schema（入参）
 
 *(No parameters or schema dynamically composed at runtime.)*
@@ -103,3 +108,22 @@ When working as a teammate:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `TaskListOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `tasks` (`{ id: string; subject: string; status: "pending" | "in_progress" | "completed"; owner?:...`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface TaskListOutput {
+  tasks: {
+    id: string;
+    subject: string;
+    status: "pending" | "in_progress" | "completed";
+    owner?: string;
+    blockedBy: string[];
+  }[];
+}
+```
+
+</details>

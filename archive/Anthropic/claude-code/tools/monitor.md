@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -541,6 +542,10 @@ Prefer this over `command: 'websocat wss://…'` — it avoids the extra process
 
 When an event lands that the user would want to act on now — an error appeared, the status they were waiting on flipped — send a PushNotification. Not every event is worth a push; the ones that change what they'd do next are.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `MonitorInput` / `MonitorOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -607,3 +612,31 @@ When an event lands that the user would want to act on now — an error appeared
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `MonitorOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `taskId` (`string`), `timeoutMs` (`number`), `persistent` (`boolean`), `keptInSandboxByCheck` (`boolean`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface MonitorOutput {
+  /**
+   * ID of the background monitor task.
+   */
+  taskId: string;
+  /**
+   * Timeout deadline in milliseconds (0 when persistent).
+   */
+  timeoutMs: number;
+  /**
+   * No timeout — runs until TaskStop or session end.
+   */
+  persistent?: boolean;
+  /**
+   * True when the command ran in the sandbox only because its permission check relied on the sandbox; the settings would otherwise have exempted it.
+   */
+  keptInSandboxByCheck?: boolean;
+}
+```
+
+</details>

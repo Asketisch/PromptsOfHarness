@@ -21,8 +21,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -77,6 +78,10 @@ Parameters:
 - server (optional): The name of a specific MCP server to get resources from. If not provided,
   resources from all servers will be returned.
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ListMcpResourcesInput` / `ListMcpResourcesOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -105,3 +110,34 @@ Parameters:
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `ListMcpResourcesOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export type ListMcpResourcesOutput = {
+  /**
+   * Resource URI
+   */
+  uri: string;
+  /**
+   * Resource name
+   */
+  name: string;
+  /**
+   * MIME type of the resource
+   */
+  mimeType?: string;
+  /**
+   * Resource description
+   */
+  description?: string;
+  /**
+   * Server that provides this resource
+   */
+  server: string;
+}[];
+```
+
+</details>

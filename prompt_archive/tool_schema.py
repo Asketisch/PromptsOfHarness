@@ -335,6 +335,7 @@ def _ir_to_record(spec: ToolSpecIR) -> dict:
     }
     if spec.target:
         rec['target_vendor'], rec['target_harness'] = spec.target
+    rec['_tool_spec'] = spec
     return rec
 
 
@@ -1152,41 +1153,8 @@ def _extract_pi_style_tools(harness: str, read_blob: Reader, paths: list[str]) -
     return specs
 
 
-def _extract_piebald_tools(read_blob: Reader, paths: list[str]) -> list[ToolSpecIR]:
-    desc_files = [p for p in sorted(paths) if p.startswith('system-prompts/tool-description-')]
-    param_files = [p for p in sorted(paths) if p.startswith('system-prompts/tool-parameter-')]
-    # Group cleanly by first token after prefix
-    by_tool: dict[str, dict[str, list[str]]] = defaultdict(lambda: {'desc': [], 'param': []})
-    for p in desc_files:
-        slug = PurePosixPath(p).stem.removeprefix('tool-description-')
-        key = slug.split('-')[0]
-        by_tool[key]['desc'].append(p)
-    for p in param_files:
-        slug = PurePosixPath(p).stem.removeprefix('tool-parameter-')
-        key = slug.split('-')[0]
-        by_tool[key]['param'].append(p)
-
-    specs: list[ToolSpecIR] = []
-    for tool_key, grp in sorted(by_tool.items()):
-        descs = [(PurePosixPath(p).stem.removeprefix('tool-description-'), read_utf8(read_blob, p)) for p in grp['desc']]
-        p_notes = [f'### Parameter Fragment `{PurePosixPath(p).stem}`\n\n{read_utf8(read_blob, p).strip()}' for p in grp['param']]
-        all_paths = [*grp['desc'], *grp['param']]
-        specs.append(ToolSpecIR(
-            tool=tool_key,
-            harness='claude-code-system-prompts',
-            source_path=all_paths[0],
-            evidence_paths=all_paths[1:],
-            schema_origin='third-party-fragments',
-            output_contract='unstructured-text',
-            description_sections=descs,
-            variants_guidance=p_notes,
-            output_summary=['Third-party npm string fragments; runtime JSON schemas and `tool_result` shaping live in Anthropic harness code.'],
-        ))
-    return specs
-
-
 def extract_tools(source_id: str, read_blob: Reader, paths: list[str]) -> list[dict]:
-    """Extract unified per-tool Markdown files for all official harnesses and PiebaldAI."""
+    """Extract unified per-tool Markdown files for all official harnesses."""
     adapters = {
         'codex': _extract_codex_tools,
         'zcode': _extract_zcode_tools,
@@ -1198,7 +1166,6 @@ def extract_tools(source_id: str, read_blob: Reader, paths: list[str]) -> list[d
         'mimo-code': _extract_mimo_tools,
         'minimax-code': lambda rb, ps: _extract_pi_style_tools('minimax-code', rb, ps),
         'step-code': lambda rb, ps: _extract_pi_style_tools('step-code', rb, ps),
-        'claude-code-system-prompts': _extract_piebald_tools,
     }
     fn = adapters.get(source_id)
     if not fn:

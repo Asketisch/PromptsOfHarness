@@ -5,8 +5,9 @@ source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
 evidence_paths:
   - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -16,12 +17,18 @@ models:
 
 ## 1. Description（模型可见描述）
 
+### cloud-fable-5.1
+
 Content search built on ripgrep. Prefer this over `grep`/`rg` via Bash — results integrate with the permission UI and file links.
 
 - Full regex syntax (e.g. "log.*Error", "function\s+\w+"). Ripgrep, not grep — escape literal braces (`interface\{\}`).
 - Filter with `glob` (e.g. "**/*.tsx") or `type` (e.g. "js", "py", "rust").
 - `output_mode`: "content" (matching lines), "files_with_matches" (paths only, default), or "count".
 - `multiline: true` for patterns that span lines.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `GrepInput` / `GrepOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -129,3 +136,26 @@ Content search built on ripgrep. Prefer this over `grep`/`rg` via Bash — resul
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `GrepOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `mode` (`"content" | "files_with_matches" | "count"`), `numFiles` (`number`), `filenames` (`string[]`), `content` (`string`), `numLines` (`number`), `numMatches` (`number`), `totalFiles` (`number`), `totalLines` (`number`), `appliedLimit` (`number`), `appliedOffset` (`number`), `timedOut` (`boolean`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface GrepOutput {
+  mode?: "content" | "files_with_matches" | "count";
+  numFiles: number;
+  filenames: string[];
+  content?: string;
+  numLines?: number;
+  numMatches?: number;
+  totalFiles?: number;
+  totalLines?: number;
+  appliedLimit?: number;
+  appliedOffset?: number;
+  timedOut?: boolean;
+}
+```
+
+</details>

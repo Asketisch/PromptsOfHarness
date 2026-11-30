@@ -21,8 +21,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -48,6 +49,8 @@ models:
 
 ## 1. Description（模型可见描述）
 
+### cloud-fable-5.1
+
 List the direct children of a directory resource on an MCP server (`resources/directory/read`).
 
 Parameters:
@@ -57,6 +60,10 @@ Parameters:
 The listing is not recursive. Each entry carries its own `uri`; subdirectories appear with mimeType "inode/directory" — call this tool again on a subdirectory's `uri` to descend.
 
 Only usable against a server that has declared support for directory listing; other servers return an error.
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ReadMcpResourceDirInput` / `ReadMcpResourceDirOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -95,3 +102,36 @@ Only usable against a server that has declared support for directory listing; ot
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `ReadMcpResourceDirOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `resources` (`{ /** * Child resource URI */ uri: string; /** * Child resource name */ name: string; /...`), `error` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface ReadMcpResourceDirOutput {
+  /**
+   * Direct children of the directory resource. Subdirectories appear with mimeType "inode/directory".
+   */
+  resources: {
+    /**
+     * Child resource URI
+     */
+    uri: string;
+    /**
+     * Child resource name
+     */
+    name: string;
+    /**
+     * Child MIME type
+     */
+    mimeType?: string;
+  }[];
+  /**
+   * Human-readable error when the server could not list the directory
+   */
+  error?: string;
+}
+```
+
+</details>

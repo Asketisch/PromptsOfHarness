@@ -23,8 +23,9 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
+  - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
-output_contract: unstructured-text
+output_contract: structured-output-schema
 models:
   - cloud-fable-5.1
   - cloud-fable-5.2
@@ -116,6 +117,10 @@ If called outside an EnterWorktree session, the tool is a **no-op**: it reports 
 - If a tmux session was attached to the worktree: killed on `remove`, left running on `keep` (its name is returned so the user can reattach)
 - Once exited, EnterWorktree can be called again to create a fresh worktree
 
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ExitWorktreeInput` / `ExitWorktreeOutput`.
+
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -156,3 +161,23 @@ If called outside an EnterWorktree session, the tool is a **no-op**: it reports 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
+- Typed contract `ExitWorktreeOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Output fields: `action` (`"keep" | "remove"`), `originalCwd` (`string`), `worktreePath` (`string`), `worktreeBranch` (`string`), `tmuxSessionName` (`string`), `discardedFiles` (`number`), `discardedCommits` (`number`), `message` (`string`)
+
+<details>
+<summary>Raw Output Schema / Return Definition</summary>
+
+```ts
+export interface ExitWorktreeOutput {
+  action: "keep" | "remove";
+  originalCwd: string;
+  worktreePath: string;
+  worktreeBranch?: string;
+  tmuxSessionName?: string;
+  discardedFiles?: number;
+  discardedCommits?: number;
+  message: string;
+}
+```
+
+</details>

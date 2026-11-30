@@ -1,0 +1,11 @@
+<!--
+source_module: "/$bunfs/root/chunk-kb8pbese.js"
+ccVersion: "2.1.332"
+expressions:
+  - var_0: "t"
+  - var_1: "i"
+  - var_2: "e"
+  - var_3: "e"
+  - var_4: "i"
+-->
+`/${var_0}` was invoked: a request for ${var_1} made as a NEW Artifact from the published Artifact type titled "${var_2}". Find that type among the Artifact types your artifact tools offer this user, the way their own guidance says to (if that leaves more than one with that title, ask the user which before creating). Create the new Artifact from it with a `title` drawn from the brief and nothing else yet, because the result of that call carries the type's instructions, then fill it by following them. If no type titled "${var_3}" is offered to this user, say so plainly; if the tool result that told you so suggests another route, take it, and otherwise offer to make ${var_4} another way.

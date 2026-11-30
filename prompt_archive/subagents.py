@@ -790,9 +790,6 @@ def _extract_leaks(read_blob: Reader, paths: list[str]) -> list[dict]:
         elif path.startswith('GLM/agents/') and path.endswith('.md'):
             target = ('Z.ai', 'glm-leaks')
             harness = 'glm-leaks'
-        elif path.startswith('Cursor/cloud-agents/subagent-') and path.endswith('.md'):
-            target = ('Cursor', 'cursor')
-            harness = 'cursor'
         else:
             continue
         content = read_utf8(read_blob, path)
@@ -827,38 +824,6 @@ def _extract_leaks(read_blob: Reader, paths: list[str]) -> list[dict]:
     return records
 
 
-def _extract_piebald(read_blob: Reader, paths: list[str]) -> list[dict]:
-    core_map = {
-        'agent-prompt-explore.md': 'explore',
-        'agent-prompt-plan-mode-enhanced.md': 'plan',
-        'agent-prompt-general-purpose.md': 'general-purpose',
-        'agent-prompt-claude-code-guide.md': 'claude-code-guide',
-        'agent-prompt-status-line-setup.md': 'statusline-setup',
-        'agent-prompt-worker-fork.md': 'fork',
-        'agent-prompt-web-reading-specialist.md': 'web-fetch',
-        'agent-prompt-background-job-agent-instructions.md': 'background-job',
-        'agent-prompt-coordinator-worker-instructions.md': 'coordinator-worker',
-    }
-    records: list[dict] = []
-    for path in sorted(paths):
-        fname = PurePosixPath(path).name
-        if fname in core_map:
-            text = read_utf8(read_blob, path)
-            slug = core_map[fname]
-            spec = SubagentSpec(
-                slug=slug,
-                name=slug,
-                harness='claude-code-system-prompts',
-                source_path=path,
-                description=f'Built-in `{slug}` subagent prompt extracted from Claude Code npm bundle.',
-                prompt_body=text,
-                read_only=(slug in {'explore', 'plan'}),
-                extra_config={'note': 'Tool allowlist is resolved dynamically from Claude Code frontmatter; not bundled in this snippet.'},
-            )
-            records.extend(_render_subagent_pair(spec))
-    return records
-
-
 def extract_subagents(source_id: str, read_blob: Reader, paths: list[str]) -> list[dict]:
     """Extract built-in subagent prompt and tool-config pairs across supported harnesses."""
     handlers = {
@@ -873,7 +838,6 @@ def extract_subagents(source_id: str, read_blob: Reader, paths: list[str]) -> li
         'minimax-code': lambda: _extract_minimax(read_blob),
         'step-code': lambda: _extract_step(read_blob, paths),
         'system-prompts-leaks': lambda: _extract_leaks(read_blob, paths),
-        'claude-code-system-prompts': lambda: _extract_piebald(read_blob, paths),
     }
     fn = handlers.get(source_id)
     return fn() if fn else []
