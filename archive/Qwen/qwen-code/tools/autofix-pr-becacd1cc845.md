@@ -48,24 +48,32 @@ reply --no-post.
 
 ## 描述 13
 
-sync --discard.
+reply / schedule --no-resolve.
 
 ## 描述 14
 
-schedule --every <minutes>.
+sync --discard.
 
 ## 描述 15
 
-schedule --no-reply.
+schedule --every <minutes>.
 
 ## 描述 16
 
-schedule --instructions.
+schedule --no-reply.
 
 ## 描述 17
 
-schedule --again.
+schedule --instructions.
 
 ## 描述 18
 
+schedule --again.
+
+## 描述 19
+
 The background fix's attempt, from its completion notification (fix-end): --attempt.
+
+## 描述 20
+
+push --snapshot-round (the roundId from the initiating snapshot or fix-end).
