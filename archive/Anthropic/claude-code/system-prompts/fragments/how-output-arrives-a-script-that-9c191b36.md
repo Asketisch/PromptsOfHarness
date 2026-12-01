@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-j03wwfcm.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-vwytygf8.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "Math.round(s_n()/1000)"
-  - var_1: "j?'`<event kind=\"repl-eval\">` element whose body is one JSON object (`eval` is the script\\'s number, with its `log` line"
-  - var_2: "bo"
-  - var_3: "j?\"element\":\"line\""
-  - var_4: "bo"
-  - var_5: "Lfe()?\"is stopped after 10 minutes (background tasks are off in this session, so what the note on `$` says about the bac"
+  - var_0: "Math.round(rxn()/1000)"
+  - var_1: "U?'`<event kind=\"repl-eval\">` element whose body is one JSON object (`eval` is the script\\'s number, with its `log` line"
+  - var_2: "Tr"
+  - var_3: "U?\"element\":\"line\""
+  - var_4: "Tr"
+  - var_5: "qge()?\"is stopped after 10 minutes (background tasks are off in this session, so what the note on `$` says about the bac"
 -->
 
 How output arrives: a script that finishes within about ${var_0} s comes back as the `REPL` call's own result, a `<repl-output eval="N">` element holding `<log>` lines and the `<result>` (or `<error>`). One still running by then returns `(dispatched #N)` instead, runs on, and no longer holds up the scripts after it: its output arrives as an ${var_1}, in a `${var_2}` result or before your next turn, with an `<event kind="repl-status">` ${var_3} meanwhile saying what is still pending. A receipt means the script is running, so issuing it again would run it twice. Scripts start in call order.

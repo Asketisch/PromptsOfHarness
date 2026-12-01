@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-emnaqzp5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-qnrjg331.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "$K"
-  - var_1: "$K"
-  - var_2: "$K"
-  - var_3: "$K"
-  - var_4: "$K"
-  - var_5: "$K"
+  - var_0: "v4"
+  - var_1: "v4"
+  - var_2: "v4"
+  - var_3: "v4"
+  - var_4: "v4"
+  - var_5: "v4"
 -->
 End the current conversation. Use for sustained user abuse directed at the assistant, or when the user requests it. This will close the conversation and prevent any further messages from being sent.
 

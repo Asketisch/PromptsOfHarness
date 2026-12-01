@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-jge3xgb5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-v07rc41s.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "e"
-  - var_1: "n"
+  - var_1: "r"
   - var_2: "g?\", or of another repository\":\"\""
-  - var_3: "b?\" Apply a fix only to a file that already has the diff's added lines, and list every other finding as skipped.\":\"\""
+  - var_3: "v?\" Apply a fix only to a file that already has the diff's added lines, and list every other finding as skipped.\":\"\""
   - var_4: "h?`\nSome sessions have a gh with no \\`pr diff\\` command. Only if gh itself says so, run this in its place, alone too:\n\n\\"
-  - var_5: "C"
+  - var_5: "k"
 -->
 That target is ${var_0}, and its own diff is this review's scope. Get the diff with this command, run alone, with nothing chained, piped or redirected:
 

@@ -10,7 +10,7 @@ output_contract: llm-content-and-display
 
 ## 1. Description（模型可见描述）
 
-Creates an isolated git worktree at `<projectRoot>/.qwen/worktrees/<slug>` and returns its absolute path so subsequent file edits, shell commands, and other tools can operate inside it.
+Creates an isolated git worktree under the configured `worktree.root` directory (default `<projectRoot>/.qwen/worktrees/<slug>`) and returns its absolute path so subsequent file edits, shell commands, and other tools can operate inside it.
 
 ## When to Use
 

@@ -10,7 +10,7 @@ output_contract: unstructured-text
 
 ## 1. Description（模型可见描述）
 
-Inspect desktop access, select an application and window, read AX state, capture screenshots or dispatch input. Use appHandle from getApp; verify actions by reading fresh state.
+Inspect desktop access, select an application and window, read accessibility state, capture screenshots or dispatch input. Use appHandle from getApp; verify actions by reading fresh state.
 
 ## 2. Input Schema（入参）
 
@@ -72,9 +72,10 @@ Inspect desktop access, select an application and window, read AX state, capture
           "type": "object",
           "properties": {
             "query": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           "required": [
@@ -106,6 +107,33 @@ Inspect desktop access, select an application and window, read AX state, capture
           },
           "required": [
             "selector"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "const": "launchApp"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "appHandle": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "appHandle"
           ],
           "additionalProperties": false
         }
@@ -225,6 +253,10 @@ Inspect desktop access, select an application and window, read AX state, capture
             },
             "details": {
               "description": "Include identifiers, global native bounds and complete action names.",
+              "type": "boolean"
+            },
+            "showDiff": {
+              "description": "Request changes since the previous comparable tree. Omit or pass false to request the full tree.",
               "type": "boolean"
             },
             "maxElements": {

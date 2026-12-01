@@ -17,7 +17,7 @@ Create a goal only when explicitly requested by the user or system/developer ins
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `objective` | `string` | Yes | `-` | Required. The concrete objective to start pursuing. This starts a new active goal when no goal exists or replaces the current goal when it is complete. |
-| `token_budget` | `integer` | No | `-` | Optional positive token budget for the goal. Omit unless the user explicitly asked for a cap. When set, the runtime automatically marks the goal as `budget_limited` and stops auto-continuation the moment cumulative model tokens reach this value. |
+| `token_budget` | `integer` | No | `-` | Optional positive token budget for the goal. Omit unless the user explicitly asked for a cap. When set, the runtime automatically marks the goal as `budget_limited` and stops auto-continuation the moment cumulative model tokens reach this value. Token usage counts input, cache writes, cache reads and output of every request, and each request re-reads the cached context, so usage grows much faster than the new text exchanged; size the budget for that. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -34,7 +34,9 @@ Type.Object({
         description:
           'Optional positive token budget for the goal. Omit unless the user explicitly asked for a cap. ' +
           'When set, the runtime automatically marks the goal as `budget_limited` and stops auto-continuation ' +
-          'the moment cumulative model tokens reach this value.',
+          'the moment cumulative model tokens reach this value. ' +
+          'Token usage counts input, cache writes, cache reads and output of every request, and each request ' +
+          're-reads the cached context, so usage grows much faster than the new text exchanged; size the budget for that.',
       }),
     ),
   })

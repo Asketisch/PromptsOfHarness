@@ -77,7 +77,6 @@ export type ProjectsOutput =
   | {
       method: "project_info";
       notice?: string;
-      local_file?: string;
       name: string;
       description: string;
       instructions: string;

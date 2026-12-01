@@ -1,7 +1,7 @@
 <!--
-source_module: "/$bunfs/root/chunk-vq04azav.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-rbre1css.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "I4"
+  - var_0: "T3"
 -->
 **Before writing the file, Claude must load the `${var_0}` skill**, including for a `.md` file that a skill told Claude to write. The skill holds the page contract, from the authoring format (HTML, or Markdown only when a loaded skill asks for it) to the title, libraries, storage, size limit, layout, theming and icon. It also sets how much design effort the request deserves, and Claude never writes Markdown to get around it. Claude then writes the content to a file (via Write/Edit) and calls Artifact with its path, putting the file in its scratchpad directory when the system prompt lists one and the person names no other location.

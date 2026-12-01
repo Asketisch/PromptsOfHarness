@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-xv20h9sv.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
+ccVersion: "2.1.333"
 -->
 User-initiated sends still waiting in the command queue or, in a hosted remote session (CLAUDE_CODE_REMOTE), held back before they reach it, when this result was produced. Greater than 0 means at least one more user turn (and result) follows without further input, barring cancellation; 0 means none is pending, or the session is ending (end_session or a shutdown latched mid-turn discards the backlog). Queued sends may coalesce into fewer turns, so this counts pending sends, not remaining results. System-generated queue entries are not counted. Absent on fatal startup results and on surfaces without a command queue.

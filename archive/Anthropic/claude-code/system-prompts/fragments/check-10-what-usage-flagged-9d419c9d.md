@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-jge3xgb5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-v07rc41s.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "g.map((y)=>_({share:`${y.pct}%`,title:y.title,detail:y.detail,...y.action?.kind===\"prompt\"&&{fix:y.action.prompt}})).joi"
+  - var_0: "g.map((w)=>y({share:`${w.pct}%`,title:w.title,detail:w.detail,...w.action?.kind===\"prompt\"&&{fix:w.action.prompt}})).joi"
 -->
 
 ## Check 10 — what /usage flagged

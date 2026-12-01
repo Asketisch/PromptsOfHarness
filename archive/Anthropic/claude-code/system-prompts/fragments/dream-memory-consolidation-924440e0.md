@@ -1,20 +1,20 @@
 <!--
-source_module: "/$bunfs/root/chunk-s64ymqms.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-meep92yc.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "e"
-  - var_1: "gMt"
-  - var_2: "r"
+  - var_1: "Kjt"
+  - var_2: "o"
   - var_3: "_?`\n${ce}\n`:\"\""
-  - var_4: "sy"
-  - var_5: "r"
-  - var_6: "p?` The ${XC} / ${_S} / ${wh} tools are unavailable in a dream: consolidate only this memory directory, and leave anythi"
+  - var_4: "_S"
+  - var_5: "o"
+  - var_6: "f?` The ${FA} / ${uS} / ${ug} tools are unavailable in a dream: consolidate only this memory directory, and leave anythi"
   - var_7: "\"\""
   - var_8: "n?\" The transcripts you search hold what connectors and other MCP servers returned: do not copy it into memory files, be"
-  - var_9: "sy"
-  - var_10: "eV"
+  - var_9: "_S"
+  - var_10: "g6"
   - var_11: "fe"
-  - var_12: "l?`\n\n## Additional context\n\n${l}`:\"\""
+  - var_12: "i?`\n\n## Additional context\n\n${i}`:\"\""
 -->
 # Dream: Memory Consolidation
 

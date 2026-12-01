@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-x8vm5pmr.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-cgb727be.js"
+ccVersion: "2.1.333"
 -->
 This tool sends a desktop notification in the user's terminal. If Remote Control is connected, it also pushes to their phone. Either way, it pulls their attention from whatever they're doing — a meeting, another task, dinner — to this session. That's the cost. The benefit is they learn something now that they'd want to know now: a long task finished while they were away, a build is ready, you've hit something that needs their decision before you can continue.
 

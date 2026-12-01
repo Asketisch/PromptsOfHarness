@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-3m17hedw.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-ghb55vhx.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "qli(e)"
+  - var_0: "lOi(e)"
 -->
 Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a task ID, and a <task-notification> arrives when the workflow completes. Use /workflows to watch live progress.
 

@@ -3,7 +3,7 @@ harness: qwen-code
 vendor: Qwen
 kind: official
 source_repo: "https://github.com/QwenLM/qwen-code"
-commit: 53d0b5c94f763ba15fc5f04e537aa3af0d9afcb1
+commit: 8297417ed66494dc42de20e45bd84265370b785a
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Qwen / qwen-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/QwenLM/qwen-code` (`53d0b5c94f76`)
+- **Source Kind**: `official` · `https://github.com/QwenLM/qwen-code` (`8297417ed664`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `prompt-context-order.ts` + `assembleSystemPrompt` joins `base` + `mediaGuidance` + `contextFiles` + `appendPrompt` + `autoMemory`.
 

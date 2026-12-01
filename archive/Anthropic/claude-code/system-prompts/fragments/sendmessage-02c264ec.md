@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-0j2fqwh1.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-2dr3edh2.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "h?'| `\"researcher\"` | An agent of this session, by its name |\\n| `\"main\"` | The main conversation (background subagents "
   - var_1: "h?\"\":\" Messages from teammates are delivered automatically; you don't check an inbox.\""
-  - var_2: "A"
-  - var_3: "S"
+  - var_2: "L"
+  - var_3: "O"
   - var_4: "n&&!h?'\\n\\n## Protocol responses (legacy)\\n\\nIf you receive a JSON message with `type: \"shutdown_request\"` or `type: \"pl"
 -->
 

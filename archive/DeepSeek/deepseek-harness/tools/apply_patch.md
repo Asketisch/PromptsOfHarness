@@ -43,7 +43,9 @@ evidence_paths:
   - snapshots/session/ralph-loop/tool-schemas.expected.json
   - snapshots/session/session-list-tools/tool-schemas.expected.json
   - snapshots/session/session-query-spill/tool-schemas.expected.json
+  - snapshots/session/source-task-input/tool-schemas.expected.json
   - snapshots/session/subagent-acp-diagnostic/tool-schemas.expected.json
+  - snapshots/session/subagent-agent-preset/tool-schemas.expected.json
   - snapshots/session/subagent-child-question-rejection/tool-schemas.expected.json
   - snapshots/session/subagent-structured-parent/tool-schemas.expected.json
   - snapshots/session/team-targets/tool-schemas.expected.json
@@ -112,10 +114,6 @@ Create, update, delete, or move UTF-8 text files with one patch; prefer it over 
 </details>
 
 ## 4. Runtime Guidance & Variants（运行时注入引导与模型变体）
-
-Section `tool:apply_patch` (`packages/fs/tool-fs/src/apply-patch.ts`):
-
-apply_patch
 
 - Included in initial session snapshot `snapshots/session/advanced-toolchain-scoped/tool-schemas.expected.json`.
 
@@ -195,7 +193,11 @@ apply_patch
 
 - Included in initial session snapshot `snapshots/session/session-query-spill/tool-schemas.expected.json`.
 
+- Included in initial session snapshot `snapshots/session/source-task-input/tool-schemas.expected.json`.
+
 - Included in initial session snapshot `snapshots/session/subagent-acp-diagnostic/tool-schemas.expected.json`.
+
+- Included in initial session snapshot `snapshots/session/subagent-agent-preset/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/subagent-child-question-rejection/tool-schemas.expected.json`.
 

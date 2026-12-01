@@ -1,9 +1,9 @@
 <!--
-source_module: "/$bunfs/root/chunk-ptwmjevf.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-4bcg5j81.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "o.join(`\n`)"
-  - var_1: "kn"
+  - var_0: "r.join(`\n`)"
+  - var_1: "vn"
 -->
 The container was restarted in the middle of a turn. You launched each agent in this list in that turn. Each is now stopped, and its result never reached you.
 ${var_0}

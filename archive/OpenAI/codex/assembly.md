@@ -3,7 +3,7 @@ harness: codex
 vendor: OpenAI
 kind: official
 source_repo: "https://github.com/openai/codex"
-commit: 8727186a0a0e097f5e4496ba830f5d59c235b88c
+commit: 55c37f6b8034b27e48bf689a38292b80aa504e5c
 message_role: developer
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `OpenAI / codex` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/openai/codex` (`8727186a0a0e`)
+- **Source Kind**: `official` · `https://github.com/openai/codex` (`55c37f6b8034`)
 - **Primary Instruction Role**: `developer`
 - **Prefix / Cache Boundary**: Base `developer` instructions + tool schemas form cached prefix; turn-level environment/permissions appended separately.
 

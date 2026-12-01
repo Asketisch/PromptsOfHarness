@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-x8vm5pmr.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-cgb727be.js"
+ccVersion: "2.1.333"
 -->
 
 **ws source** — open a WebSocket and stream each incoming text frame as an event. No shell, no polling: the server pushes, you get notified.

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-ftgeank4.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-hz7rhc52.js"
+ccVersion: "2.1.333"
 -->
 Use the **provider's exact model ID**: Vertex publisher IDs (`claude-sonnet-5`), Bedrock inference-profile IDs (`us.anthropic.claude-sonnet-5`), or Foundry deployment names. Entries may be plain ID strings or objects.
 

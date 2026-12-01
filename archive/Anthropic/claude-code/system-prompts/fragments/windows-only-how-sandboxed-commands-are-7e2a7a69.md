@@ -1,7 +1,7 @@
 <!--
-source_module: "/$bunfs/root/chunk-rkap53dk.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-km97xqf9.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "ye"
+  - var_0: "Ee"
 -->
 Windows only: how sandboxed commands are confined. There is no default: until it is set, sandboxed commands are refused. "sandboxuser" runs them as the dedicated sandbox account that the sandbox set-up creates. "mxc" runs them in a Microsoft eXecution Container (BaseContainer) through the MXC SDK, with no install step; experimental. Managed settings decide over --settings, and --settings over user settings. On "mxc" only the PowerShell tool is enabled and Bash commands are refused (MXC cannot run Git Bash yet); network.allowLocalBinding does not apply, and sandboxed commands are refused while network.tlsTerminate is set, or while managed settings lock reads (filesystem.allowManagedReadPathsOnly) without picking "mxc" themselves. Read from user, managed/policy or --settings settings only; a value in ${var_0} is ignored.

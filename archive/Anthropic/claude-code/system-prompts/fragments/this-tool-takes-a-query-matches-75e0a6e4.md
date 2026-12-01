@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-nvq28d5s.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-ffezph1r.js"
+ccVersion: "2.1.333"
 -->
  This tool takes a query, matches it against the deferred tool list, and returns the matched tools' complete JSONSchema definitions inside a <functions> block. Once a tool's schema appears in that result, it is callable exactly like any tool defined at the top of the prompt.
 

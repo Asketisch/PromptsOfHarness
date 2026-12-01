@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-xv20h9sv.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
+ccVersion: "2.1.333"
 -->
 @internal Written by the headless stream-json client of a cloud-hosted session (the same client that puts `cloud_session` on its init frames), and by nothing else: the session's status changed between two inits — for instance this machine's serving word or its reason, its stream to the session (`connection`), a call it serves starting, waiting on the session's approval or ending (`calls`), a serving notice said (`notices`). Only after the first init, with two exceptions that write these from the start: a serve-only helper (`--attach-serve`), whose stream to the session carries no init, and the client of a host that wants them early: one whose initialize set `cloudStatusBeforeInit`, or Desktop's Code tab. There, a first frame (`seq` 1) written before any init lists every key of the block in `changed`, so a host that has read no init takes that frame's block as its first snapshot. At most a few per second (changes within a quarter second are written as one frame carrying the latest block); none when nothing differs. An init is always a complete snapshot, so a host that (re)attaches resynchronises from the first init it reads and applies these on top. Display-only, except that a host may keep `cloud_session.id` and follow `cloud_session.rewinds`; otherwise ignore it if you do not draw session status.

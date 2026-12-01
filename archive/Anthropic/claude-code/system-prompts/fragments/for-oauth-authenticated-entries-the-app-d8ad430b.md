@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-ftgeank4.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-hz7rhc52.js"
+ccVersion: "2.1.333"
 -->
 For OAuth-authenticated entries, the app builds the redirect URI as `http://<callbackHost>:<callbackPort>/callback`; register that exact value with the OAuth provider. Tokens refresh automatically during a session.
 

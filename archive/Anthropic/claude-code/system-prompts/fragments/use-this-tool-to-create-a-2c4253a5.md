@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-phrexq3n.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-s334373v.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "k"
-  - var_1: "o"
+  - var_0: "b"
+  - var_1: "r"
   - var_2: "n"
   - var_3: "h"
   - var_4: "g"
-  - var_5: "I"
+  - var_5: "E"
 -->
 Use this tool to create a structured task list for your current coding session. This helps you track progress, organize complex tasks, and demonstrate thoroughness to the user.
 It also helps the user understand the progress of the task and overall progress of their requests.

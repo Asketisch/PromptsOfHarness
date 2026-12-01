@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-gn2pq0x1.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-zagcvd66.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "ept"
+  - var_0: "abt"
   - var_1: "n"
   - var_2: "t"
-  - var_3: "Cqn(e)?`\n- This tool can read PDF files (.pdf). For large PDFs (more than 10 pages), you MUST provide the pages paramete"
+  - var_3: "ito(e)?`\n- This tool can read PDF files (.pdf). For large PDFs (more than 10 pages), you MUST provide the pages paramete"
   - var_4: "i"
 -->
 Reads a file from the local filesystem. You can access any file directly by using this tool.

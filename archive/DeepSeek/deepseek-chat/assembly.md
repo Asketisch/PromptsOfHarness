@@ -3,7 +3,7 @@ harness: deepseek-chat
 vendor: DeepSeek
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: 74761cc521a4ea73a603b54e7465e057de8ced19
+commit: 6a053c2e4706d9df92b08a090fd8150ba87c56ae
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `DeepSeek / deepseek-chat` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`74761cc521a4`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`6a053c2e4706`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot archive; see `system-prompts/` and upstream repository sources.
 

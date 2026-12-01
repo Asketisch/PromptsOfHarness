@@ -1,18 +1,18 @@
 <!--
-source_module: "/$bunfs/root/chunk-c6j94n6w.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-f60c25vm.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "n.status"
   - var_1: "n.head"
   - var_2: "n.view"
   - var_3: "n.checks"
-  - var_4: "n.fetchBase"
+  - var_4: "n.fetchBaseToMerge"
   - var_5: "n.mergeBase"
   - var_6: "n.add"
   - var_7: "n.commitMerge"
   - var_8: "n.mergeAbort"
-  - var_9: "dn()"
-  - var_10: "dn()"
+  - var_9: "kn()"
+  - var_10: "kn()"
   - var_11: "n.failedLog"
   - var_12: "n.rerun"
   - var_13: "n.baseSha"
@@ -20,7 +20,7 @@ expressions:
   - var_15: "n.threads"
   - var_16: "n.resolve"
   - var_17: "n.reRequest"
-  - var_18: "vkt"
+  - var_18: "IPt"
   - var_19: "n.head"
 -->
 1. **Look.** `${var_0}`, `${var_1}`, `${var_2}` and `${var_3}`, each `gh` in a call of its own. Stop now if "Stopping" says so. If the head on GitHub is ahead of the checkout, take it in first, as "Pushing" says. If nothing at all has changed since your last pass, no review waits for step 2, no red check's log waits from an earlier pass and no fix of yours waits to go up, skip to step 7.

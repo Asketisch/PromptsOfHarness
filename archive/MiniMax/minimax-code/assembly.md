@@ -3,7 +3,7 @@ harness: minimax-code
 vendor: MiniMax
 kind: official
 source_repo: "https://github.com/MiniMax-AI/minimax-code"
-commit: 3c21163c85a9684030cb147bfef48c6284fa3c46
+commit: 009354d72657d021b5b7492e1783f8fba702e9b6
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `MiniMax / minimax-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/MiniMax-AI/minimax-code` (`3c21163c85a9`)
+- **Source Kind**: `official` · `https://github.com/MiniMax-AI/minimax-code` (`009354d72657`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `local-agent-config-builder.ts` orders static persona identity (`_v2/*/SYSTEM.md.hbs`), `environmentContextBlock`, instructions, `memoryBlocks`, `catalog`.
 
@@ -39,7 +39,7 @@ flowchart TD
 | 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (50) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (8) | `builtin-agents.json` loads per-agent `agent.md` tool filter & prompt |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (1) | `builtin-matrix` eager vs `configured` deferred (`runtime-tools.ts`) |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (568) | Skill catalog appended as final layer (`layers.catalog`) |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (571) | Skill catalog appended as final layer (`layers.catalog`) |
 | 5 | `tools` | `api-tools + optional PTC inline block` | eager builtin tools + deferred configured MCP (`mcp_invoke`) | `tools/` (10) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown

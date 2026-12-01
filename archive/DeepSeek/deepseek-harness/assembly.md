@@ -3,7 +3,7 @@ harness: deepseek-harness
 vendor: DeepSeek
 kind: official
 source_repo: "https://github.com/deepseek-ai/deepseek-harness"
-commit: 4b399c39a6d1479cd84ca591b4d7c88e24d38a96
+commit: 841f76d3c51966375ebed9b25512ebce4ac02079
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `DeepSeek / deepseek-harness` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/deepseek-ai/deepseek-harness` (`4b399c39a6d1`)
+- **Source Kind**: `official` · `https://github.com/deepseek-ai/deepseek-harness` (`841f76d3c519`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Cordis plugin registry sorts `systemPrompt.section({ order })` slices and interpolates variables before request admission (`index.ts`).
 

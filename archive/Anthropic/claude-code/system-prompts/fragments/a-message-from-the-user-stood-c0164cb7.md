@@ -1,9 +1,9 @@
 <!--
-source_module: "/$bunfs/root/chunk-t3e1vj95.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-yw6wdtad.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "d.length"
-  - var_1: "B"
-  - var_2: "S"
+  - var_0: "f.length"
+  - var_1: "R"
+  - var_2: "B"
 -->
 A message from the user stood here. Requests that held its text (${var_0} characters) were too long to be accepted, and the user saw an error. Only its first and last ${var_1} characters follow, so that you can see what it was and any question or file names at its ends. The ${var_2} characters between them are missing: do not guess what they said, and do not treat the two pieces as the whole. Unless you have already done so, tell the user that you can now see only the two ends of that message, and that they can send it as a file or in smaller parts.

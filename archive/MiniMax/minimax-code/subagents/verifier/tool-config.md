@@ -20,8 +20,9 @@ tools:
   - task_output
   - task_stop
   - web_fetch
+  - skill
+  - save_run_code_script
 builtinTools: []
-skills: []
 features:
   mavis: false
   delegation: false
@@ -35,7 +36,6 @@ features:
 | Agent | `verifier` |
 | Model Routing | `inherit / runtime default` |
 | Read Only | `True` |
-| Allowed Tools | `read`, `grep`, `glob`, `bash`, `task_query`, `task_output`, `task_stop`, `web_fetch` |
+| Allowed Tools | `read`, `grep`, `glob`, `bash`, `task_query`, `task_output`, `task_stop`, `web_fetch`, `skill`, `save_run_code_script` |
 | builtinTools | `[]` |
-| skills | `[]` |
 | features | `{'mavis': False, 'delegation': False, 'webSearch': True}` |

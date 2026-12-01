@@ -1,12 +1,12 @@
 <!--
-source_module: "/$bunfs/root/chunk-bqhgd24a.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-80fdvzwc.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "g"
   - var_1: "h"
-  - var_2: "Oe"
+  - var_2: "xe"
   - var_3: "n"
-  - var_4: "e?`ls, git status, git log, git diff, find${o?\", grep\":\"\"}, cat, head, tail`:\"Get-ChildItem, git status, git log, git di"
+  - var_4: "e?`ls, git status, git log, git diff, find${r?\", grep\":\"\"}, cat, head, tail`:\"Get-ChildItem, git status, git log, git di"
   - var_5: "n"
   - var_6: "e?\"mkdir, touch, rm, cp, mv, git add, git commit, npm install, pip install\":\"New-Item, Remove-Item, Copy-Item, Move-Item"
 -->

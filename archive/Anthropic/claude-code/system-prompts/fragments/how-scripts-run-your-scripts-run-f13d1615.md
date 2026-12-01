@@ -1,16 +1,16 @@
 <!--
-source_module: "/$bunfs/root/chunk-j03wwfcm.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-vwytygf8.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "Math.round(jPo()/1000)"
-  - var_1: "wo"
-  - var_2: "bo"
+  - var_0: "Math.round(qKr()/1000)"
+  - var_1: "fr"
+  - var_2: "Tr"
   - var_3: "n?'`<event kind=\"repl-eval\">` (one JSON object: `eval` is the script\\'s number, with its `log` lines and its `result` or"
   - var_4: "n?\"element\":\"line\""
-  - var_5: "bo"
+  - var_5: "Tr"
   - var_6: "e?\"it is stopped (background tasks are off in this session, so what the note on `$` says about the background does not a"
   - var_7: "s"
-  - var_8: "bo"
+  - var_8: "Tr"
 -->
 
 How scripts run: your scripts run in one persistent VM and start in the order you send them; a script starts when the one before it ends or has run for about ${var_0} s. A script still running by then is `detached`: it keeps running beside the scripts after it, and they share variables. So put steps that depend on each other in one script, or send the second script only after the first one's outcome has come back. A `REPL` call only dispatches its script and returns `(dispatched #N)` at once. A receipt means the script is queued or running, so sending it again would run it twice. If a `${var_1}` call returns its script's output instead, calls in this session run until their script ends, so await everything a script starts: a call that isn't awaited may not run, or may not run to its end.

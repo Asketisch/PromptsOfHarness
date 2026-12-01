@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-xv20h9sv.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
+ccVersion: "2.1.333"
 -->
 @internal Host attestation that the user explicitly accepted a trust dialog for the session's working directory before launching it — the launch-time twin of set_cwd's trust_accepted/trusted_directory, for hosts whose dialog runs before the CLI is spawned and possibly on another machine than the ~/.claude.json this process reads (Claude Desktop's Code tab over SSH or WSL). Honored once, on the session's first initialize from the process that owns the CLI's stdin: the CLI records the working directory as trusted in the same store the interactive trust dialog writes (the home directory is trusted for the session only and never persisted), so the persisted-trust gates read the same answer they do in a checkout the user trusted at a terminal — project permission rules and hooks re-derive in the running process, the open-change announcement that follows this initialize already sees it, and readers evaluated at launch (project .mcp.json approval, project plugins, agent-frontmatter hooks and MCP servers) see it from the next launch on. A re-sent initialize, one arriving over a remote session transport, or one sent to a parked spare (--await-claim; send workspace_trust with claim_session instead) records nothing. workspace_trust_recorded in the response reports the outcome.

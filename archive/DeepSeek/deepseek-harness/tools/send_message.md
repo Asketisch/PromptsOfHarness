@@ -45,6 +45,7 @@ evidence_paths:
   - snapshots/session/ralph-loop/tool-schemas.expected.json
   - snapshots/session/session-list-tools/tool-schemas.expected.json
   - snapshots/session/session-query-spill/tool-schemas.expected.json
+  - snapshots/session/source-task-input/tool-schemas.expected.json
   - snapshots/session/subagent-acp-diagnostic/tool-schemas.expected.json
   - snapshots/session/subagent-agent-preset/tool-schemas.expected.json
   - snapshots/session/subagent-child-question-rejection/tool-schemas.expected.json
@@ -209,6 +210,8 @@ Send a message to an agent. A working agent receives it at its next step; an idl
 - Included in initial session snapshot `snapshots/session/session-list-tools/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/session-query-spill/tool-schemas.expected.json`.
+
+- Included in initial session snapshot `snapshots/session/source-task-input/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/subagent-acp-diagnostic/tool-schemas.expected.json`.
 

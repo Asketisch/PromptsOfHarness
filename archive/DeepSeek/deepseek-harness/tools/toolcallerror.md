@@ -1,7 +1,7 @@
 ---
 tool: ToolCallError
 harness: deepseek-harness
-source_path: packages/core/tool-executor-ptc/src/ptc.ts
+source_path: packages/core/tool-registry-ptc/src/ptc.ts
 schema_origin: dsl
 output_contract: structured-and-rendered
 ---
@@ -63,7 +63,7 @@ output_contract: structured-and-rendered
         },
       },
       render: (_args, value) => renderRunOutput(value,
-        escalationGuidance(options === undefined ? ctx.get('ptcRuntime')?.sandboxMode : options.runtime.sandboxMode), undefined, toolName),
+        escalationGuidance(entry.sandboxMode()), undefined, toolName),
     }
 ```
 

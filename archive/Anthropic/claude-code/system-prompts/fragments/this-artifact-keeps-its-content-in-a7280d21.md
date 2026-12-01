@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-bpzsaa2t.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-dy3jp6b1.js"
+ccVersion: "2.1.333"
 -->
 This artifact keeps its content in files under project/, not in its database, so do not retry the write. read_db still works, but its rows are not what the artifact shows now. Publish the content as files under project/ instead. If project/ has no index file yet (project/deck.json, project/canvas.json or project/design-system.json) and the database already holds earlier content, read ALL of that content first and include it in the files you publish; never publish only part of it or only new content onto such an artifact. If you cannot carry all of it over, publish nothing and tell the user their earlier content is still in the artifact's database

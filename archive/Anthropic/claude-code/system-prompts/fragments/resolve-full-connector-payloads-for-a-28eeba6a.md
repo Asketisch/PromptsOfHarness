@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-wj8z89d6.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-jhtbp74n.js"
+ccVersion: "2.1.333"
 -->
 Resolve full connector payloads for a set of directoryUuid values returned by SearchMcpRegistry. Do NOT call this unless you already have directoryUuid values from a SearchMcpRegistry result, or installed connectors' server_id values listed in your system prompt — do not guess UUIDs or pass connector names.
 

@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-rrtf03sz.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-c6zvde5w.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "QTs"
+  - var_0: "uGs"
 -->
 Pause the session goal — the stop check that keeps you working until a separate evaluator confirms its condition is met. The goal is kept. The check still runs when you stop, and still ends a goal it finds met or impossible, but until the user's next message it does not send you back.
 

@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-zyt45yt2.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-pds458kp.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "\"[SYSTEM NOTIFICATION - NOT USER INPUT]\""
+  - var_0: "QWe"
 -->
 ${var_0}
 This is an automated background-task event, NOT a message from the user. It is delivered in the same turn as a genuine message from the user — that message IS real user input; respond to it as you normally would.

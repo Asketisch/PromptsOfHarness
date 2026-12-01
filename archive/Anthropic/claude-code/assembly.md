@@ -3,7 +3,7 @@ harness: claude-code
 vendor: Anthropic
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: 74761cc521a4ea73a603b54e7465e057de8ced19
+commit: 6a053c2e4706d9df92b08a090fd8150ba87c56ae
 message_role: system
 injection_order:
   - system_prompt
@@ -15,8 +15,8 @@ injection_order:
 
 # `Anthropic / claude-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`74761cc521a4`)
-- **Merged Additional Sources**: `https://github.com/anthropics/claude-code` (`npm-2.1.332-9d0558c9bd8d`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`6a053c2e4706`)
+- **Merged Additional Sources**: `https://github.com/anthropics/claude-code` (`npm-2.1.333-56ba104d6b29`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot: single long `system` prompt embeds `## Agents`, `## MCP Server Instructions`, `## Skills`, auto-mode note, date, then `# Tools` XML/JSONSchema definitions.
 
@@ -37,7 +37,7 @@ flowchart TD
 
 | Order | Slot | Delivery Channel | Loading Strategy | Directory | Notes |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (808) | Core instructions & persona/environment layers |
+| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (827) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (20) | `## Agents` summary list in system prompt; `agents/*.md` defines prompt & tool policy |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (42) | Per-server instructions in `## MCP Server Instructions` + `mcp__*` tool schemas |
 | 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (477) | `## Skills` trigger list in system prompt; `Skill` tool loads `SKILL.md` |

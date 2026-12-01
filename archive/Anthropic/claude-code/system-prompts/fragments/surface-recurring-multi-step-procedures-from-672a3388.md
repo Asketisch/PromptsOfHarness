@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-b9vc01w5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-a5tssvjj.js"
+ccVersion: "2.1.333"
 -->
 Surface recurring multi-step procedures from this session as skill proposals. Render-only — calling this shows a review card in the conversation; it does not write any files or create the skill. The user reviews and saves from the card. To improve a skill, send only your changes as `edits`: the card shows the whole updated SKILL.md.
 

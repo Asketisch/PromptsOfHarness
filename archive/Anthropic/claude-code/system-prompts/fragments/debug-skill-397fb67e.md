@@ -1,17 +1,17 @@
 <!--
-source_module: "/$bunfs/root/chunk-jge3xgb5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-v07rc41s.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "n?\"\":`\n## Debug Logging Just Enabled\n\nDebug logging was OFF for this session until now. Nothing prior to this /debug inv"
+  - var_0: "r?\"\":`\n## Debug Logging Just Enabled\n\nDebug logging was OFF for this session until now. Nothing prior to this /debug inv"
   - var_1: "h"
-  - var_2: "y"
-  - var_3: "b"
+  - var_2: "w"
+  - var_3: "v"
   - var_4: "e||\"The user did not describe a specific issue. Read the debug log and summarize any errors, warnings, or notable issues"
-  - var_5: "vn(\"userSettings\")"
-  - var_6: "vn(\"projectSettings\")"
-  - var_7: "vn(\"localSettings\")"
-  - var_8: "Te"
-  - var_9: "ZCi"
+  - var_5: "En(\"userSettings\")"
+  - var_6: "En(\"projectSettings\")"
+  - var_7: "En(\"localSettings\")"
+  - var_8: "Ie"
+  - var_9: "rqi"
 -->
 # Debug Skill
 

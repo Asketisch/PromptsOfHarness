@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-e0jcr44d.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-84m1ny4n.js"
+ccVersion: "2.1.333"
 -->
 # HELP claude_code_self_hosted_orchestrator_session_queue_wait_by_reason_seconds Seconds a session waited in the queue before the orchestrator claimed it: the observations of claude_code_self_hosted_orchestrator_session_queue_wait_seconds, by the reason Anthropic gave for the spawn hint (CLAUDE_RUNNER_SPAWN_REASON). reason="session_created": a new session, first try; reason="resumed": a released or paused session that was re-opened, first try. A retry counts under its own reason. reason="none": no reason given; reason="other": a reason this version does not know.

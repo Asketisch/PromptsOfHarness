@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-phrexq3n.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-s334373v.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "ke"
+  - var_0: "Ee"
 -->
 Returns the current state of a background task — a ${var_0} command that kept running after it returned a task ID (run_in_background, a command that outlived its timeout, or one the user moved to the background), whether it is still running or has since finished. This is not the to-do list: a "task" here is running work, identified by the taskId in the `{"resultType":"task", …}` result that started it.
 

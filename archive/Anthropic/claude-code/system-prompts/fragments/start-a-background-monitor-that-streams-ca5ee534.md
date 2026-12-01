@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-x8vm5pmr.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-cgb727be.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "dRt()?` ${y}`:K()?` ${g}`:DS()?` ${_} ${fIt()?`To wait past your reply, have a background agent wait with foreground ${k"
+  - var_0: "x0t()?` ${y}`:K()?` ${g}`:Ew()?` ${w} ${fUt()?`To wait past your reply, have a background agent wait with foreground ${E"
   - var_1: "o"
-  - var_2: "dRt()||DS()?`- **One per occurrence, while you work on this turn** (\"show each ERROR line in the dev server's log while "
-  - var_3: "e?` ${rs} tells you when something happens; ${iA} is how you wait for it.`:\"\""
+  - var_2: "x0t()||Ew()?`- **One per occurrence, while you work on this turn** (\"show each ERROR line in the dev server's log while "
+  - var_3: "e?` ${is} tells you when something happens; ${DC} is how you wait for it.`:\"\""
   - var_4: "n"
-  - var_5: "b()"
+  - var_5: "_()"
 -->
 Start a background monitor that streams events from a long-running script. Each stdout line is an event — you keep working and notifications arrive in the chat. Events arrive on their own schedule and are not replies from the user, even if one lands while you're waiting for the user to answer a question.${var_0}
 

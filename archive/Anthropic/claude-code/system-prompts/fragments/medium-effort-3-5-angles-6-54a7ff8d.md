@@ -1,15 +1,15 @@
 <!--
-source_module: "/$bunfs/root/chunk-jge3xgb5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-v07rc41s.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "W(n)"
-  - var_1: "X"
+  - var_0: "W(r)"
+  - var_1: "J"
   - var_2: "wt"
-  - var_3: "rt"
-  - var_4: "Re"
-  - var_5: "le"
-  - var_6: "po"
-  - var_7: "e(n)"
+  - var_3: "dt"
+  - var_4: "Ne"
+  - var_5: "de"
+  - var_6: "vo"
+  - var_7: "e(r)"
 -->
 `medium effort → 3+5 angles × 6 candidates → 1-vote verify → ${var_0}`
 

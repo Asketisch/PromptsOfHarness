@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-0sha13s0.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-gwmy34xf.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "s"
-  - var_1: "Q7o"
+  - var_1: "zms"
   - var_2: "e?`  --allow-unattended-tool-calls    Let your cloud sessions use this folder for\n                                   thi"
-  - var_3: "Lhn()?` Your projects on claude.ai can also ask Claude to\n  work in this directory.`:\"\""
+  - var_3: "JCn()?` Your projects on claude.ai can also ask Claude to\n  work in this directory.`:\"\""
   - var_4: "e?`\n  Your cloud sessions can also run file, shell and MCP tools in this\n  folder (see --allow-unattended-tool-calls), u"
 -->
 

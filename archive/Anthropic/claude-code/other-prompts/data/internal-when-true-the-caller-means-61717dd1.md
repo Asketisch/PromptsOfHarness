@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-xv20h9sv.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
+ccVersion: "2.1.333"
 -->
 @internal When true, the caller means to hand the file on, for example into an artifact that other people can open, so a file that every other gate has passed also goes through Claude Code's test for credential files (takenByPathRefusal). One whose path has a credential's name or place, as sent or as it resolves, or is too dressed or too deep for the test to judge, is refused with the error_code credential_name (read_denied with the anchor as_written); one of Claude Code's own files, a kernel or device path, or a path with a part spelled ..namedfork, is refused with no error_code. A file with more than one hard link is served: a caller that minds looks for itself. Only an answer that has `upload_screened` used the member. A CLI that predates it, the Remote Control bridge that a session itself runs, the engine's readFile and a session that reads through a tool container ignore it and answer as for a plain read_file, so a caller must take a success without `upload_screened` as a file whose name was not tested.

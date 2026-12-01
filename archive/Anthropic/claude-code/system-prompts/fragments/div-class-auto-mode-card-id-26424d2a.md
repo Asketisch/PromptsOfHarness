@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-mx5d3fmd.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-e9nk5dsx.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "Ke(s.estimatedPrompts).toLocaleString()"
+  - var_0: "Xe(s.estimatedPrompts).toLocaleString()"
   - var_1: "s.nonAutoSessions.toLocaleString()"
   - var_2: "s.destructiveCommands>0?`<div class=\"auto-mode-note\">It stays careful: ${s.destructiveCommands.toLocaleString()} of thos"
 -->

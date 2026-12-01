@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-xv20h9sv.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
+ccVersion: "2.1.333"
 -->
 @internal The keys of this server's tool results' _meta that Remote Control clients may read. Over Remote Control, a successful result of the main conversation that holds one of them has tool_use_result {content, _meta} with only those keys in _meta, in place of its bare content, unless a hook replaced its output or its message holds several tool results. A listed nextStep with a recap, held to WrapUp's rules for its text and labels, also goes at the top level of tool_use_result. Name only keys that the host itself writes, and nothing a person would not want on their other devices: they are uploaded and stored with the session. Keys under com.anthropic/, and anthropic/dataFlowSessions, are never sent. At most 16 keys of at most 128 characters: a longer list, or a longer key, leaves the whole list out. The keys of one result may hold at most 4,096 characters of JSON: past that, none of them is sent. Read from initialize, mcp_set_servers and the Agent SDK's server config, not --mcp-config, when the server is first registered.

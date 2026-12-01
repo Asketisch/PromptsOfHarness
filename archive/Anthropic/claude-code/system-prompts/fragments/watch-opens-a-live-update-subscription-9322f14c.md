@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-4dk460ry.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-n6s92vn2.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "e?\" (a comment sent to Claude reaches this session only while that artifact's status row says auto-replies armed \\u2014 "
   - var_1: "e?\" 'resume_replies' re-enables automatic comment replies that were stopped or paused for the artifact at `url` (they st"

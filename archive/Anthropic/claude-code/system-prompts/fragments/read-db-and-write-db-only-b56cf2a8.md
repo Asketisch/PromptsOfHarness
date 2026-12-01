@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-4dk460ry.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-n6s92vn2.js"
+ccVersion: "2.1.333"
 -->
 read_db and write_db only: act at this access level instead of your own, to check what the page's access rules let such a user do — 'view' is someone the artifact is shared with who can only view it, 'interact' any signed-in viewer who can use the page, 'admin' someone who can edit it. It narrows, never raises, your access and keeps your identity (`me` is still you); at 'view' nothing can be written, your own data/users subtree included. At a lowered level a write the rules refuse reads as not found and a refused read as empty. Omit it to act as yourself.

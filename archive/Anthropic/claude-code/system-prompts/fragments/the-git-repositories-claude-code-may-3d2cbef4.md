@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-ftgeank4.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-hz7rhc52.js"
+ccVersion: "2.1.333"
 -->
 The git repositories Claude Code may work in on this install, in the two git forms a plugin marketplace entry takes: `{"source": "github", "repo": "owner/repo"}`, or `{"source": "git", "url": "https://git.example.com/group/project.git"}` for another Git host. Either may add `ref`, the branch a session starts from (a branch name, not a tag or commit; leave it out for the default branch; a person may type another), and `name`, a label shown for the address (up to 64 characters). A `url` is `https://` with no user name, password, query string or fragment (Azure DevOps shows a clone URL with a user name: leave it out); an address written without a scheme is read as `https://`.
 

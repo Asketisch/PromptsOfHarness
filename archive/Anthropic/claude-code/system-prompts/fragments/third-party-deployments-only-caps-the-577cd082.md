@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-ftgeank4.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-hz7rhc52.js"
+ccVersion: "2.1.333"
 -->
 Third-party deployments only. Caps the Claude version your devices run. Update checks take the newest release at or below this version and nothing newer. Devices on a version from before this setting existed don't send the cap, so they update past it and are then blocked: move your fleet onto a version that supports this setting, or turn off auto-updates, before you set a cap below the latest release. Use `X.Y.Z` form, e.g. `1.2581.0`; `v1.2581.0` also works.
 

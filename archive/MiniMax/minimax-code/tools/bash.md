@@ -51,6 +51,7 @@ export interface BashToolDetails {
 		rawBytes: number;
 		persistence: "inline" | "complete" | "incomplete" | "host";
 		persistenceError?: string;
+		partialOutputPath?: string;
 	};
 	/** Exact process facts retained for consumers that need split streams. */
 	processOutput?: BashProcessOutput;

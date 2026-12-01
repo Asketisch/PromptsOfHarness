@@ -17,8 +17,9 @@ tools:
   - grep
   - glob
   - web_fetch
+  - skill
+  - save_run_code_script
 builtinTools: []
-skills: []
 features:
   mavis: false
   delegation: false
@@ -32,7 +33,6 @@ features:
 | Agent | `explore` |
 | Model Routing | `inherit / runtime default` |
 | Read Only | `True` |
-| Allowed Tools | `bash`, `read`, `grep`, `glob`, `web_fetch` |
+| Allowed Tools | `bash`, `read`, `grep`, `glob`, `web_fetch`, `skill`, `save_run_code_script` |
 | builtinTools | `[]` |
-| skills | `[]` |
 | features | `{'mavis': False, 'delegation': False, 'webSearch': True}` |

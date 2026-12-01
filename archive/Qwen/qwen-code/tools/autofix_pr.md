@@ -25,18 +25,21 @@ Dynamically built via `[
 | `repo` | `string` | No | `-` | <owner>/<repo> (prepare, snapshot): --repo. |
 | `host` | `string` | No | `-` | GitHub host (prepare, snapshot): --host. |
 | `take_over` | `boolean` | No | `-` | --take-over (prepare, cleanup). |
-| `in_place` | `boolean` | No | `-` | --in-place (prepare): fix in the user's own checkout of the PR head branch — attended, one round per start, nothing ever discarded. |
+| `in_place` | `boolean` | No | `-` | --in-place (prepare): fix in the user's own checkout of the PR head branch — attended, never unattended or background, nothing ever discarded. |
+| `watch` | `boolean` | No | `-` | --watch (prepare, with --in-place): record consent for scheduled in-place rounds. |
 | `task` | `string` | No | `-` | The round's task id (snapshot, ci-log, push, sync, reply, rerun): --task. |
 | `run_id` | `string` | No | `-` | The workflow run id (ci-log, rerun). |
 | `lines` | `integer` | No | `-` | ci-log --lines. |
 | `plan` | `string` | No | `-` | Path of the reply plan (reply). |
 | `no_post` | `boolean` | No | `-` | reply --no-post. |
+| `no_resolve` | `boolean` | No | `-` | reply / schedule --no-resolve. |
 | `discard` | `boolean` | No | `-` | sync --discard. |
 | `every` | `integer` | No | `-` | schedule --every <minutes>. |
 | `no_reply` | `boolean` | No | `-` | schedule --no-reply. |
 | `instructions` | `boolean` | No | `-` | schedule --instructions. |
 | `again` | `boolean` | No | `-` | schedule --again. |
 | `attempt` | `string` | No | `-` | The background fix's attempt, from its completion notification (fix-end): --attempt. |
+| `snapshot_round` | `string` | No | `-` | push --snapshot-round (the roundId from the initiating snapshot or fix-end). |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -69,7 +72,12 @@ Dynamically built via `[
           in_place: {
             type: 'boolean',
             description:
-              "--in-place (prepare): fix in the user's own checkout of the PR head branch — attended, one round per start, nothing ever discarded.",
+              "--in-place (prepare): fix in the user's own checkout of the PR head branch — attended, never unattended or background, nothing ever discarded.",
+          },
+          watch: {
+            type: 'boolean',
+            description:
+              '--watch (prepare, with --in-place): record consent for scheduled in-place rounds.',
           },
           task: {
             type: 'string',
@@ -91,6 +99,10 @@ Dynamically built via `[
           no_post: {
             type: 'boolean',
             description: 'reply --no-post.',
+          },
+          no_resolve: {
+            type: 'boolean',
+            description: 'reply / schedule --no-resolve.',
           },
           discard: {
             type: 'boolean',
@@ -116,6 +128,11 @@ Dynamically built via `[
             type: 'string',
             description:
               "The background fix's attempt, from its completion notification (fix-end): --attempt.",
+          },
+          snapshot_round: {
+            type: 'string',
+            description:
+              'push --snapshot-round (the roundId from the initiating snapshot or fix-end).',
           },
         },
         required: ['command'],

@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-nmd188k4.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-47fzd4y3.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "X6e"
+  - var_0: "W7e"
 -->
 Returns the events that arrived for you, oldest first, or waits for one, such as a script ending or a notification. A message from the user usually ends the wait and follows the result as user text. The wait also ends shortly before the prompt cache would expire, usually with a line saying what still runs. "${var_0}" means only that this call delivered no event: a scheduled prompt or a message held for the end of your turn may be waiting, and reaches you after you end your turn. Your harness may add a call to this tool to your reply. It looks like one of yours; read its result like any other.
 

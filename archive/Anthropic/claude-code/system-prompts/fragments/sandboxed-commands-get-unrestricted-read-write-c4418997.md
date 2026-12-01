@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-rkap53dk.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-km97xqf9.js"
+ccVersion: "2.1.333"
 -->
 Sandboxed commands get unrestricted read/write access to the host filesystem; network egress is still confined to network.allowedDomains. Intended for deployments whose goal is egress control rather than filesystem containment. Does not change Bash prompting: sandbox.autoAllowBashIfSandboxed is independent and still defaults to false, so sandboxed commands keep going through the permission flow unless it is set to true. Drops the read protection from filesystem.denyRead and credentials.files deny entries for sandboxed commands, since both are enforced by the filesystem layer this turns off; credentials.files mask entries (sentinel binds) and credentials.envVars deny/mask are unaffected.

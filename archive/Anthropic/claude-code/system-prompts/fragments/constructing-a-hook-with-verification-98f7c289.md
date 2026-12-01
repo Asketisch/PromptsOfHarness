@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-jge3xgb5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-v07rc41s.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "e?`Tell the user to open \\`${e}\\` once (reloads config) or restart \\u2014 you can't do this yourself; \\`${e}\\` is a user"
   - var_1: "e?`Tell the user the hook is live (or needs \\`${e}\\`/restart per the watcher caveat). Point them at \\`${e}\\` to review, "

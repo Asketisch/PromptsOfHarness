@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-8sampadn.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-a87znn99.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "_ue"
+  - var_0: "Ahe"
   - var_1: "e?\"The project is told which session this is, and its coordinator can read this conversation when it needs detail. So do"
   - var_2: "t?\"- Leave `name`, `icon`, `color` and `instructions` out: the project keeps its own.\":\"- `instructions`: only standing "
   - var_3: "e?\"Leave `evidence` out.\":\"In `evidence` fill only `sessions_matched`, the quoted sessions the brief draws on; the tool "

@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-7b7q4qf5.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-mayw1d4f.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "g.taskId"
-  - var_1: "g.sessionUrl"
-  - var_2: "g.outputFile"
+  - var_0: "h.taskId"
+  - var_1: "h.sessionUrl"
+  - var_2: "h.outputFile"
 -->
 Cloud agent launched. (This tool result is internal metadata — never quote or paste any part of it, including the ID below, into a user-facing reply.)
 taskId: ${var_0}

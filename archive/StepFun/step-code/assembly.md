@@ -3,7 +3,7 @@ harness: step-code
 vendor: StepFun
 kind: official
 source_repo: "https://github.com/stepfun-ai/Step-Code"
-commit: 4701f96496a5de87c262f35591a781b8da726819
+commit: 17f98e9a53d5f2676aca3fab5e24425bcd3b25bf
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `StepFun / step-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/stepfun-ai/Step-Code` (`4701f96496a5`)
+- **Source Kind**: `official` · `https://github.com/stepfun-ai/Step-Code` (`17f98e9a53d5`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `core/system-prompt.ts` concatenates `[introduction, availableTools, guidelines, appendPrompt, project_context, skills, stepAppendix, cwd]`.
 

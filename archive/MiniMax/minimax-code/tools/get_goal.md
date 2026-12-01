@@ -10,7 +10,7 @@ output_contract: tool-result-with-metadata
 
 ## 1. Description（模型可见描述）
 
-Get the current goal for this thread, including status, timestamps, token usage, and token budget.
+Get the current goal for this thread, including status, timestamps, usage, its own limits (token budget `tokenBudget`, request limit `requestLimit`, time limit `activeSecondsLimit` in seconds), and the limits in force (`effectiveLimits`, null = unlimited).
 
 ## 2. Input Schema（入参）
 

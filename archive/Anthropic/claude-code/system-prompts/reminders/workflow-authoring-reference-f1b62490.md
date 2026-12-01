@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-3m17hedw.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-ghb55vhx.js"
+ccVersion: "2.1.333"
 expressions:
   - var_0: "\"\""
   - var_1: "e"
@@ -8,11 +8,11 @@ expressions:
   - var_3: "a?\"\":\" model?: string,\""
   - var_4: "\"'worktree'\""
   - var_5: "a?\"\":\" opts.model overrides the model for this agent call. Default to omitting it \\u2014 the agent inherits the main-loo"
-  - var_6: "JSn()===void 0?\"inherit the session effort\":\"use the configured subagent default\""
-  - var_7: "p_()?\"working copy, or under its own label in this folder\":\"git worktree\""
+  - var_6: "EOn()===void 0?\"inherit the session effort\":\"use the configured subagent default\""
+  - var_7: "zy()?\"working copy, or under its own label in this folder\":\"git worktree\""
   - var_8: "\"\""
-  - var_9: "AAn"
-  - var_10: "kg"
+  - var_9: "xNn"
+  - var_10: "jh"
 -->
 # Workflow authoring reference
 

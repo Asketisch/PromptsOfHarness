@@ -513,6 +513,10 @@ export interface BashOutput {
         | "draft"
         | "auto-merge-enabled"
         | "auto-merge-disabled";
+      /**
+       * false when gh answered that it had nothing to do (the PR already was merged, queued, closed, open, ready or draft), so the command did not perform the action; absent otherwise
+       */
+      changed?: boolean;
     };
   };
 }

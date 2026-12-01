@@ -1,7 +1,7 @@
 <!--
-source_module: "/$bunfs/root/chunk-z2hgkt87.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-nmxv13n0.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "y"
+  - var_0: "_"
 -->
 Memory sync is not sending changes right now, so the delete of ${var_0} has probably not gone out. Shared memory may still hold that content, and other sessions can read it. If sync resumes during this session, the delete may still go out; if the session ends first, a later session can download that content again. Do not tell the user that content is gone, and if you already did, correct that. The user can usually delete a Project's files in the Memory section of that Project's settings on claude.ai, but other memory may have no such place, so do not promise one.

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-ftgeank4.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-hz7rhc52.js"
+ccVersion: "2.1.333"
 -->
 When set, **Publish to organization** appears on a user's own skills and plugins, and each submission is one HTTPS `POST` of the item to `url`, for your organization's own review pipeline to accept or reject. Nothing is installed from this endpoint: approved items reach members through your plugin marketplaces (`allowedPluginMarketplaces`). The request and response contract is documented separately.
 

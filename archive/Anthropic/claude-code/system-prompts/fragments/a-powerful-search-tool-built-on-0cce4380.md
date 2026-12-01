@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-e8hb663e.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-qeqysmdn.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "Sr"
-  - var_1: "ke"
-  - var_2: "Sr"
-  - var_3: "S7()===\"default\"?`  - Use ${wt} tool (if available) for open-ended searches requiring multiple rounds\n`:\"\""
+  - var_0: "vo"
+  - var_1: "Ee"
+  - var_2: "vo"
+  - var_3: "YQ()===\"default\"?`  - Use ${wt} tool (if available) for open-ended searches requiring multiple rounds\n`:\"\""
 -->
 A powerful search tool built on ripgrep
 

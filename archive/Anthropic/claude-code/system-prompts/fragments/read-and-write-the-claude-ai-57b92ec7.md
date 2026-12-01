@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-2z0b7t6r.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-h3xamas4.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "Oe"
+  - var_0: "xe"
   - var_1: "s?` When a document-kind upload's text does not carry what matters (layout, figures, scanned pages), pass \\`original: tr"
   - var_2: "{here:\"Pass `path` plus exactly one of `content` (inline text) or `local_path` (a file inside the working directory; the"
-  - var_3: "n?` To change part of an existing text doc, pass \\`edits\\` instead: one block for each passage that changes, in this for"
+  - var_3: "r?` To change part of an existing text doc, pass \\`edits\\` instead: one block for each passage that changes, in this for"
   - var_4: "a?\" Other people and other sessions write to the same docs. Every `project_write` of a text doc, and every `project_read"
   - var_5: "e?`- \\`project_memory_list\\` \\u2014 list the project's memory files (what Claude has remembered for this project across "
 -->

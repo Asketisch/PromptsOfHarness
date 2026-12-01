@@ -6,8 +6,8 @@ source_path: package/claude
 model: inherit
 read_only: false
 tools:
-  - Vt
-source_module: /$bunfs/root/chunk-h9v37rb2.js
+  - Jt
+source_module: /$bunfs/root/chunk-vkmzh5ew.js
 ---
 
 # `comment-thread-analyst` 工具配置（Tool Config）
@@ -17,5 +17,5 @@ source_module: /$bunfs/root/chunk-h9v37rb2.js
 | Agent | `comment-thread-analyst` |
 | Model Routing | `inherit` |
 | Read Only | `False` |
-| Allowed Tools | `Vt` |
-| source_module | `/$bunfs/root/chunk-h9v37rb2.js` |
+| Allowed Tools | `Jt` |
+| source_module | `/$bunfs/root/chunk-vkmzh5ew.js` |

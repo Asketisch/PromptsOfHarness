@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-phrexq3n.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-s334373v.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "oc()"
+  - var_0: "ql()"
 -->
 Re-queries the tool list of connected MCP servers and updates the set of available tools, reporting which tools were added or removed.
 

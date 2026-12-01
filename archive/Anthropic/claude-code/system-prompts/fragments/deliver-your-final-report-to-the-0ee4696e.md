@@ -1,9 +1,9 @@
 <!--
-source_module: "/$bunfs/root/chunk-33dr89q3.js"
-ccVersion: "2.1.332"
+source_module: "/$bunfs/root/chunk-22wn5a0z.js"
+ccVersion: "2.1.333"
 expressions:
-  - var_0: "Od"
-  - var_1: "Od"
+  - var_0: "ic"
+  - var_1: "ic"
 -->
 Deliver your final report to the agent that spawned you (your caller). Use it once, for that hand-off only: when your work is complete, call ${var_0}({message: <your full report>}). The call ends your run, so do everything else first and put everything your caller needs in that one report. It is not a messaging channel: do not use it for progress updates or questions.
 

@@ -24,6 +24,8 @@ tools:
   - todowrite
   - web_fetch
   - website_deploy
+  - skill
+  - save_run_code_script
 features:
   delegation: false
   webSearch: true
@@ -36,5 +38,5 @@ features:
 | Agent | `worker` |
 | Model Routing | `inherit / runtime default` |
 | Read Only | `False` |
-| Allowed Tools | `read`, `write`, `edit`, `bash`, `task_query`, `task_output`, `task_stop`, `grep`, `glob`, `todowrite`, `web_fetch`, `website_deploy` |
+| Allowed Tools | `read`, `write`, `edit`, `bash`, `task_query`, `task_output`, `task_stop`, `grep`, `glob`, `todowrite`, `web_fetch`, `website_deploy`, `skill`, `save_run_code_script` |
 | features | `{'delegation': False, 'webSearch': True}` |
