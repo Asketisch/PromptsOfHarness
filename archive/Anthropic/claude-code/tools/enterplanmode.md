@@ -1,8 +1,10 @@
 ---
 tool: EnterPlanMode
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -19,8 +21,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -45,7 +46,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `EnterPlanModeInput` / `EnterPlanModeOutput`.
+
+### cloud-fable-5.1
 
 Use this tool proactively when you're about to start a non-trivial implementation task. Getting user sign-off on your approach before writing code prevents wasted effort and ensures alignment. This tool transitions you into plan mode where you can explore the codebase and design an implementation approach for user approval.
 
@@ -303,10 +308,6 @@ User: "What files handle routing?"
 - If unsure whether to use it, err on the side of planning - it's better to get alignment upfront than to redo work
 - Users appreciate being consulted before significant changes are made to their codebase
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `EnterPlanModeInput` / `EnterPlanModeOutput`.
-
 ## 2. Input Schema（入参）
 
 *(No parameters or schema dynamically composed at runtime.)*
@@ -314,22 +315,17 @@ Official `@anthropic-ai/claude-code` schema `EnterPlanModeInput` / `EnterPlanMod
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {},
-  "additionalProperties": false
-}
+```ts
+export interface EnterPlanModeInput {}
 ```
 
 </details>
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `EnterPlanModeOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `message` (`string`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

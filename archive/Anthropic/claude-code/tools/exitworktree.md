@@ -1,8 +1,10 @@
 ---
 tool: ExitWorktree
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ExitWorktreeInput` / `ExitWorktreeOutput`.
+
+### cloud-fable-5.1
 
 Exit a worktree session created by EnterWorktree and return the session to the original working directory.
 
@@ -111,42 +116,26 @@ If called outside an EnterWorktree session, the tool is a **no-op**: it reports 
 - If a tmux session was attached to the worktree: killed on `remove`, left running on `keep` (its name is returned so the user can reattach)
 - Once exited, EnterWorktree can be called again to create a fresh worktree
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `ExitWorktreeInput` / `ExitWorktreeOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `action` | `string (`keep`, `remove`)` | Yes | `-` | "keep" leaves the worktree and branch on disk; "remove" deletes both. |
-| `discard_changes` | `boolean` | No | `-` | Required true when action is "remove" and the worktree has uncommitted files or unmerged commits. The tool will refuse and list them otherwise. |
+| `action` | `"keep" | "remove"` | Yes | `-` | "keep" leaves the worktree and branch on disk; "remove" deletes the worktree and, unless a hook made it or git refuses, its branch. |
+| `discard_changes` | `boolean` | No | `-` | Required true when action is "remove" and the worktree has uncommitted files or unmerged commits. The tool will refuse and list them otherwise. It also removes the worktree under any task still running there, so set it only after the user has confirmed. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "action": {
-      "description": ""keep" leaves the worktree and branch on disk; "remove" deletes both.",
-      "type": "string",
-      "enum": [
-        "keep",
-        "remove"
-      ]
-    },
-    "discard_changes": {
-      "description": "Required true when action is "remove" and the worktree has uncommitted files or unmerged commits. The tool will refuse and list them otherwise.",
-      "type": "boolean"
-    }
-  },
-  "required": [
-    "action"
-  ],
-  "additionalProperties": false
+```ts
+export interface ExitWorktreeInput {
+  /**
+   * "keep" leaves the worktree and branch on disk; "remove" deletes the worktree and, unless a hook made it or git refuses, its branch.
+   */
+  action: "keep" | "remove";
+  /**
+   * Required true when action is "remove" and the worktree has uncommitted files or unmerged commits. The tool will refuse and list them otherwise. It also removes the worktree under any task still running there, so set it only after the user has confirmed.
+   */
+  discard_changes?: boolean;
 }
 ```
 
@@ -154,9 +143,9 @@ Official `@anthropic-ai/claude-code` schema `ExitWorktreeInput` / `ExitWorktreeO
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `ExitWorktreeOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `action` (`"keep" | "remove"`), `originalCwd` (`string`), `worktreePath` (`string`), `worktreeBranch` (`string`), `tmuxSessionName` (`string`), `discardedFiles` (`number`), `discardedCommits` (`number`), `message` (`string`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

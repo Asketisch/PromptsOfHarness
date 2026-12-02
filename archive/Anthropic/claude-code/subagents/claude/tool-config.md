@@ -2,9 +2,11 @@
 agent: claude
 name: claude
 harness: claude-code
-source_path: Anthropic/claude-code/agents/claude.md
+source_path: package/claude
 read_only: false
-appendSystemPrompt: true
+tools:
+  - "*"
+source_module: /$bunfs/root/chunk-s5s560c9.js
 ---
 
 # `claude` 工具配置（Tool Config）
@@ -14,5 +16,5 @@ appendSystemPrompt: true
 | Agent | `claude` |
 | Model Routing | `inherit / runtime default` |
 | Read Only | `False` |
-| Allowed Tools | *(inherits parent session tools)* |
-| appendSystemPrompt | `True` |
+| Allowed Tools | `*` |
+| source_module | `/$bunfs/root/chunk-s5s560c9.js` |

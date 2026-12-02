@@ -1,8 +1,10 @@
 ---
 tool: Write
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `FileWriteInput` / `FileWriteOutput`.
+
+### cloud-fable-5.1
 
 Writes a file to the local filesystem, overwriting if one exists.
 
@@ -64,44 +69,26 @@ Usage:
 - NEVER create documentation files (*.md) or README files unless explicitly requested by the User.
 - Only use emojis if the user explicitly requests it. Avoid writing emojis to files unless asked.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `FileWriteInput` / `FileWriteOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `file_path` | `string` | Yes | `-` | The absolute path to the file to write (must be absolute, not relative) |
 | `content` | `string` | Yes | `-` | The content to write to the file |
-| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "file_path": {
-      "description": "The absolute path to the file to write (must be absolute, not relative)",
-      "type": "string"
-    },
-    "content": {
-      "description": "The content to write to the file",
-      "type": "string"
-    },
-    "_host": {
-      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
-      "type": "string"
-    }
-  },
-  "required": [
-    "file_path",
-    "content"
-  ],
-  "additionalProperties": false
+```ts
+export interface FileWriteInput {
+  /**
+   * The absolute path to the file to write (must be absolute, not relative)
+   */
+  file_path: string;
+  /**
+   * The content to write to the file
+   */
+  content: string;
 }
 ```
 
@@ -109,9 +96,9 @@ Official `@anthropic-ai/claude-code` schema `FileWriteInput` / `FileWriteOutput`
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `FileWriteOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `type` (`"create" | "update"`), `filePath` (`string`), `content` (`string`), `structuredPatch` (`{ oldStart: number; oldLines: number; newStart: number; newLines: number; lines: string...`), `originalFile` (`string | null`), `gitDiff` (`{ filename: string; status: "modified" | "added"; additions: number; deletions: number;...`), `userModified` (`boolean`), `staged` (`boolean`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

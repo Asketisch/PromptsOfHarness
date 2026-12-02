@@ -1,8 +1,10 @@
 ---
 tool: NotebookEdit
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `NotebookEditInput` / `NotebookEditOutput`.
+
+### cloud-fable-5.1
 
 Replaces, inserts, or deletes a single cell in a Jupyter notebook (.ipynb file).
 
@@ -57,10 +62,6 @@ Usage:
 - `cell_id` is the `id` attribute shown in the Read tool's `<cell id="...">` output. It is required for `replace` and `delete`.
 - `edit_mode` defaults to `replace`. Use `insert` to add a new cell after the cell with the given `cell_id` (or at the beginning of the notebook if `cell_id` is omitted) — `cell_type` is required when inserting. Use `delete` to remove the cell.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `NotebookEditInput` / `NotebookEditOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -68,52 +69,34 @@ Official `@anthropic-ai/claude-code` schema `NotebookEditInput` / `NotebookEditO
 | `notebook_path` | `string` | Yes | `-` | The absolute path to the Jupyter notebook file to edit (must be absolute, not relative) |
 | `cell_id` | `string` | No | `-` | The ID of the cell to edit. When inserting a new cell, the new cell will be inserted after the cell with this ID, or at the beginning if not specified. |
 | `new_source` | `string` | Yes | `-` | The new source for the cell |
-| `cell_type` | `string (`code`, `markdown`)` | No | `-` | The type of the cell (code or markdown). If not specified, it defaults to the current cell type. If using edit_mode=insert, this is required. |
-| `edit_mode` | `string (`replace`, `insert`, `delete`)` | No | `-` | The type of edit to make (replace, insert, delete). Defaults to replace. |
+| `cell_type` | `"code" | "markdown"` | No | `-` | The type of the cell (code or markdown). If not specified, it defaults to the current cell type. If using edit_mode=insert, this is required. |
+| `edit_mode` | `"replace" | "insert" | "delete"` | No | `-` | The type of edit to make (replace, insert, delete). Defaults to replace. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "notebook_path": {
-      "description": "The absolute path to the Jupyter notebook file to edit (must be absolute, not relative)",
-      "type": "string"
-    },
-    "cell_id": {
-      "description": "The ID of the cell to edit. When inserting a new cell, the new cell will be inserted after the cell with this ID, or at the beginning if not specified.",
-      "type": "string"
-    },
-    "new_source": {
-      "description": "The new source for the cell",
-      "type": "string"
-    },
-    "cell_type": {
-      "description": "The type of the cell (code or markdown). If not specified, it defaults to the current cell type. If using edit_mode=insert, this is required.",
-      "type": "string",
-      "enum": [
-        "code",
-        "markdown"
-      ]
-    },
-    "edit_mode": {
-      "description": "The type of edit to make (replace, insert, delete). Defaults to replace.",
-      "type": "string",
-      "enum": [
-        "replace",
-        "insert",
-        "delete"
-      ]
-    }
-  },
-  "required": [
-    "notebook_path",
-    "new_source"
-  ],
-  "additionalProperties": false
+```ts
+export interface NotebookEditInput {
+  /**
+   * The absolute path to the Jupyter notebook file to edit (must be absolute, not relative)
+   */
+  notebook_path: string;
+  /**
+   * The ID of the cell to edit. When inserting a new cell, the new cell will be inserted after the cell with this ID, or at the beginning if not specified.
+   */
+  cell_id?: string;
+  /**
+   * The new source for the cell
+   */
+  new_source: string;
+  /**
+   * The type of the cell (code or markdown). If not specified, it defaults to the current cell type. If using edit_mode=insert, this is required.
+   */
+  cell_type?: "code" | "markdown";
+  /**
+   * The type of edit to make (replace, insert, delete). Defaults to replace.
+   */
+  edit_mode?: "replace" | "insert" | "delete";
 }
 ```
 
@@ -121,9 +104,9 @@ Official `@anthropic-ai/claude-code` schema `NotebookEditInput` / `NotebookEditO
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `NotebookEditOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
-- Output fields: `new_source` (`string`), `old_source` (`string`), `old_cell_type` (`"code" | "markdown" | "raw"`), `cell_id` (`string`), `cell_type` (`"code" | "markdown"`), `language` (`string`), `edit_mode` (`string`), `error` (`string`), `notebook_path` (`string`), `original_file` (`string`), `updated_file` (`string`)
+- Output fields: `new_source` (`string`), `old_source` (`string`), `cell_id` (`string`), `cell_type` (`"code" | "markdown"`), `language` (`string`), `edit_mode` (`string`), `error` (`string`), `notebook_path` (`string`), `original_file` (`string`), `updated_file` (`string`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

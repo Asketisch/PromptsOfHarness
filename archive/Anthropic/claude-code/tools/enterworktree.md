@@ -1,8 +1,10 @@
 ---
 tool: EnterWorktree
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `EnterWorktreeInput` / `EnterWorktreeOutput`.
+
+### cloud-fable-5.1
 
 Use this tool ONLY when explicitly instructed to work in a worktree — either by the user directly, or by project instructions (CLAUDE.md / memory). This tool creates an isolated git worktree and switches the current session into it.
 
@@ -85,10 +90,6 @@ Switching with `path` also works when the session is already in a worktree (the 
 - `name` (optional): A name for a new worktree. If neither `name` nor `path` is provided, a random name is generated.
 - `path` (optional): Path to an existing worktree to enter instead of creating one — of the current repository, or (on first entry from the launch directory) of a repository nested inside it. Mutually exclusive with `name`.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `EnterWorktreeInput` / `EnterWorktreeOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -99,21 +100,16 @@ Official `@anthropic-ai/claude-code` schema `EnterWorktreeInput` / `EnterWorktre
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "name": {
-      "description": "Optional name for a new worktree. Each "/"-separated segment may contain only letters, digits, dots, underscores, and dashes; max 64 chars total. A random name is generated if not provided. Mutually exclusive with `path`.",
-      "type": "string"
-    },
-    "path": {
-      "description": "Path to an existing worktree to switch into instead of creating a new one. Must appear in `git worktree list` for the current repo — or, on first entry from the launch directory, for a repo nested inside it (multi-repo workspace). Mutually exclusive with `name`.",
-      "type": "string"
-    }
-  },
-  "additionalProperties": false
+```ts
+export interface EnterWorktreeInput {
+  /**
+   * Optional name for a new worktree. Each "/"-separated segment may contain only letters, digits, dots, underscores, and dashes; max 64 chars total. A random name is generated if not provided. Mutually exclusive with `path`.
+   */
+  name?: string;
+  /**
+   * Path to an existing worktree to switch into instead of creating a new one. Must appear in `git worktree list` for the current repo — or, on first entry from the launch directory, for a repo nested inside it (multi-repo workspace). Mutually exclusive with `name`.
+   */
+  path?: string;
 }
 ```
 
@@ -121,9 +117,9 @@ Official `@anthropic-ai/claude-code` schema `EnterWorktreeInput` / `EnterWorktre
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `EnterWorktreeOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `worktreePath` (`string`), `worktreeBranch` (`string`), `message` (`string`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

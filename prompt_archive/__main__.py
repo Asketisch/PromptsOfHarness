@@ -105,6 +105,8 @@ def load_sources(config_dir: Path) -> list[dict]:
         if s['id'] in ids or s['local'] in locals_:
             raise ArchiveError(f'{s["id"]}: duplicate source id or local path')
         ids.add(s['id']); locals_.add(s['local'])
+        if not isinstance(s.get('primary', False), bool):
+            raise ArchiveError(f'{s["id"]}: invalid primary flag')
         for rule in s['rules']:
             if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', rule.get('category', '')) or not rule.get('patterns') or not rule.get('classification') or not rule.get('description'):
                 raise ArchiveError(f'{s["id"]}: invalid rule {rule}')
@@ -411,6 +413,7 @@ def _extract_source_bundles(source: dict, repo: Path, *, fetch_remote: bool = Fa
                 'commit': commit,
                 'branch': branch,
                 'checked_out_branch': checked_out_branch,
+                'primary': bool(source.get('primary')),
                 'notes': list(source.get('notes', [])),
                 'rules': rule_counts if (tv, th) == attach_key else [],
                 'unclassified_candidates': candidates if (tv, th) == attach_key else [],
@@ -433,6 +436,11 @@ def _merge_harness_bundles(bundles: list[dict]) -> list[dict]:
 
     merged: list[dict] = []
     for (tv, th), items in by_target.items():
+        primaries = [b['source_id'] for b in items if b.get('primary')]
+        if len(primaries) > 1:
+            raise ArchiveError(f'multiple primary sources for {tv}/{th}: {", ".join(primaries)}')
+        # Stable sort: an explicitly configured primary source leads the harness attribution.
+        items = sorted(items, key=lambda b: not b.get('primary'))
         if len(items) == 1:
             merged.append(items[0])
             continue
@@ -569,6 +577,8 @@ def _materialize_bundle(bundle: dict, stage: Path) -> dict:
     }
     if bundle.get('extra_sources'):
         result['extra_sources'] = bundle['extra_sources']
+    if bundle.get('npm_package'):
+        result['npm_package'] = bundle['npm_package']
     return result
 
 
@@ -612,10 +622,22 @@ def _write_archive_readmes(stage: Path, results: list[dict]):
                 return c if c.startswith('npm-') else c[:12]
             links = ', '.join(f"[{s['id']}]({s['repo']}) (`{_fmt_rev(s['commit'])}`)" for s in result['extra_sources'])
             extra_src_note = f'；补充合并来源：{links}'
+        commit = str(result['commit'])
+        if commit.startswith('npm-'):
+            # npm sources are statically parsed by this project from official package artifacts.
+            pkg = result.get('npm_package', '')
+            version = commit.split('-')[1] if '-' in commit else commit.removeprefix('npm-')
+            origin = (
+                f'官方 npm 包 [`{pkg}@{version}`](https://www.npmjs.com/package/{quote(pkg, safe="/")}/v/{version})'
+                f'（由本仓库 [claude_code_npm.py](../../../prompt_archive/claude_code_npm.py) 静态解析）'
+            )
+            origin_tag = ''
+        else:
+            origin = f'提交：`{commit}`'
         catalog = [
             f'# {result["vendor"]} / {result["id"]}',
             '',
-            f'来源：[{result["repo"]}]({result["repo"]})，提交：`{result["commit"]}`{origin_tag}{extra_src_note}。',
+            f'来源：[{result["repo"]}]({result["repo"]})，{origin}{origin_tag}{extra_src_note}。',
             '',
             f'类型：{result["kind"]}；许可声明：{result["license"]}',
             '',

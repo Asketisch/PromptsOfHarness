@@ -1,11 +1,12 @@
 ---
 tool: Glob
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+  - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -15,13 +16,13 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
-
-Fast file pattern matching. Supports glob patterns like "**/*.js" or "src/**/*.ts". Returns matching file paths sorted by modification time.
-
 ### sdk-tools.d.ts
 
 Official `@anthropic-ai/claude-code` schema `GlobInput` / `GlobOutput`.
+
+### cloud-fable-5.1
+
+Fast file pattern matching. Supports glob patterns like "**/*.js" or "src/**/*.ts". Returns matching file paths sorted by modification time.
 
 ## 2. Input Schema（入参）
 
@@ -29,33 +30,20 @@ Official `@anthropic-ai/claude-code` schema `GlobInput` / `GlobOutput`.
 | --- | --- | --- | --- | --- |
 | `pattern` | `string` | Yes | `-` | The glob pattern to match files against |
 | `path` | `string` | No | `-` | The directory to search in. If not specified, the current working directory will be used. IMPORTANT: Omit this field to use the default directory. DO NOT enter "undefined" or "null" - simply omit it for the default behavior. Must be a valid directory path if provided. |
-| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "pattern": {
-      "description": "The glob pattern to match files against",
-      "type": "string"
-    },
-    "path": {
-      "description": "The directory to search in. If not specified, the current working directory will be used. IMPORTANT: Omit this field to use the default directory. DO NOT enter "undefined" or "null" - simply omit it for the default behavior. Must be a valid directory path if provided.",
-      "type": "string"
-    },
-    "_host": {
-      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
-      "type": "string"
-    }
-  },
-  "required": [
-    "pattern"
-  ],
-  "additionalProperties": false
+```ts
+export interface GlobInput {
+  /**
+   * The glob pattern to match files against
+   */
+  pattern: string;
+  /**
+   * The directory to search in. If not specified, the current working directory will be used. IMPORTANT: Omit this field to use the default directory. DO NOT enter "undefined" or "null" - simply omit it for the default behavior. Must be a valid directory path if provided.
+   */
+  path?: string;
 }
 ```
 
@@ -63,9 +51,9 @@ Official `@anthropic-ai/claude-code` schema `GlobInput` / `GlobOutput`.
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `GlobOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `durationMs` (`number`), `numFiles` (`number`), `filenames` (`string[]`), `truncated` (`boolean`), `totalMatches` (`number`), `countIsComplete` (`boolean`), `timedOut` (`boolean`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

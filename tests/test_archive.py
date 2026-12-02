@@ -34,6 +34,7 @@ class ArchiveFixtures:
         self.output = self.root / "archive"
         self.prompt_paths = {}
         self.duplicate_records = False
+        self.shared_harness = None
 
     def git(self, repo, *args):
         result = subprocess.run(
@@ -65,23 +66,28 @@ class ArchiveFixtures:
 
     def extract_fixture(self, source_id, read_blob, paths):
         records = []
+        tag = f"-{source_id}" if self.shared_harness else ""
         for index, path in enumerate(self.prompt_paths[source_id], 1):
             self.assertIn(path, paths)
             blob = read_blob(path)
             if not blob:
                 continue
             text = blob.decode("utf-8")
-            records.append({
+            record = {
                 "category": "system-prompts",
-                "name": f"fixture-{index}",
+                "name": f"fixture{tag}-{index}",
                 "text": text,
                 "source_path": path,
                 "description": "Test system prompt",
-            })
+            }
+            if self.shared_harness:
+                record["target_vendor"] = "TestVendor"
+                record["target_harness"] = self.shared_harness
+            records.append(record)
         if records:
             records.append({
                 "category": "tools",
-                "name": "fixture-tool",
+                "name": f"fixture-tool{tag}",
                 "text": "Read a text file from the test workspace.",
                 "source_path": records[0]["source_path"],
                 "description": "Test tool description",
@@ -300,6 +306,63 @@ class ArchiveTests(ArchiveFixtures, unittest.TestCase):
         self.assertIn("extractor returned no prompt text", stderr)
         self.assertEqual(self.archive_files(), before)
         self.assertEqual(list(self.root.glob(".prompt-archive-*")), [])
+
+    def test_merge_prefers_configured_primary_source(self):
+        self.shared_harness = "shared-harness"
+        self.make_repo("step-code", {"prompts/system.md": b"alpha prompt"})
+        self.make_repo("minimax-code", {"prompts/system.md": b"beta prompt"})
+        alpha = self.source("step-code", self.rule("prompts/*.md"), prompt_paths=["prompts/system.md"])
+        beta = self.source("minimax-code", self.rule("prompts/*.md"), prompt_paths=["prompts/system.md"])
+        beta["primary"] = True
+
+        code, stderr = self.run_archive(alpha, beta)
+
+        self.assertEqual(code, 0, stderr)
+        index = load_manifest((self.output / "INDEX.md").read_text(encoding="utf-8"))
+        merged, = [s for s in index["sources"] if s["id"] == "shared-harness"]
+        self.assertEqual(merged["source_id"], "minimax-code")
+        self.assertEqual(merged["repo"], "https://github.com/example/minimax-code")
+        self.assertEqual(merged["commit"], self.git(self.sources / "minimax-code", "rev-parse", "HEAD"))
+        self.assertEqual([s["id"] for s in merged["extra_sources"]], ["step-code"])
+        readme = (self.output / "TestVendor/shared-harness/README.md").read_text(encoding="utf-8")
+        self.assertIn("来源：[https://github.com/example/minimax-code]", readme)
+        self.assertIn("补充合并来源：[step-code](https://github.com/example/step-code)", readme)
+        entries = {entry["rel_path"]: entry for entry in merged["files"] if entry["category"] == "system-prompts"}
+        self.assertEqual(
+            {path: entry["source_repo"] for path, entry in entries.items()},
+            {
+                "fixture-step-code-1.md": "https://github.com/example/step-code",
+                "fixture-minimax-code-1.md": "https://github.com/example/minimax-code",
+            },
+        )
+
+    def test_conflicting_primary_sources_fail(self):
+        self.shared_harness = "shared-harness"
+        self.make_repo("step-code", {"prompts/system.md": b"alpha prompt"})
+        self.make_repo("minimax-code", {"prompts/system.md": b"beta prompt"})
+        alpha = self.source("step-code", self.rule("prompts/*.md"), prompt_paths=["prompts/system.md"])
+        beta = self.source("minimax-code", self.rule("prompts/*.md"), prompt_paths=["prompts/system.md"])
+        alpha["primary"] = True
+        beta["primary"] = True
+
+        code, stderr = self.run_archive(alpha, beta)
+
+        self.assertEqual(code, 1)
+        self.assertIn("multiple primary sources for TestVendor/shared-harness", stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_invalid_primary_flag_fails_validation(self):
+        self.make_repo("minimax-code", {"prompts/system.md": b"prompt"})
+        source = self.source(
+            "minimax-code", self.rule("prompts/*.md"), prompt_paths=["prompts/system.md"],
+        )
+        source["primary"] = "yes"
+
+        code, stderr = self.run_archive(source)
+
+        self.assertEqual(code, 1)
+        self.assertIn("invalid primary flag", stderr)
+        self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":

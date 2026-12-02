@@ -1,8 +1,10 @@
 ---
 tool: Agent
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -46,6 +47,28 @@ models:
 # `Agent`
 
 ## 1. Description（模型可见描述）
+
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `AgentInput` / `AgentOutput`.
+
+### cloud-fable-5.1
+
+Launch a new agent to handle complex, multi-step tasks. Each agent type has specific capabilities and tools available to it.
+
+Available agent types are listed in `<system-reminder>` messages in the conversation.
+
+When using the Agent tool, specify a subagent_type parameter to select which agent type to use. If omitted, the general-purpose agent is used.
+
+### When to use
+
+Reach for this when the task matches an available agent type, when you have independent work to run in parallel, or when answering would mean reading across several files — delegate it and you keep the conclusion, not the file dumps. For a single-fact lookup where you already know the file, symbol, or value, search directly. Once you've delegated a search, don't also run it yourself — wait for the result.
+
+- The agent's final report is not shown to the user — relay what matters.
+- Use SendMessage with the agent's ID or name to continue a previously spawned agent with its context intact; a new Agent call starts fresh.
+- Each agent type's model, reasoning effort, and tools come from its definition (`.claude/agents/*.md` frontmatter or SDK `agents`).
+- `isolation: "worktree"` gives the agent its own git worktree (auto-cleaned if unchanged).
+- Subagents run in the background by default; you'll be notified when one completes. Pass `run_in_background: false` only when your very next action depends on the result and nothing else could usefully happen while it runs — otherwise background it so the user can interject. Never fabricate or predict a pending agent's results — the notification is never something you write yourself; if the user asks before it arrives, say it's still running.
 
 ### cloud-fable-5.2
 
@@ -234,10 +257,6 @@ A fork runs in the background and keeps its tool output out of your context. If 
 - Each agent type's model, reasoning effort, and tools come from its definition (`.claude/agents/*.md` frontmatter or SDK `agents`).
 - `isolation: "worktree"` gives the agent its own git worktree (auto-cleaned if unchanged).
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `AgentInput` / `AgentOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -245,70 +264,59 @@ Official `@anthropic-ai/claude-code` schema `AgentInput` / `AgentOutput`.
 | `description` | `string` | Yes | `-` | A short (3-5 word) description of the task |
 | `prompt` | `string` | Yes | `-` | The task for the agent to perform |
 | `subagent_type` | `string` | No | `-` | The type of specialized agent to use for this task |
-| `model` | `string (`sonnet`, `opus`, `haiku`, `fable`)` | No | `-` | Optional model override for this agent. Takes precedence over the agent definition's model frontmatter and the configured default subagent model. If omitted, uses the agent definition's model, else the default (inherits from the parent unless a default subagent model is configured). Ignored for subagent_type: "fork" — forks always inherit the parent model. |
-| `effort` | `string (`low`, `medium`, `high`, `xhigh`, `max`)` | No | `-` | Reasoning effort for this agent. Set this ONLY when the user, or instructions such as CLAUDE.md or a skill, explicitly ask that this agent or delegated work run at a specific effort level, never on your own judgment; otherwise omit it and the agent runs at its usual effort. Ignored for subagent_type: "fork": a fork runs at your own effort. |
+| `model` | `"sonnet" | "opus" | "haiku" | "fable"` | No | `-` | Optional model override for this agent. Takes precedence over the agent definition's model frontmatter and the configured default subagent model. If omitted, uses the agent definition's model, else the default (inherits from the parent unless a default subagent model is configured). Ignored for subagent_type: "fork" — forks always inherit the parent model. |
+| `effort` | `"low" | "medium" | "high" | "xhigh" | "max"` | No | `-` | Reasoning effort for this agent. Set this ONLY when the user, or instructions such as CLAUDE.md or a skill, explicitly ask that this agent or delegated work run at a specific effort level, never on your own judgment; otherwise omit it and the agent runs at its usual effort. Ignored for subagent_type: "fork": a fork runs at your own effort. |
 | `run_in_background` | `boolean` | No | `-` | Agents run in the background by default; you will be notified when one completes. Set to false only when your very next action depends on this agent's result and nothing else could usefully happen while it runs — otherwise leave it in the background so the user can hand you other work. |
-| `isolation` | `string (`worktree`, `remote`)` | No | `-` | Isolation mode. "worktree" creates a temporary git worktree so the agent works on an isolated copy of the repo. "remote" launches the agent in a remote cloud environment (always runs in background; availability is gated). |
+| `name` | `string` | No | `-` | Name for the spawned agent. Makes it addressable via SendMessage({to: name}) while running. |
+| `team_name` | `string` | No | `-` | Deprecated; ignored. The session has a single implicit team. |
+| `mode` | `"acceptEdits" | "auto" | "bypassPermissions" | "default" | "dontAsk" | "plan"` | No | `-` | Deprecated; ignored. Subagents inherit the parent session's permission mode; agent-definition frontmatter may override it. |
+| `isolation` | `"worktree" | "remote"` | No | `-` | Isolation mode. "worktree" creates a temporary git worktree so the agent works on an isolated copy of the repo. "remote" launches the agent in a remote cloud environment (always runs in background; availability is gated). |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "description": {
-      "description": "A short (3-5 word) description of the task",
-      "type": "string"
-    },
-    "prompt": {
-      "description": "The task for the agent to perform",
-      "type": "string"
-    },
-    "subagent_type": {
-      "description": "The type of specialized agent to use for this task",
-      "type": "string"
-    },
-    "model": {
-      "description": "Optional model override for this agent. Takes precedence over the agent definition's model frontmatter and the configured default subagent model. If omitted, uses the agent definition's model, else the default (inherits from the parent unless a default subagent model is configured). Ignored for subagent_type: "fork" — forks always inherit the parent model.",
-      "type": "string",
-      "enum": [
-        "sonnet",
-        "opus",
-        "haiku",
-        "fable"
-      ]
-    },
-    "effort": {
-      "description": "Reasoning effort for this agent. Set this ONLY when the user, or instructions such as CLAUDE.md or a skill, explicitly ask that this agent or delegated work run at a specific effort level, never on your own judgment; otherwise omit it and the agent runs at its usual effort. Ignored for subagent_type: "fork": a fork runs at your own effort.",
-      "type": "string",
-      "enum": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ]
-    },
-    "run_in_background": {
-      "description": "Agents run in the background by default; you will be notified when one completes. Set to false only when your very next action depends on this agent's result and nothing else could usefully happen while it runs — otherwise leave it in the background so the user can hand you other work.",
-      "type": "boolean"
-    },
-    "isolation": {
-      "description": "Isolation mode. "worktree" creates a temporary git worktree so the agent works on an isolated copy of the repo. "remote" launches the agent in a remote cloud environment (always runs in background; availability is gated).",
-      "type": "string",
-      "enum": [
-        "worktree",
-        "remote"
-      ]
-    }
-  },
-  "required": [
-    "description",
-    "prompt"
-  ],
-  "additionalProperties": false
+```ts
+export interface AgentInput {
+  /**
+   * A short (3-5 word) description of the task
+   */
+  description: string;
+  /**
+   * The task for the agent to perform
+   */
+  prompt: string;
+  /**
+   * The type of specialized agent to use for this task
+   */
+  subagent_type?: string;
+  /**
+   * Optional model override for this agent. Takes precedence over the agent definition's model frontmatter and the configured default subagent model. If omitted, uses the agent definition's model, else the default (inherits from the parent unless a default subagent model is configured). Ignored for subagent_type: "fork" — forks always inherit the parent model.
+   */
+  model?: "sonnet" | "opus" | "haiku" | "fable";
+  /**
+   * Reasoning effort for this agent. Set this ONLY when the user, or instructions such as CLAUDE.md or a skill, explicitly ask that this agent or delegated work run at a specific effort level, never on your own judgment; otherwise omit it and the agent runs at its usual effort. Ignored for subagent_type: "fork": a fork runs at your own effort.
+   */
+  effort?: "low" | "medium" | "high" | "xhigh" | "max";
+  /**
+   * Agents run in the background by default; you will be notified when one completes. Set to false only when your very next action depends on this agent's result and nothing else could usefully happen while it runs — otherwise leave it in the background so the user can hand you other work.
+   */
+  run_in_background?: boolean;
+  /**
+   * Name for the spawned agent. Makes it addressable via SendMessage({to: name}) while running.
+   */
+  name?: string;
+  /**
+   * Deprecated; ignored. The session has a single implicit team.
+   */
+  team_name?: string;
+  /**
+   * Deprecated; ignored. Subagents inherit the parent session's permission mode; agent-definition frontmatter may override it.
+   */
+  mode?: "acceptEdits" | "auto" | "bypassPermissions" | "default" | "dontAsk" | "plan";
+  /**
+   * Isolation mode. "worktree" creates a temporary git worktree so the agent works on an isolated copy of the repo. "remote" launches the agent in a remote cloud environment (always runs in background; availability is gated).
+   */
+  isolation?: "worktree" | "remote";
 }
 ```
 
@@ -316,8 +324,8 @@ Official `@anthropic-ai/claude-code` schema `AgentInput` / `AgentOutput`.
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `AgentOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

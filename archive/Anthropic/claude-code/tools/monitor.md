@@ -1,8 +1,10 @@
 ---
 tool: Monitor
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `MonitorInput` / `MonitorOutput`.
+
+### cloud-fable-5.1
 
 Start a background monitor that streams events from a long-running script. Each stdout line is an event — you keep working and notifications arrive in the chat. Events arrive on their own schedule and are not replies from the user, even if one lands while you're waiting for the user to answer a question.
 
@@ -374,68 +379,39 @@ Prefer this over `command: 'websocat wss://…'` — it avoids the extra process
 
 When an event lands that the user would want to act on now — an error appeared, the status they were waiting on flipped — send a PushNotification. Not every event is worth a push; the ones that change what they'd do next are.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `MonitorInput` / `MonitorOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `description` | `string` | Yes | `-` | Short human-readable description of what you are monitoring (shown in notifications). |
-| `timeout_ms` | `number` | Yes | `300000` | Kill the monitor after this deadline. Default 300000ms. Deadlines above 1800000ms are capped to 1800000ms. You are notified at expiry and can re-arm. |
+| `timeout_ms` | `number` | Yes | `-` | Kill the monitor after this deadline. Default 300000ms. Deadlines above 1800000ms are capped to 1800000ms. You are notified at expiry and can re-arm. |
 | `command` | `string` | No | `-` | Shell command or script. Each stdout line is an event; exit ends the watch. |
-| `ws` | `object` | No | `-` | WebSocket to open. Each text frame is an event; binary frames are reported as a placeholder line. Socket close ends the watch. Cannot be combined with command. |
+| `ws` | `{ url: string; protocols?: string[]; }` | No | `-` | WebSocket to open. Each text frame is an event; binary frames are reported as a placeholder line. Socket close ends the watch. Cannot be combined with command. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "description": {
-      "description": "Short human-readable description of what you are monitoring (shown in notifications).",
-      "type": "string"
-    },
-    "timeout_ms": {
-      "description": "Kill the monitor after this deadline. Default 300000ms. Deadlines above 1800000ms are capped to 1800000ms. You are notified at expiry and can re-arm.",
-      "default": 300000,
-      "type": "number",
-      "minimum": 1000,
-      "maximum": 3600000
-    },
-    "command": {
-      "description": "Shell command or script. Each stdout line is an event; exit ends the watch.",
-      "type": "string"
-    },
-    "ws": {
-      "description": "WebSocket to open. Each text frame is an event; binary frames are reported as a placeholder line. Socket close ends the watch. Cannot be combined with command.",
-      "type": "object",
-      "properties": {
-        "url": {
-          "type": "string"
-        },
-        "protocols": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"
-          }
-        }
-      },
-      "required": [
-        "url"
-      ],
-      "additionalProperties": false
-    }
-  },
-  "required": [
-    "description",
-    "timeout_ms"
-  ],
-  "additionalProperties": false
+```ts
+export interface MonitorInput {
+  /**
+   * Short human-readable description of what you are monitoring (shown in notifications).
+   */
+  description: string;
+  /**
+   * Kill the monitor after this deadline. Default 300000ms. Deadlines above 1800000ms are capped to 1800000ms. You are notified at expiry and can re-arm.
+   */
+  timeout_ms: number;
+  /**
+   * Shell command or script. Each stdout line is an event; exit ends the watch.
+   */
+  command?: string;
+  /**
+   * WebSocket to open. Each text frame is an event; binary frames are reported as a placeholder line. Socket close ends the watch. Cannot be combined with command.
+   */
+  ws?: {
+    url: string;
+    protocols?: string[];
+  };
 }
 ```
 
@@ -443,9 +419,9 @@ Official `@anthropic-ai/claude-code` schema `MonitorInput` / `MonitorOutput`.
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `MonitorOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `taskId` (`string`), `timeoutMs` (`number`), `persistent` (`boolean`), `keptInSandboxByCheck` (`boolean`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

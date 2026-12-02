@@ -1,8 +1,10 @@
 ---
 tool: WebSearch
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `WebSearchInput` / `WebSearchOutput`.
+
+### cloud-fable-5.1
 
 Search the web. Returns result blocks with titles and URLs. US-only.
 
@@ -91,60 +96,31 @@ IMPORTANT - Use the correct year in search queries:
   - The current month is (provided in the conversation below). You MUST use this year when searching for recent information, documentation, or current events.
   - Example: If the user asks for "latest React docs", search for "React documentation" with the current year, NOT last year
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `WebSearchInput` / `WebSearchOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `query` | `string` | Yes | `-` | The search query to use |
-| `allowed_domains` | `array` | No | `-` | Only include search results from these domains |
-| `blocked_domains` | `array` | No | `-` | Never include search results from these domains |
-| `mode` | `string (`standard`, `extended`)` | Yes | `-` | "standard": the normal web search: quick and cheap; right for straightforward lookups (reference facts, official pages, documentation, well-known people, places and topics) and simple follow-up lookups. "extended": a thorough, fresh search at several times the cost and latency. |
+| `allowed_domains` | `string[]` | No | `-` | Only include search results from these domains |
+| `blocked_domains` | `string[]` | No | `-` | Never include search results from these domains |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "query": {
-      "description": "The search query to use",
-      "type": "string",
-      "minLength": 2
-    },
-    "allowed_domains": {
-      "description": "Only include search results from these domains",
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "blocked_domains": {
-      "description": "Never include search results from these domains",
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "mode": {
-      "description": ""standard": the normal web search: quick and cheap; right for straightforward lookups (reference facts, official pages, documentation, well-known people, places and topics) and simple follow-up lookups. "extended": a thorough, fresh search at several times the cost and latency.",
-      "type": "string",
-      "enum": [
-        "standard",
-        "extended"
-      ]
-    }
-  },
-  "required": [
-    "query",
-    "mode"
-  ],
-  "additionalProperties": false
+```ts
+export interface WebSearchInput {
+  /**
+   * The search query to use
+   */
+  query: string;
+  /**
+   * Only include search results from these domains
+   */
+  allowed_domains?: string[];
+  /**
+   * Never include search results from these domains
+   */
+  blocked_domains?: string[];
 }
 ```
 
@@ -152,9 +128,9 @@ Official `@anthropic-ai/claude-code` schema `WebSearchInput` / `WebSearchOutput`
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `WebSearchOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `query` (`string`), `results` (`( | { /** * ID of the tool use */ tool_use_id: string; /** * Array of search hits */ co...`), `durationSeconds` (`number`), `searchCount` (`number`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

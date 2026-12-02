@@ -1,16 +1,17 @@
 ---
 tool: TaskUpdate
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -25,7 +26,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskUpdateInput` / `TaskUpdateOutput`.
+
+### cloud-fable-5.1
 
 Use this tool to update a task in the task list.
 
@@ -132,10 +137,6 @@ Make sure to read a task's latest state using `TaskGet` before updating it.
 
 Mark task as in progress when starting work:
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `TaskUpdateInput` / `TaskUpdateOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -153,17 +154,56 @@ Official `@anthropic-ai/claude-code` schema `TaskUpdateInput` / `TaskUpdateOutpu
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{"taskId": "1", "status": "in_progress"}
+```ts
+export interface TaskUpdateInput {
+  /**
+   * The ID of the task to update
+   */
+  taskId: string;
+  /**
+   * New subject for the task
+   */
+  subject?: string;
+  /**
+   * New description for the task
+   */
+  description?: string;
+  /**
+   * Present continuous form shown in spinner when in_progress (e.g., "Running tests")
+   */
+  activeForm?: string;
+  /**
+   * New status for the task
+   */
+  status?: ("pending" | "in_progress" | "completed") | "deleted";
+  /**
+   * Task IDs that this task blocks
+   */
+  addBlocks?: string[];
+  /**
+   * Task IDs that block this task
+   */
+  addBlockedBy?: string[];
+  /**
+   * New owner for the task
+   */
+  owner?: string;
+  /**
+   * Metadata keys to merge into the task. Set a key to null to delete it.
+   */
+  metadata?: {
+    [k: string]: unknown;
+  };
+}
 ```
 
 </details>
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `TaskUpdateOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `success` (`boolean`), `taskId` (`string`), `updatedFields` (`string[]`), `error` (`string`), `statusChange` (`{ from: string; to: string; }`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

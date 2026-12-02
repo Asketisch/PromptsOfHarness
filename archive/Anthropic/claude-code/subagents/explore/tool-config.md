@@ -2,20 +2,17 @@
 agent: explore
 name: Explore
 harness: claude-code
-source_path: Anthropic/claude-code/agents/Explore.md
+source_path: package/claude
 model: inherit
 read_only: true
 disallowed_tools:
-  - Agent
-  - Artifact
-  - ArtifactComments
-  - ArtifactData
-  - ArtifactCheck
-  - ExitPlanMode
-  - Edit
-  - Write
-  - NotebookEdit
-omitClaudeMd: true
+  - wt
+  - ...VK
+  - nw
+  - st
+  - Bt
+  - si
+source_module: /$bunfs/root/chunk-80fdvzwc.js
 ---
 
 # `Explore` 工具配置（Tool Config）
@@ -26,5 +23,5 @@ omitClaudeMd: true
 | Model Routing | `inherit` |
 | Read Only | `True` |
 | Allowed Tools | *(inherits parent session tools)* |
-| Disallowed Tools | `Agent`, `Artifact`, `ArtifactComments`, `ArtifactData`, `ArtifactCheck`, `ExitPlanMode`, `Edit`, `Write`, `NotebookEdit` |
-| omitClaudeMd | `True` |
+| Disallowed Tools | `wt`, `...VK`, `nw`, `st`, `Bt`, `si` |
+| source_module | `/$bunfs/root/chunk-80fdvzwc.js` |

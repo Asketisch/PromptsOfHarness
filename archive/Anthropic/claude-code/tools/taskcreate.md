@@ -1,16 +1,17 @@
 ---
 tool: TaskCreate
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -25,7 +26,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutput`.
+
+### cloud-fable-5.1
 
 Use this tool to create a structured task list for your current coding session. This helps you track progress, organize complex tasks, and demonstrate thoroughness to the user.  
 It also helps the user understand the progress of the task and overall progress of their requests.
@@ -111,10 +116,6 @@ All tasks are created with status `pending`.
 - New tasks are created with status 'pending' and no owner - use TaskUpdate with the `owner` parameter to assign them
 - Check TaskList first to avoid creating duplicate tasks
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -122,42 +123,31 @@ Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutpu
 | `subject` | `string` | Yes | `-` | A brief title for the task |
 | `description` | `string` | Yes | `-` | What needs to be done |
 | `activeForm` | `string` | No | `-` | Present continuous form shown in spinner when in_progress (e.g., "Running tests") |
-| `metadata` | `object` | No | `-` | Arbitrary metadata to attach to the task |
+| `metadata` | `{ [k: string]: unknown; }` | No | `-` | Arbitrary metadata to attach to the task |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "subject": {
-      "description": "A brief title for the task",
-      "type": "string"
-    },
-    "description": {
-      "description": "What needs to be done",
-      "type": "string"
-    },
-    "activeForm": {
-      "description": "Present continuous form shown in spinner when in_progress (e.g., "Running tests")",
-      "type": "string"
-    },
-    "metadata": {
-      "description": "Arbitrary metadata to attach to the task",
-      "type": "object",
-      "propertyNames": {
-        "type": "string"
-      },
-      "additionalProperties": {}
-    }
-  },
-  "required": [
-    "subject",
-    "description"
-  ],
-  "additionalProperties": false
+```ts
+export interface TaskCreateInput {
+  /**
+   * A brief title for the task
+   */
+  subject: string;
+  /**
+   * What needs to be done
+   */
+  description: string;
+  /**
+   * Present continuous form shown in spinner when in_progress (e.g., "Running tests")
+   */
+  activeForm?: string;
+  /**
+   * Arbitrary metadata to attach to the task
+   */
+  metadata?: {
+    [k: string]: unknown;
+  };
 }
 ```
 
@@ -165,9 +155,9 @@ Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutpu
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `TaskCreateOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `task` (`{ id: string; subject: string; /** * The task's description as saved. It can differ fro...`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

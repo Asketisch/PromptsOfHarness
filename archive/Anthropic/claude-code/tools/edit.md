@@ -1,8 +1,10 @@
 ---
 tool: Edit
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `FileEditInput` / `FileEditOutput`.
+
+### cloud-fable-5.1
 
 Performs exact string replacement in a file.
 
@@ -67,10 +72,6 @@ Usage:
 - The edit will FAIL if `old_string` is not unique in the file. Either provide a larger string with more surrounding context to make it unique or use `replace_all` to change every instance of `old_string`.
 - Use `replace_all` for replacing and renaming strings across the file. This parameter is useful if you want to rename a variable for instance.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `FileEditInput` / `FileEditOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -78,45 +79,29 @@ Official `@anthropic-ai/claude-code` schema `FileEditInput` / `FileEditOutput`.
 | `file_path` | `string` | Yes | `-` | The absolute path to the file to modify |
 | `old_string` | `string` | Yes | `-` | The text to replace |
 | `new_string` | `string` | Yes | `-` | The text to replace it with (must be different from old_string) |
-| `replace_all` | `boolean` | No | `false` | Replace all occurrences of old_string (default false) |
-| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
+| `replace_all` | `boolean` | No | `-` | Replace all occurrences of old_string (default false) |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "file_path": {
-      "description": "The absolute path to the file to modify",
-      "type": "string"
-    },
-    "old_string": {
-      "description": "The text to replace",
-      "type": "string"
-    },
-    "new_string": {
-      "description": "The text to replace it with (must be different from old_string)",
-      "type": "string"
-    },
-    "replace_all": {
-      "description": "Replace all occurrences of old_string (default false)",
-      "default": false,
-      "type": "boolean"
-    },
-    "_host": {
-      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
-      "type": "string"
-    }
-  },
-  "required": [
-    "file_path",
-    "old_string",
-    "new_string"
-  ],
-  "additionalProperties": false
+```ts
+export interface FileEditInput {
+  /**
+   * The absolute path to the file to modify
+   */
+  file_path: string;
+  /**
+   * The text to replace
+   */
+  old_string: string;
+  /**
+   * The text to replace it with (must be different from old_string)
+   */
+  new_string: string;
+  /**
+   * Replace all occurrences of old_string (default false)
+   */
+  replace_all?: boolean;
 }
 ```
 
@@ -124,9 +109,9 @@ Official `@anthropic-ai/claude-code` schema `FileEditInput` / `FileEditOutput`.
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `FileEditOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `filePath` (`string`), `oldString` (`string`), `newString` (`string`), `originalFile` (`string | null`), `structuredPatch` (`{ oldStart: number; oldLines: number; newStart: number; newLines: number; lines: string...`), `userModified` (`boolean`), `replaceAll` (`boolean`), `gitDiff` (`{ filename: string; status: "modified" | "added"; additions: number; deletions: number;...`), `staged` (`boolean`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

@@ -1,8 +1,10 @@
 ---
 tool: ExitPlanMode
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -19,8 +21,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -45,7 +46,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeOutput`.
+
+### cloud-fable-5.1
 
 Use this tool when you are in plan mode and have finished writing your plan to the plan file and are ready for user approval.
 
@@ -71,51 +76,31 @@ Ensure your plan is complete and unambiguous:
 2. Initial task: "Help me implement yank mode for vim" - Use the exit plan mode tool after you have finished planning the implementation steps of the task.
 3. Initial task: "Add a new feature to handle user authentication" - If unsure about auth method (OAuth, JWT, etc.), use AskUserQuestion first, then use exit plan mode tool after clarifying the approach.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `allowedPrompts` | `array (`Bash`)` | No | `-` | Deprecated: no longer used. |
+| `allowedPrompts` | `{ /** * The tool this prompt applies to */ tool: "Bash"; /** * Semantic description of...` | No | `-` | Deprecated: no longer used. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "allowedPrompts": {
-      "description": "Deprecated: no longer used.",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "tool": {
-            "description": "The tool this prompt applies to",
-            "type": "string",
-            "enum": [
-              "Bash"
-            ]
-          },
-          "prompt": {
-            "description": "Semantic description of the action, e.g. "run tests", "install dependencies"",
-            "type": "string"
-          }
-        },
-        "required": [
-          "tool",
-          "prompt"
-        ],
-        "additionalProperties": false
-      }
-    }
-  },
-  "additionalProperties": {}
+```ts
+export interface ExitPlanModeInput {
+  /**
+   * Deprecated: no longer used.
+   */
+  allowedPrompts?: {
+    /**
+     * The tool this prompt applies to
+     */
+    tool: "Bash";
+    /**
+     * Semantic description of the action, e.g. "run tests", "install dependencies"
+     */
+    prompt: string;
+  }[];
+  [k: string]: unknown;
 }
 ```
 
@@ -123,9 +108,9 @@ Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeO
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `ExitPlanModeOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `plan` (`string | null`), `isAgent` (`boolean`), `filePath` (`string`), `hasTaskTool` (`boolean`), `planWasEdited` (`boolean`), `awaitingLeaderApproval` (`boolean`), `requestId` (`string`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

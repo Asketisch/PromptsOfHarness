@@ -805,6 +805,8 @@ def collect_npm_source(source: dict, cache_dir: Path, *, fetch_remote: bool) -> 
         'commit': npm_commit,
         'branch': f'v{version}',
         'checked_out_branch': f'npm:{npm_pkg}@{version}',
+        'primary': bool(source.get('primary')),
+        'npm_package': npm_pkg,
         'notes': notes,
         'rules': rule_counts,
         'unclassified_candidates': [],

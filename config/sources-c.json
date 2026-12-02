@@ -362,6 +362,7 @@
     "transport": "npm",
     "local": "claude-code-npm",
     "kind": "third-party",
+    "primary": true,
     "license": "Proprietary Anthropic license (LICENSE.md in @anthropic-ai/claude-code). Static schema and literal string reference extraction only; native binaries are never executed.",
     "rules": [
       {
@@ -385,6 +386,7 @@
     ],
     "candidate_roots": [],
     "notes": [
+      "Primary source for Anthropic/claude-code: leads the harness README attribution over the merged system-prompts-leaks snapshot.",
       "Extracted directly in pure Python from Anthropic's official npm packages (`@anthropic-ai/claude-code` and `@anthropic-ai/claude-code-linux-x64`).",
       "Tool input/output schemas come verbatim from `package/sdk-tools.d.ts`; JS prompt fragments and built-in subagent literals are decoded statically from ELF `.bun` section modules (`loader == 1`)."
     ]

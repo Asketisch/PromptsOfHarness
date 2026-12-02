@@ -1,8 +1,10 @@
 ---
 tool: PushNotification
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -20,8 +22,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -47,7 +48,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `PushNotificationInput` / `PushNotificationOutput`.
+
+### cloud-fable-5.1
 
 This tool sends a desktop notification in the user's terminal. If Remote Control is connected, it also pushes to their phone. Either way, it pulls their attention from whatever they're doing — a meeting, another task, dinner — to this session. That's the cost. The benefit is they learn something now that they'd want to know now: a long task finished while they were away, a build is ready, you've hit something that needs their decision before you can continue.
 
@@ -57,39 +62,23 @@ Keep the message under 200 characters, one line, no markdown. Lead with what the
 
 When the user is actively at the terminal, your output already reaches them — a notification on top of it would be a duplicate, so the tool skips it and says so. A "not sent" result is expected and only ever about this one notification: it was redundant, turned off, or had nowhere to go.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `PushNotificationInput` / `PushNotificationOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `message` | `string` | Yes | `-` | The notification body. Keep it under 200 characters; mobile OSes truncate. |
-| `status` | `string` | No | `-` |  |
+| `status` | `"proactive"` | No | `-` |  |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "message": {
-      "description": "The notification body. Keep it under 200 characters; mobile OSes truncate.",
-      "type": "string",
-      "minLength": 1
-    },
-    "status": {
-      "type": "string",
-      "const": "proactive"
-    }
-  },
-  "required": [
-    "message"
-  ],
-  "additionalProperties": false
+```ts
+export interface PushNotificationInput {
+  /**
+   * The notification body. Keep it under 200 characters; mobile OSes truncate.
+   */
+  message: string;
+  status?: "proactive";
 }
 ```
 
@@ -97,9 +86,9 @@ Official `@anthropic-ai/claude-code` schema `PushNotificationInput` / `PushNotif
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `PushNotificationOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `message` (`string`), `pushSent` (`boolean`), `localSent` (`boolean`), `disabledReason` (`"config_off" | "user_present" | "no_transport"`), `sentAt` (`string`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

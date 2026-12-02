@@ -1,16 +1,17 @@
 ---
 tool: TaskList
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -25,7 +26,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskListInput` / `TaskListOutput`.
+
+### cloud-fable-5.1
 
 Use this tool to list all tasks in the task list.
 
@@ -81,10 +86,6 @@ When working as a teammate:
 4. Claim an available task using TaskUpdate (set `owner` to your name), or wait for leader assignment
 5. If blocked, focus on unblocking tasks or notify the team lead
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `TaskListInput` / `TaskListOutput`.
-
 ## 2. Input Schema（入参）
 
 *(No parameters or schema dynamically composed at runtime.)*
@@ -92,22 +93,17 @@ Official `@anthropic-ai/claude-code` schema `TaskListInput` / `TaskListOutput`.
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {},
-  "additionalProperties": false
-}
+```ts
+export interface TaskListInput {}
 ```
 
 </details>
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `TaskListOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `tasks` (`{ id: string; subject: string; status: "pending" | "in_progress" | "completed"; owner?:...`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

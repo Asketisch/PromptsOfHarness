@@ -1,8 +1,10 @@
 ---
 tool: ReadMcpResourceTool
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -19,8 +21,7 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
   - Anthropic/claude-code/claude-code-sonnet-5.5.md
   - Anthropic/claude-code/claude-code-sonnet-5.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -45,17 +46,17 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `ReadMcpResourceInput` / `ReadMcpResourceOutput`.
+
+### cloud-fable-5.1
 
 Reads a specific resource from an MCP server, identified by server name and resource URI.
 
 Parameters:
 - server (required): The name of the MCP server from which to read the resource
 - uri (required): The URI of the resource to read
-
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `ReadMcpResourceInput` / `ReadMcpResourceOutput`.
 
 ## 2. Input Schema（入参）
 
@@ -67,25 +68,16 @@ Official `@anthropic-ai/claude-code` schema `ReadMcpResourceInput` / `ReadMcpRes
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "server": {
-      "description": "The MCP server name",
-      "type": "string"
-    },
-    "uri": {
-      "description": "The resource URI to read",
-      "type": "string"
-    }
-  },
-  "required": [
-    "server",
-    "uri"
-  ],
-  "additionalProperties": false
+```ts
+export interface ReadMcpResourceInput {
+  /**
+   * The MCP server name
+   */
+  server: string;
+  /**
+   * The resource URI to read
+   */
+  uri: string;
 }
 ```
 
@@ -93,9 +85,9 @@ Official `@anthropic-ai/claude-code` schema `ReadMcpResourceInput` / `ReadMcpRes
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `ReadMcpResourceOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `contents` (`{ /** * Resource URI */ uri: string; /** * MIME type of the content */ mimeType?: strin...`), `error` (`string`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

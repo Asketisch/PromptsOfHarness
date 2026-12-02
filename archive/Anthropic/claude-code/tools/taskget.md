@@ -1,16 +1,17 @@
 ---
 tool: TaskGet
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+source_path: package/sdk-tools.d.ts
 evidence_paths:
+  - package/sdk-tools.d.ts
+  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
   - Anthropic/claude-code/claude-code-sonnet-4.6.md
-  - package/sdk-tools.d.ts
-schema_origin: json-schema-snapshot
+schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
@@ -25,7 +26,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
+### sdk-tools.d.ts
+
+Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
+
+### cloud-fable-5.1
 
 Use this tool to retrieve a task by its ID from the task list.
 
@@ -49,10 +54,6 @@ Returns full task details:
 - After fetching a task, verify its blockedBy list is empty before beginning work.
 - Use TaskList to see all tasks in summary form.
 
-### sdk-tools.d.ts
-
-Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
-
 ## 2. Input Schema（入参）
 
 | Parameter | Type | Required | Default | Description |
@@ -62,20 +63,12 @@ Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "taskId": {
-      "description": "The ID of the task to retrieve",
-      "type": "string"
-    }
-  },
-  "required": [
-    "taskId"
-  ],
-  "additionalProperties": false
+```ts
+export interface TaskGetInput {
+  /**
+   * The ID of the task to retrieve
+   */
+  taskId: string;
 }
 ```
 
@@ -83,9 +76,9 @@ Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
 
 ## 3. Output / Return Contract（出参 / 返回语义）
 
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 - Typed contract `TaskGetOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `task` (`{ id: string; subject: string; description: string; status: "pending" | "in_progress" |...`)
+- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

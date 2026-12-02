@@ -44,7 +44,7 @@ python3 -m prompt_archive assemble \
 
 ## 统一归档目录结构
 
-每个官方厂商与 Harness 统一按 `archive/<Vendor>/<harness>/` 组织（未开源产品中，`Anthropic/claude-code` 直接结合官方 `@anthropic-ai/claude-code` npm 包的 `sdk-tools.d.ts` + 二进制 `.bun` 段纯 Python 静态解包与 `asgeirtj` 社区快照合并，其余未开源产品由 `asgeirtj` 归并入对应官方厂商目录，不单独保留 `Cursor/`、`PiebaldAI/`、`asgeirtj/` 目录，且严格保留来源 commit/version 溯源）：
+每个官方厂商与 Harness 统一按 `archive/<Vendor>/<harness>/` 组织（未开源产品中，`Anthropic/claude-code` 以官方 `@anthropic-ai/claude-code` npm 包的 `sdk-tools.d.ts` + 二进制 `.bun` 段纯 Python 静态解包为主来源（`config/sources-*.json` 中 `primary: true`），`asgeirtj` 社区快照作为补充合并，其余未开源产品由 `asgeirtj` 归并入对应官方厂商目录，不单独保留 `Cursor/`、`PiebaldAI/`、`asgeirtj/` 目录，且严格保留来源 commit/version 溯源）：
 
 ```text
 archive/<Vendor>/<harness>/
@@ -75,7 +75,7 @@ archive/<Vendor>/<harness>/
 - **工具入参/出参标准化**：[tool_schema.py](prompt_archive/tool_schema.py) 将 Rust `JsonSchema`、`Zod`、`TypeBox`、`DeepSeek DSL`、`@google/genai` `FunctionDeclaration` 以及 JSONSchema 快照统一渲染为 4 节模板（`1. Description`、`2. Input Schema` 规范表 + 原始契约折叠块、`3. Output / Return Contract` 区分 `output_schema` / `llmContent` / `returnDisplay` 等语义、`4. Runtime Guidance & Variants`）。
 - **互斥模式不混拼**：ZCode、Grok、MiMo、MiniMax 的互斥场景均拆分为独立文件（不再拼接为单文件）；第三方参考库中不具备权威拼接顺序的切片以组件/片段形式分别保存，完整快照（如 Claude Code、Antigravity、Grok Bot）则剥离内联工具并留下 `<!-- slot: ... -->` 插槽标记。
 - **Skill 脚本迁移边界**：[skills.py](prompt_archive/skills.py) 仅在受控的内置 Skill 根目录内迁移 `.py`、`.sh`、`.ps1`、`.js`/`.cjs`/`.mjs` 等伴随脚本及 `references/`、`assets/` 资源，同时过滤 `test/fixtures/`、`*.test.*`、`*.spec.*` 及 Harness 运行时核心业务代码；非 `skills/` 目录仍强制纯 `.md` 校验。
-- **直接解包与第三方许可边界**：`Anthropic/claude-code` 已移除对 `Piebald-AI/claude-code-system-prompts` 仓库的依赖，改为由 [claude_code_npm.py](prompt_archive/claude_code_npm.py) 直接静态解析 `@anthropic-ai/claude-code` 的 `sdk-tools.d.ts` 及 `linux-x64` ELF `.bun` 段内嵌 JS（仅读取字节与 SHA 校验，从不执行二进制）；其余来自 `asgeirtj` 并入各官方厂商目录的文本及脚本亦保留各自来源声明与固定提交溯源，使用前请核对对应上游许可条款。
+- **直接解包与第三方许可边界**：`Anthropic/claude-code` 已移除对 `Piebald-AI/claude-code-system-prompts` 仓库的依赖，改为由 [claude_code_npm.py](prompt_archive/claude_code_npm.py) 直接静态解析 `@anthropic-ai/claude-code` 的 `sdk-tools.d.ts` 及 `linux-x64` ELF `.bun` 段内嵌 JS（仅读取字节与 SHA 校验，从不执行二进制），并以 `primary: true` 作为该 Harness README 的主来源，社区快照降级为补充来源；其余来自 `asgeirtj` 并入各官方厂商目录的文本及脚本亦保留各自来源声明与固定提交溯源，使用前请核对对应上游许可条款。
 
 ## 上游变化和 CI
 
