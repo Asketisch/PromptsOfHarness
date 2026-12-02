@@ -1,9 +1,8 @@
 ---
 tool: TaskUpdate
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
@@ -14,7 +13,6 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
   - desktop-fable-5
   - haiku-4.5
@@ -27,7 +25,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Use this tool to update a task in the task list.
 
@@ -38,7 +36,6 @@ Use this tool to update a task in the task list.
 - When a task is no longer needed or has been superseded
 - IMPORTANT: Always mark your assigned tasks as resolved when you finish them
 - After resolving, call TaskList to find your next task
-
 - ONLY mark a task as completed when you have FULLY accomplished it
 - If you encounter errors, blockers, or cannot finish, keep the task as in_progress
 - When blocked, create a new task describing what needs to be resolved
@@ -81,7 +78,7 @@ Make sure to read a task's latest state using `TaskGet` before updating it.
 
 Mark task as in progress when starting work:
 
-### cloud-fable-5.2
+### desktop-fable-5
 
 Use this tool to update a task in the task list.
 
@@ -92,6 +89,7 @@ Use this tool to update a task in the task list.
 - When a task is no longer needed or has been superseded
 - IMPORTANT: Always mark your assigned tasks as resolved when you finish them
 - After resolving, call TaskList to find your next task
+
 - ONLY mark a task as completed when you have FULLY accomplished it
 - If you encounter errors, blockers, or cannot finish, keep the task as in_progress
 - When blocked, create a new task describing what needs to be resolved

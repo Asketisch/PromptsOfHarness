@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-v07rc41s.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-va8t11e1.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "e?`Target **min(files_changed, 4) findings**, most-severe first, reported\nin one ${OR} call with \\`{level, findings}\\` \\"
+  - var_0: "e?`Target **min(files_changed, 4) findings**, most-severe first, reported\nin one ${tx} call with \\`{level, findings}\\` \\"
 -->
 `low effort → 1 diff pass → no verify → ≥min(files,4) findings`
 

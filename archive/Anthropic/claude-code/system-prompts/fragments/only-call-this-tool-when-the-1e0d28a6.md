@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-ghb55vhx.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-fetentsy.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "e"
   - var_1: "e"
-  - var_2: "wt"
+  - var_2: "bt"
 -->
 ONLY call this tool when the user has explicitly opted into multi-agent orchestration. Workflows can spawn dozens of agents and consume a large amount of tokens; the user must request that scale, not have it inferred. Explicit opt-in means one of:
 - The user included the keyword "ultracode" in their prompt (you'll see ${var_0} confirming it).

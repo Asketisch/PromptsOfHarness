@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-fgaqsyk0.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-71gzqhbe.js"
+ccVersion: "2.1.334"
 -->
 Render a card of standalone skills the user can add — org, shared, or Anthropic skills not yet enabled.
 

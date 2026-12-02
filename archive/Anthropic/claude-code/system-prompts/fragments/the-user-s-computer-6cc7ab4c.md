@@ -1,19 +1,19 @@
 <!--
-source_module: "/$bunfs/root/chunk-80fdvzwc.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-0kgv35wn.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "xe"
-  - var_1: "Bt"
-  - var_2: "st"
-  - var_3: "Ee"
-  - var_4: "vr"
-  - var_5: "PD"
-  - var_6: "qLn"
-  - var_7: "vdt"
-  - var_8: "e6"
-  - var_9: "yQr"
-  - var_10: "e6"
-  - var_11: "eP"
+  - var_0: "Ce"
+  - var_1: "Lt"
+  - var_2: "ot"
+  - var_3: "ve"
+  - var_4: "br"
+  - var_5: "DO"
+  - var_6: "A$n"
+  - var_7: "gft"
+  - var_8: "g2"
+  - var_9: "Xss"
+  - var_10: "g2"
+  - var_11: "HC"
 -->
 # The user's computer
 ${var_0}, ${var_1}, ${var_2}, ${var_3} and your other file tools run in a cloud workspace. They cannot reach the folders that the user connected from their computer. Only the tools below can; load them with ${var_4} if they are deferred.

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-hz7rhc52.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-95ybnkxq.js"
+ccVersion: "2.1.334"
 -->
 When enabled, Cowork, Code, and Chat sessions place only tool names in context up front, and Claude fetches a tool's full schema the first time it needs it. Use this when many MCP tools are configured and their inlined schemas crowd out the context window. If your endpoint does not accept the request shape it then receives, requests fail with HTTP 400.
 

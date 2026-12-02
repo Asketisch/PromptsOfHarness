@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-hz7rhc52.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-95ybnkxq.js"
+ccVersion: "2.1.334"
 -->
 Sets the per-call timeout the agent applies to every MCP tool call; a call that runs longer fails with a timeout error the model can see. Cowork and chat sessions default to 180 seconds. Code sessions have no desktop-imposed MCP tool timeout today, so setting this key introduces one there as well. The desktop's own request deadlines toward MCP servers — the managed servers above and, where `isLocalDevMcpEnabled` permits them, user-added local servers — follow this value so they never cut a call short first; while the key is unset, calls to user-added local servers are additionally limited to 60 seconds by the desktop. Values outside 60–3600 are rejected at parse time (the error is listed in the diagnostics report) and the defaults apply.
 

@@ -1,9 +1,9 @@
 <!--
-source_module: "/$bunfs/root/chunk-47fzd4y3.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-5ahhm4pc.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "W7e"
-  - var_1: "W7e"
+  - var_0: "wQe"
+  - var_1: "wQe"
   - var_2: "r"
 -->
 Calling this tool with nothing else to do signals that you are idle. If events are pending, they are returned immediately as this call's result. Otherwise the call waits until something arrives: a script ending, another event, or a message from the user. Events come back as the result. When the user sends a message, usually the call returns (with the literal result "${var_0}" if no event came with it) and the message follows the result in the same turn, as user text; nothing ends your turn for you. The wait also ends shortly before the prompt cache would expire, with a line saying what is still running; if something is queued for the end of your turn, it ends by then with "${var_1}" instead. ${var_2}

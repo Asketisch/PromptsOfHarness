@@ -1,15 +1,13 @@
 ---
 tool: Glob
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
 ---
 
@@ -17,7 +15,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Fast file pattern matching. Supports glob patterns like "**/*.js" or "src/**/*.ts". Returns matching file paths sorted by modification time.
 
@@ -29,8 +27,9 @@ Official `@anthropic-ai/claude-code` schema `GlobInput` / `GlobOutput`.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `path` | `string` | No | `-` | The directory to search in. If not specified, the current working directory will be used. IMPORTANT: Omit this field to use the default directory. DO NOT enter "undefined" or "null" - simply omit it for the default behavior. Must be a valid directory path if provided. |
 | `pattern` | `string` | Yes | `-` | The glob pattern to match files against |
+| `path` | `string` | No | `-` | The directory to search in. If not specified, the current working directory will be used. IMPORTANT: Omit this field to use the default directory. DO NOT enter "undefined" or "null" - simply omit it for the default behavior. Must be a valid directory path if provided. |
+| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -38,21 +37,25 @@ Official `@anthropic-ai/claude-code` schema `GlobInput` / `GlobOutput`.
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
+    "pattern": {
+      "description": "The glob pattern to match files against",
+      "type": "string"
+    },
     "path": {
       "description": "The directory to search in. If not specified, the current working directory will be used. IMPORTANT: Omit this field to use the default directory. DO NOT enter "undefined" or "null" - simply omit it for the default behavior. Must be a valid directory path if provided.",
       "type": "string"
     },
-    "pattern": {
-      "description": "The glob pattern to match files against",
+    "_host": {
+      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
       "type": "string"
     }
   },
   "required": [
     "pattern"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

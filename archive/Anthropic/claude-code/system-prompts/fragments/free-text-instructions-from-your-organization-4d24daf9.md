@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-hz7rhc52.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-95ybnkxq.js"
+ccVersion: "2.1.334"
 -->
 Free-text instructions from your organization that Claude Desktop appends, in a clearly delimited block, after its own system prompt in **Chat**, **Cowork**, and **Code** (every chat, task, and Code session, including the sub-agents they spawn): for example house style, data-handling rules, or topics to decline. The model is told these instructions come from the organization's administrator and take priority over a user's personal preferences.
 

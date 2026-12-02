@@ -1,11 +1,9 @@
 ---
 tool: Bash
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -13,7 +11,6 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-haiku-5.5.md
-  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
   - Anthropic/claude-code/claude-code-headless-fable-5.2.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -27,9 +24,7 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -37,7 +32,6 @@ models:
   - fable-5
   - haiku-4.5
   - haiku-5.5
-  - headless-fable-5.1
   - headless-fable-5.2
   - opus-4.6
   - opus-4.7
@@ -52,22 +46,6 @@ models:
 # `Bash`
 
 ## 1. Description（模型可见描述）
-
-### cloud-fable-5.1
-
-Executes a bash command and returns its output.
-
-- Working directory persists between calls, but prefer absolute paths — `cd` in a compound command can trigger a permission prompt. Shell state (env vars, functions) does not persist; the shell is initialized from the user's profile.
-- IMPORTANT: Avoid using this tool to run `find`, `grep`, `cat`, `head`, `tail`, `sed`, `awk`, or `echo` commands, unless explicitly instructed or after you have verified that a dedicated tool cannot accomplish your task. Instead, use the appropriate dedicated tool as this will provide a much better experience for the user.
-- Command output is displayed to you, not reliably to the user.
-- `timeout` is in milliseconds: default 120000, max 600000 for a foreground command.
-- `run_in_background` runs the command detached: it keeps running across turns and re-invokes you when it exits. With it, `timeout` is how long the command may run in the background (default 1800000, max 7200000); at that limit it is stopped and you are re-invoked. No `&` needed. Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition.
-
-### Git
-- Interactive flags (`-i`, e.g. `git rebase -i`, `git add -i`) are not supported in this environment.
-- Use the `gh` CLI for GitHub operations (PRs, issues, API).
-- Commit or push only when the user asks. If on the default branch, branch first.
-- End git commit messages and PR bodies with the attribution lines given in the conversation's system-reminder, when one is present.
 
 ### cloud-fable-5.2
 
@@ -91,21 +69,6 @@ Executes a bash command and returns its output.
 - Choose per call by which machine the command concerns; the attached-machines note says what lives where (the user's own files outside the project checkout, their applications, disk and processes are only on their computer).
 - When the user's task needs something only their machine has (the note lists what), go straight there with `_host` rather than checking here first with "which"; if a command failed here for want of one, run the part that failed there. A change outside the project still needs the user's go-ahead; a tool that installs on Linux is installed here unless the user asks otherwise.
 - A listed machine can go offline and come back: do not call one the note lists as not reachable, and never sleep, poll or schedule a wait for one; do the rest of the task here, and check it once when the user says it is back or asks you to try again.
-
-### desktop-fable-5.1
-
-Executes a bash command and returns its output.
-
-- Working directory persists between calls, but prefer absolute paths — `cd` in a compound command can trigger a permission prompt. Shell state (env vars, functions) does not persist; the shell is initialized from the user's profile.
-- Command output is displayed to you, not reliably to the user.
-- `timeout` is in milliseconds: default 120000, max 600000.
-- `run_in_background` runs the command detached: it keeps running across turns and re-invokes you when it exits. No `&` needed. Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition.
-
-### Git
-- Interactive flags (`-i`, e.g. `git rebase -i`, `git add -i`) are not supported in this environment.
-- Use the `gh` CLI for GitHub operations (PRs, issues, API).
-- Commit or push only when the user asks. If on the default branch, branch first.
-- End git commit messages and PR bodies with the attribution lines given in the conversation's system-reminder, when one is present.
 
 ### desktop-fable-5.2
 
@@ -144,6 +107,7 @@ Executes a bash command and returns its output.
 Executes a bash command and returns its output.
 
 - `cd` carries to the next call only in the main session, if the command succeeds and ends inside the working directories. Outside them the shell returns to the start folder; otherwise it stays where it was. Prefer absolute paths — `cd` in a compound command can trigger a permission prompt. Shell state (env vars, functions) does not persist; the shell is initialized from the user's profile.
+- `find` and `grep` each skip `~/Library/Containers` and `~/Library/Group Containers` (other apps' data) unless its own arguments name one, so a plain search from above says nothing about them. This is no safeguard: `find -exec`, `-delete`, `-print0`, `grep -Z`, `--null` and others still go in.
 - Command output is displayed to you, not reliably to the user.
 - `timeout` is in milliseconds: default 120000, max 600000 for a foreground command.
 - `run_in_background` runs the command detached: it keeps running across turns and re-invokes you when it exits. No `&` needed. You will be notified when it exits — do not poll its output file while waiting. Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition.
@@ -162,6 +126,7 @@ Executes a bash command and returns its output.
 
 - `cd` carries to the next call only in the main session, if the command succeeds and ends inside the working directories. Outside them the shell returns to the start folder; otherwise it stays where it was. Prefer absolute paths — `cd` in a compound command can trigger a permission prompt. Shell state (env vars, functions) does not persist; the shell is initialized from the user's profile.
 - IMPORTANT: Avoid using this tool to run `cat`, `head`, `tail`, `sed`, `awk`, or `echo` commands, unless explicitly instructed or after you have verified that a dedicated tool cannot accomplish your task. Instead, use the appropriate dedicated tool as this will provide a much better experience for the user.
+- `find` and `grep` each skip `~/Library/Containers` and `~/Library/Group Containers` (other apps' data) unless its own arguments name one, so a plain search from above says nothing about them. This is no safeguard: `find -exec`, `-delete`, `-print0`, `grep -Z`, `--null` and others still go in.
 - Command output is displayed to you, not reliably to the user.
 - `timeout` is in milliseconds: default 120000, max 600000 for a foreground command.
 - `run_in_background` runs the command detached: it keeps running across turns and re-invokes you when it exits. No `&` needed. You will be notified when it exits — do not poll its output file while waiting. Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition.
@@ -208,6 +173,7 @@ While the Bash tool can do similar things, it's better to use the built-in tools
   - Long leading `sleep` commands are blocked. To poll until a condition is met, use Monitor with an until-loop (e.g. `until <check>; do sleep 2; done`) — you get a notification when the loop exits. Do not chain shorter sleeps to work around the block.
  - When running `find`, search from `.` (or a specific path), not `/` — scanning the full filesystem can exhaust system resources on large trees.
  - When using `find -regex` with alternation, put the longest alternative first. Example: use `'.*\.\(tsx\|ts\)'` not `'.*\.\(ts\|tsx\)'` — the second form silently skips `.tsx` files.
+ - `find` and `grep` each skip `~/Library/Containers` and `~/Library/Group Containers` (other apps' data) unless its own arguments name one, so a plain search from above says nothing about them. This is no safeguard: `find -exec`, `-delete`, `-print0`, `grep -Z`, `--null` and others still go in.
 
 
 ### Committing changes with git
@@ -297,29 +263,13 @@ Important:
 ### Other common operations
 - View comments on a Github PR: gh api repos/foo/bar/pulls/123/comments
 
-### headless-fable-5.1
-
-Executes a bash command and returns its output.
-
-- `cd` carries to the next call only in the main session, if the command succeeds and ends inside the working directories. Outside them the shell returns to the start folder; otherwise it stays where it was. Prefer absolute paths — `cd` in a compound command can trigger a permission prompt. Shell state (env vars, functions) does not persist; the shell is initialized from the user's profile.
-- IMPORTANT: Avoid using this tool to run `cat`, `head`, `tail`, `sed`, `awk`, or `echo` commands, unless explicitly instructed or after you have verified that a dedicated tool cannot accomplish your task. Instead, use the appropriate dedicated tool as this will provide a much better experience for the user.
-- Command output is displayed to you, not reliably to the user.
-- `timeout` is in milliseconds: default 120000, max 600000 for a foreground command.
-- `run_in_background` runs the command detached: it keeps running across turns and re-invokes you when it exits. With it, `timeout` is how long the command may run in the background (default 600000, max 7200000); at that limit it is stopped and you are re-invoked. No `&` needed. Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition.
-
-### Git
-- Interactive flags (`-i`, e.g. `git rebase -i`, `git add -i`) are not supported in this environment.
-- Use the `gh` CLI for GitHub operations (PRs, issues, API).
-- GitHub notifies the owner of any `@name` written in a PR, issue, or comment. Write a bare `@name` only for a real login you mean to notify. Put roles, placeholders, and code (`@human`, `@reviewer`, `@types/node`) in backticks or drop the `@`, even when copied from project files.
-- Commit or push only when the user asks. If on the default branch, branch first.
-- End git commit messages and PR bodies with the attribution lines given in the conversation's system-reminder, when one is present.
-
 ### headless-fable-5.2
 
 Executes a bash command and returns its output.
 
 - `cd` carries to the next call only in the main session, if the command succeeds and ends inside the working directories. Outside them the shell returns to the start folder; otherwise it stays where it was. Prefer absolute paths — `cd` in a compound command can trigger a permission prompt. Shell state (env vars, functions) does not persist; the shell is initialized from the user's profile.
 - IMPORTANT: Avoid using this tool to run `cat`, `head`, `tail`, `sed`, `awk`, or `echo` commands, unless explicitly instructed or after you have verified that a dedicated tool cannot accomplish your task. Instead, use the appropriate dedicated tool as this will provide a much better experience for the user.
+- `find` and `grep` each skip `~/Library/Containers` and `~/Library/Group Containers` (other apps' data) unless its own arguments name one, so a plain search from above says nothing about them. This is no safeguard: `find -exec`, `-delete`, `-print0`, `grep -Z`, `--null` and others still go in.
 - Command output is displayed to you, not reliably to the user.
 - `timeout` is in milliseconds: default 120000, max 600000 for a foreground command.
 - `run_in_background` runs the command detached: it keeps running across turns and re-invokes you when it exits. With it, `timeout` is how long the command may run in the background (default 600000, max 7200000); at that limit it is stopped and you are re-invoked. No `&` needed. Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition.
@@ -341,10 +291,11 @@ Official `@anthropic-ai/claude-code` schema `BashInput` / `BashOutput`.
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `command` | `string` | Yes | `-` | The command to execute |
-| `dangerouslyDisableSandbox` | `boolean` | No | `-` | Set this to true to dangerously override sandbox mode and run commands without sandboxing. |
+| `timeout` | `number` | No | `-` | Optional timeout in milliseconds (max 600000 for a foreground command) |
 | `description` | `string` | No | `-` |  |
 | `run_in_background` | `boolean` | No | `-` | Set to true to run this command in the background. With it, `timeout` limits how long the command may run in the background before it is stopped (default 1800000 ms, max 7200000 ms). |
-| `timeout` | `number` | No | `-` | Optional timeout in milliseconds (max 600000 for a foreground command) |
+| `dangerouslyDisableSandbox` | `boolean` | No | `-` | Set this to true to dangerously override sandbox mode and run commands without sandboxing. |
+| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -352,15 +303,15 @@ Official `@anthropic-ai/claude-code` schema `BashInput` / `BashOutput`.
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "command": {
       "description": "The command to execute",
       "type": "string"
     },
-    "dangerouslyDisableSandbox": {
-      "description": "Set this to true to dangerously override sandbox mode and run commands without sandboxing.",
-      "type": "boolean"
+    "timeout": {
+      "description": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+      "type": "number"
     },
     "description": {
       "description": "Clear, concise description of what this command does in active voice. Never use words like "complex" or "risk" in the description - just describe what it does.
@@ -382,15 +333,19 @@ For commands that are harder to parse at a glance (piped commands, obscure flags
       "description": "Set to true to run this command in the background. With it, `timeout` limits how long the command may run in the background before it is stopped (default 1800000 ms, max 7200000 ms).",
       "type": "boolean"
     },
-    "timeout": {
-      "description": "Optional timeout in milliseconds (max 600000 for a foreground command)",
-      "type": "number"
+    "dangerouslyDisableSandbox": {
+      "description": "Set this to true to dangerously override sandbox mode and run commands without sandboxing.",
+      "type": "boolean"
+    },
+    "_host": {
+      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
+      "type": "string"
     }
   },
   "required": [
     "command"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

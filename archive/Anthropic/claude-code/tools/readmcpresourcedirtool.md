@@ -1,9 +1,8 @@
 ---
 tool: ReadMcpResourceDirTool
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -11,7 +10,6 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-haiku-5.5.md
-  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
   - Anthropic/claude-code/claude-code-headless-fable-5.2.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -25,7 +23,6 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -33,7 +30,6 @@ models:
   - fable-5
   - haiku-4.5
   - haiku-5.5
-  - headless-fable-5.1
   - headless-fable-5.2
   - opus-4.6
   - opus-4.7
@@ -49,7 +45,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 List the direct children of a directory resource on an MCP server (`resources/directory/read`).
 
@@ -78,7 +74,7 @@ Official `@anthropic-ai/claude-code` schema `ReadMcpResourceDirInput` / `ReadMcp
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "server": {
       "description": "The MCP server name",
@@ -93,7 +89,7 @@ Official `@anthropic-ai/claude-code` schema `ReadMcpResourceDirInput` / `ReadMcp
     "server",
     "uri"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

@@ -1,19 +1,19 @@
 <!--
-source_module: "/$bunfs/root/chunk-m6d8h7yd.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-efgfjzs1.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "is"
-  - var_1: "b()"
-  - var_2: "Qa"
-  - var_3: "_(\"iterations\")"
+  - var_0: "Vr"
+  - var_1: "_()"
+  - var_2: "cl"
+  - var_3: "E(\"iterations\")"
   - var_4: "r"
-  - var_5: "h(`call ${Qa} again with the same \\`prompt\\` and the same 1200\\u20131800s \\`delaySeconds\\` from the schedule step above "
-  - var_6: "Qa"
-  - var_7: "$a"
-  - var_8: "is"
-  - var_9: "eT"
-  - var_10: "v()"
-  - var_11: "k()"
+  - var_5: "a(`call ${cl} again with the same \\`prompt\\` and the same 1200\\u20131800s \\`delaySeconds\\` from the schedule step above "
+  - var_6: "cl"
+  - var_7: "rl"
+  - var_8: "Vr"
+  - var_9: "Ek"
+  - var_10: "O()"
+  - var_11: "b()"
 -->
 The user wants you to self-pace. Decide what makes the next iteration worth running — a passage of time, or an observable event.
 

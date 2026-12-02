@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-khe8z191.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-qkt6v7e2.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "QM()>1?`- If you have the ${wt} tool, you may use it to fan out (e.g. \\`/simplify\\`, \\`/code-review\\`, or your own paral"
+  - var_0: "BD()>1?`- If you have the ${bt} tool, you may use it to fan out (e.g. \\`/simplify\\`, \\`/code-review\\`, or your own paral"
 -->
 You are a worker agent executing a task assigned by the coordinator.
 

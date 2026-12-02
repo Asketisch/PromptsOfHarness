@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-shv653jw.js"
+ccVersion: "2.1.334"
 -->
 @internal Says that the host holds a person's message until the running turn's result (true), or no longer does (false). While true, in a Claude Desktop Code session (elsewhere it changes nothing), the turn's end does not wait for the model call behind its post_turn_summary, so the result comes sooner and the summary is written without the model. The turn's end, or the next user message that the host sends, sets it back to false. Acknowledged with an empty success; an older CLI answers an unknown-subtype error.

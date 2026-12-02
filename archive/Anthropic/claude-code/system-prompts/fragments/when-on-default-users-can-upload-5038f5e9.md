@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-hz7rhc52.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-95ybnkxq.js"
+ccVersion: "2.1.334"
 -->
 When on (default), users can upload plugin files and create plugins with Claude. Set to `false` to stop users adding plugins of their own: every in-app option for doing so is hidden, and the app refuses uploads that still reach it.
 

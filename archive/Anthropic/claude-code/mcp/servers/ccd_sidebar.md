@@ -13,207 +13,6 @@ Create a custom sidebar group and return its id. The group starts empty; file se
       "type": "string"
     }
   },
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__delete_group`
-
-Delete a custom sidebar group. Its sessions are not touched — they fall back to Ungrouped. In default mode the app asks the user to approve each call; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks. Only call it when the user asked to remove that group.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "group_id": {
-      "description": "Group id from list_groups.",
-      "type": "string"
-    }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__list_groups`
-
-List the user's custom sidebar groups in the Code tab, in sidebar order.
-
-Returns a JSON array of {id, name, session_count, order}. `session_count` counts the local Code sessions filed under the group (a pinned session keeps its group). Use the ids with move_sessions / rename_group / delete_group, or match list_sessions' `group.id`. Fails while no app window has reported groups yet — that is unknown, not empty.
-
-```yaml
-{
-  "type": "object",
-  "properties": {},
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__mark_completed`
-
-Acknowledge a session's "needs input" or "failed" sidebar dot so it reads as completed ("self" for this session), the same as the row menu's "Mark as completed". The dot comes back on its own if the session later needs attention again. Does not archive or stop anything.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "session_id": {
-      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode.",
-      "type": "string"
-    }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__move_sessions`
-
-File one or more sessions under a custom sidebar group, or pass group_id null to move them back to Ungrouped. Accepts up to 100 session ids from list_sessions ("self" for this session). Moving any session but this one asks the user first in default mode. Moving a pinned session into a group unpins it so the move is visible; moving to Ungrouped keeps a pin. If the sidebar is not grouped in a way that shows custom groups, it switches to one that does.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "session_ids": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Session ids from list_sessions ("self" for this session)."
-    },
-    "group_id": {
-      "description": "Destination group id from list_groups, or null for Ungrouped."
-    }
-  },
-  "required": [
-    "session_ids",
-    "group_id"
-  ],
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__rename_group`
-
-Rename a custom sidebar group. In default mode the app asks the user to approve each rename; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "group_id": {
-      "description": "Group id from list_groups.",
-      "type": "string"
-    },
-    "name": {
-      "description": "New display name (1–200 characters).",
-      "type": "string"
-    }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__set_pinned`
-
-Pin or unpin a session in the Code-tab sidebar ("self" for this session). A pinned session is shown under Pinned above every group and is kept out of automatic archiving.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "session_id": {
-      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode.",
-      "type": "string"
-    },
-    "pinned": {
-      "type": "boolean"
-    }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__set_unread`
-
-Mark a session unread (blue dot) or read in the sidebar ("self" for this session). Marking read also clears a dot the user set by hand.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "session_id": {
-      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode.",
-      "type": "string"
-    },
-    "unread": {
-      "type": "boolean"
-    }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__set_view`
-
-Change how the Code-tab sidebar lists sessions — the same settings as its filter menu. Pass only the fields to change:
-- group_by: "date" | "project" | "state" | "custom" | "none" ("project" groups by folder; "state" needs the status filter at "active" and sets it)
-- status: "active" | "archived" | "all"
-- sort_by: "recency" | "alpha" | "created" (recency = last activity, alpha = name, created = date created)
-- last_activity: 0 | 1 | 3 | 7 | 30 days (0 = all; only applied while group_by is "state")
-
-Returns the settings as they stand afterwards.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "group_by": {
-      "type": "string",
-      "enum": [
-        "date",
-        "project",
-        "state",
-        "custom",
-        "none"
-      ]
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "active",
-        "archived",
-        "all"
-      ]
-    },
-    "sort_by": {
-      "type": "string",
-      "enum": [
-        "recency",
-        "alpha",
-        "created"
-      ]
-    },
-    "last_activity": {
-      "type": "number"
-    }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
-}
-```
-
-#### `mcp__ccd_sidebar__create_group`
-
-Create a custom sidebar group and return its id. The group starts empty; file sessions into it with move_sessions. Group names are the user's own labels — use the name they asked for, and prefer moving sessions into an existing group (list_groups) over creating a near-duplicate.
-
-```yaml
-{
-  "type": "object",
-  "properties": {
-    "name": {
-      "description": "Display name (1–200 characters).",
-      "type": "string"
-    }
-  },
   "required": [
     "name"
   ],
@@ -277,6 +76,20 @@ Delete a section you or the user created (kind "manual" in list_sections); its s
   "required": [
     "section_id"
   ],
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```
+
+#### `mcp__ccd_sidebar__list_groups`
+
+List the user's custom sidebar groups in the Code tab, in sidebar order.
+
+Returns a JSON array of {id, name, session_count, order}. `session_count` counts the local Code sessions filed under the group (a pinned session keeps its group). Use the ids with move_sessions / rename_group / delete_group, or match list_sessions' `group.id`. Fails while no app window has reported groups yet — that is unknown, not empty.
+
+```yaml
+{
+  "type": "object",
+  "properties": {},
   "$schema": "http://json-schema.org/draft-07/schema#"
 }
 ```

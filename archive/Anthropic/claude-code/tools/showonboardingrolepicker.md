@@ -1,15 +1,13 @@
 ---
 tool: ShowOnboardingRolePicker
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - package/sdk-tools.d.ts
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
 ---
 
@@ -17,7 +15,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Render a clickable role-picker chip row during Cowork onboarding. Call this when asking the user what kind of work they do so they can pick their role and get a matching plugin installed. The role list is hardcoded in the frontend — call with no args.
 
@@ -39,9 +37,9 @@ Official `@anthropic-ai/claude-code` schema `ShowOnboardingRolePickerInput` / `S
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {},
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

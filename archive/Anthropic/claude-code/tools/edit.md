@@ -1,11 +1,9 @@
 ---
 tool: Edit
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -13,7 +11,6 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-haiku-5.5.md
-  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
   - Anthropic/claude-code/claude-code-headless-fable-5.2.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -27,9 +24,7 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -37,7 +32,6 @@ models:
   - fable-5
   - haiku-4.5
   - haiku-5.5
-  - headless-fable-5.1
   - headless-fable-5.2
   - opus-4.6
   - opus-4.7
@@ -53,7 +47,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Performs exact string replacement in a file.
 
@@ -82,9 +76,10 @@ Official `@anthropic-ai/claude-code` schema `FileEditInput` / `FileEditOutput`.
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `file_path` | `string` | Yes | `-` | The absolute path to the file to modify |
-| `new_string` | `string` | Yes | `-` | The text to replace it with (must be different from old_string) |
 | `old_string` | `string` | Yes | `-` | The text to replace |
+| `new_string` | `string` | Yes | `-` | The text to replace it with (must be different from old_string) |
 | `replace_all` | `boolean` | No | `false` | Replace all occurrences of old_string (default false) |
+| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -92,24 +87,28 @@ Official `@anthropic-ai/claude-code` schema `FileEditInput` / `FileEditOutput`.
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "file_path": {
       "description": "The absolute path to the file to modify",
-      "type": "string"
-    },
-    "new_string": {
-      "description": "The text to replace it with (must be different from old_string)",
       "type": "string"
     },
     "old_string": {
       "description": "The text to replace",
       "type": "string"
     },
+    "new_string": {
+      "description": "The text to replace it with (must be different from old_string)",
+      "type": "string"
+    },
     "replace_all": {
-      "default": false,
       "description": "Replace all occurrences of old_string (default false)",
+      "default": false,
       "type": "boolean"
+    },
+    "_host": {
+      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
+      "type": "string"
     }
   },
   "required": [
@@ -117,7 +116,7 @@ Official `@anthropic-ai/claude-code` schema `FileEditInput` / `FileEditOutput`.
     "old_string",
     "new_string"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

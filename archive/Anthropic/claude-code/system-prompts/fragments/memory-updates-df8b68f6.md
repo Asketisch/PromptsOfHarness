@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-nmxv13n0.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-1xqhdd5m.js"
+ccVersion: "2.1.334"
 -->
 <memory_updates>
 The memory files below changed since your reads in earlier turns; those earlier-turn reads are outdated. The state as of this turn's start is shown below — any memory_read or memory_write you make this turn supersedes it.

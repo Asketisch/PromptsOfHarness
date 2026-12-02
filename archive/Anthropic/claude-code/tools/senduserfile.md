@@ -1,19 +1,15 @@
 ---
 tool: SendUserFile
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
 ---
@@ -22,7 +18,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Send files to the user. Use this for any file the user would want to see — a generated diagram, a report, a screenshot, a built artifact — and you want it surfaced, not just mentioned. Send deliverables as they are produced, not batched at the end of the task: a complete draft or a meaningfully updated version of the thing the user asked for is worth sending mid-task, so they can follow progress and redirect early. Do NOT send routine working files — scratch files, debug output, partial fragments, or every incremental save of something you're still actively editing; each call renders a file card in the conversation, and a stream of cards for one file is noise. Re-send a file only when it has meaningfully changed since the last send. Paths can be absolute or relative to the current working directory.
 
@@ -54,10 +50,10 @@ Example: SendUserFile({ files: ["report.md"], caption: "Here's the report.", sta
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `caption` | `string` | No | `-` | Optional short caption for the file(s). |
-| `display` | `string (`render`, `attach`)` | No | `-` | How the client should present the file. 'render' opens it inline in the side panel (for HTML, SVG, Mermaid, images, PDFs — anything the user wants to look at now). 'attach' shows a download card only, no inline preview (for deliverables the user will save and open elsewhere). Omit to let the client decide by file type — today that means renderable types render and everything else attaches, same as before this parameter existed. |
 | `files` | `array` | Yes | `-` | File paths (absolute or relative to cwd) to send to the user. Always pass an array, even for a single file. |
+| `caption` | `string` | No | `-` | Optional short caption for the file(s). |
 | `status` | `string (`normal`, `proactive`)` | Yes | `-` | Use 'proactive' when you're surfacing a file the user hasn't asked for and needs to see now — a generated artifact, a completed report. Use 'normal' when replying to something the user just said. |
+| `display` | `string (`render`, `attach`)` | No | `-` | How the client should present the file. 'render' opens it inline in the side panel (for HTML, SVG, Mermaid, images, PDFs — anything the user wants to look at now). 'attach' shows a download card only, no inline preview (for deliverables the user will save and open elsewhere). Omit to let the client decide by file type — today that means renderable types render and everything else attaches, same as before this parameter existed. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -65,42 +61,42 @@ Example: SendUserFile({ files: ["report.md"], caption: "Here's the report.", sta
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
+    "files": {
+      "description": "File paths (absolute or relative to cwd) to send to the user. Always pass an array, even for a single file.",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "caption": {
       "description": "Optional short caption for the file(s).",
       "type": "string"
     },
-    "display": {
-      "description": "How the client should present the file. 'render' opens it inline in the side panel (for HTML, SVG, Mermaid, images, PDFs — anything the user wants to look at now). 'attach' shows a download card only, no inline preview (for deliverables the user will save and open elsewhere). Omit to let the client decide by file type — today that means renderable types render and everything else attaches, same as before this parameter existed.",
-      "enum": [
-        "render",
-        "attach"
-      ],
-      "type": "string"
-    },
-    "files": {
-      "description": "File paths (absolute or relative to cwd) to send to the user. Always pass an array, even for a single file.",
-      "items": {
-        "type": "string"
-      },
-      "minItems": 1,
-      "type": "array"
-    },
     "status": {
       "description": "Use 'proactive' when you're surfacing a file the user hasn't asked for and needs to see now — a generated artifact, a completed report. Use 'normal' when replying to something the user just said.",
+      "type": "string",
       "enum": [
         "normal",
         "proactive"
-      ],
-      "type": "string"
+      ]
+    },
+    "display": {
+      "description": "How the client should present the file. 'render' opens it inline in the side panel (for HTML, SVG, Mermaid, images, PDFs — anything the user wants to look at now). 'attach' shows a download card only, no inline preview (for deliverables the user will save and open elsewhere). Omit to let the client decide by file type — today that means renderable types render and everything else attaches, same as before this parameter existed.",
+      "type": "string",
+      "enum": [
+        "render",
+        "attach"
+      ]
     }
   },
   "required": [
     "files",
     "status"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

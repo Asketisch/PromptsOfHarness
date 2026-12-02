@@ -1,11 +1,9 @@
 ---
 tool: WebSearch
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -13,7 +11,6 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-haiku-5.5.md
-  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
   - Anthropic/claude-code/claude-code-headless-fable-5.2.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -27,9 +24,7 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -37,7 +32,6 @@ models:
   - fable-5
   - haiku-4.5
   - haiku-5.5
-  - headless-fable-5.1
   - headless-fable-5.2
   - opus-4.6
   - opus-4.7
@@ -53,19 +47,11 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Search the web. Returns result blocks with titles and URLs. US-only.
 
 - The current month is (provided in the conversation below) — use this when searching for recent information.
-- `allowed_domains` / `blocked_domains` filter results.
-- After answering from results, end with a "Sources:" list of the URLs you used as markdown links.
-
-### desktop-fable-5.1
-
-Search the web. Returns result blocks with titles and URLs. US-only.
-
-- The current month is September 2026 — use this when searching for recent information.
 - `allowed_domains` / `blocked_domains` filter results.
 - After answering from results, end with a "Sources:" list of the URLs you used as markdown links.
 
@@ -113,9 +99,10 @@ Official `@anthropic-ai/claude-code` schema `WebSearchInput` / `WebSearchOutput`
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| `query` | `string` | Yes | `-` | The search query to use |
 | `allowed_domains` | `array` | No | `-` | Only include search results from these domains |
 | `blocked_domains` | `array` | No | `-` | Never include search results from these domains |
-| `query` | `string` | Yes | `-` | The search query to use |
+| `mode` | `string (`standard`, `extended`)` | Yes | `-` | "standard": the normal web search: quick and cheap; right for straightforward lookups (reference facts, official pages, documentation, well-known people, places and topics) and simple follow-up lookups. "extended": a thorough, fresh search at several times the cost and latency. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -123,32 +110,41 @@ Official `@anthropic-ai/claude-code` schema `WebSearchInput` / `WebSearchOutput`
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
+    "query": {
+      "description": "The search query to use",
+      "type": "string",
+      "minLength": 2
+    },
     "allowed_domains": {
       "description": "Only include search results from these domains",
+      "type": "array",
       "items": {
         "type": "string"
-      },
-      "type": "array"
+      }
     },
     "blocked_domains": {
       "description": "Never include search results from these domains",
+      "type": "array",
       "items": {
         "type": "string"
-      },
-      "type": "array"
+      }
     },
-    "query": {
-      "description": "The search query to use",
-      "minLength": 2,
-      "type": "string"
+    "mode": {
+      "description": ""standard": the normal web search: quick and cheap; right for straightforward lookups (reference facts, official pages, documentation, well-known people, places and topics) and simple follow-up lookups. "extended": a thorough, fresh search at several times the cost and latency.",
+      "type": "string",
+      "enum": [
+        "standard",
+        "extended"
+      ]
     }
   },
   "required": [
-    "query"
+    "query",
+    "mode"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

@@ -1,14 +1,10 @@
 ---
 tool: FetchInboxMessage
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-desktop-fable-5.1.md
-evidence_paths:
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
+source_path: Anthropic/claude-code/claude-code-desktop-fable-5.2.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
-  - desktop-fable-5.1
   - desktop-fable-5.2
 ---
 

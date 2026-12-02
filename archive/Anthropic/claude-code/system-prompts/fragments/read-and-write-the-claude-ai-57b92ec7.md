@@ -1,12 +1,12 @@
 <!--
-source_module: "/$bunfs/root/chunk-h3xamas4.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-p0vszefv.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "xe"
-  - var_1: "s?` When a document-kind upload's text does not carry what matters (layout, figures, scanned pages), pass \\`original: tr"
+  - var_0: "Ce"
+  - var_1: "r?` When a document-kind upload's text does not carry what matters (layout, figures, scanned pages), pass \\`original: tr"
   - var_2: "{here:\"Pass `path` plus exactly one of `content` (inline text) or `local_path` (a file inside the working directory; the"
-  - var_3: "r?` To change part of an existing text doc, pass \\`edits\\` instead: one block for each passage that changes, in this for"
-  - var_4: "a?\" Other people and other sessions write to the same docs. Every `project_write` of a text doc, and every `project_read"
+  - var_3: "n?` To change part of an existing text doc, pass \\`edits\\` instead: one block for each passage that changes, in this for"
+  - var_4: "s?\" Other people and other sessions write to the same docs. Every `project_write` of a text doc, and every `project_read"
   - var_5: "e?`- \\`project_memory_list\\` \\u2014 list the project's memory files (what Claude has remembered for this project across "
 -->
 Read and write the claude.ai Project attached to this session. A Project is a shared knowledge container on claude.ai — its docs persist across sessions and surfaces (chat, Cowork, Claude Code), so anything you write here is visible to the user and their team in claude.ai.

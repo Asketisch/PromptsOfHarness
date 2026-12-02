@@ -1,11 +1,9 @@
 ---
 tool: TaskStop
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -13,7 +11,6 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-haiku-5.5.md
-  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
   - Anthropic/claude-code/claude-code-headless-fable-5.2.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -27,9 +24,7 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -37,7 +32,6 @@ models:
   - fable-5
   - haiku-4.5
   - haiku-5.5
-  - headless-fable-5.1
   - headless-fable-5.2
   - opus-4.6
   - opus-4.7
@@ -53,20 +47,20 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
-
-- Stops a running background task by its ID
-- Takes a task_id parameter identifying the task to stop
-- To stop an agent-team teammate, pass its agent ID ("name@team") or bare teammate name as task_id
-- To stop a background agent spawned with a name, pass that name as task_id
-- Returns a success or failure status
-- Use this tool when you need to terminate a long-running task
-
 ### cloud-fable-5.2
 
 - Stops a running background task by its ID
 - Takes a task_id parameter identifying the task to stop
 - To stop an agent-team teammate, pass its agent ID or bare teammate name as task_id
+- To stop a background agent spawned with a name, pass that name as task_id
+- Returns a success or failure status
+- Use this tool when you need to terminate a long-running task
+
+### desktop-fable-5
+
+- Stops a running background task by its ID
+- Takes a task_id parameter identifying the task to stop
+- To stop an agent-team teammate, pass its agent ID ("name@team") or bare teammate name as task_id
 - To stop a background agent spawned with a name, pass that name as task_id
 - Returns a success or failure status
 - Use this tool when you need to terminate a long-running task
@@ -79,8 +73,9 @@ Official `@anthropic-ai/claude-code` schema `TaskStopInput` / `TaskStopOutput`.
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `shell_id` | `string` | No | `-` | Deprecated: use task_id instead |
 | `task_id` | `string` | No | `-` | The ID of the background task to stop. Agent-team teammates and named background agents are also accepted by agent ID or name. |
+| `shell_id` | `string` | No | `-` | Deprecated: use task_id instead |
+| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -88,18 +83,22 @@ Official `@anthropic-ai/claude-code` schema `TaskStopInput` / `TaskStopOutput`.
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
+    "task_id": {
+      "description": "The ID of the background task to stop. Agent-team teammates and named background agents are also accepted by agent ID or name.",
+      "type": "string"
+    },
     "shell_id": {
       "description": "Deprecated: use task_id instead",
       "type": "string"
     },
-    "task_id": {
-      "description": "The ID of the background task to stop. Agent-team teammates and named background agents are also accepted by agent ID or name.",
+    "_host": {
+      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
       "type": "string"
     }
   },
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

@@ -1,19 +1,19 @@
 <!--
-source_module: "/$bunfs/root/chunk-8jjnvs3z.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-7620cvjc.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "e?`## Durability\n\nBy default (durable: false) the job lives only in this Claude session \\u2014 nothing is written to dis"
-  - var_1: "wf"
-  - var_2: "is"
-  - var_3: "is"
+  - var_1: "df"
+  - var_2: "Vr"
+  - var_3: "Vr"
   - var_4: "e?\"Durable jobs that were saved to .claude/scheduled_tasks.json survive session restarts \\u2014 on the next launch signe"
   - var_5: "Math.round(o*100)"
   - var_6: "n/60000"
   - var_7: "r/1000"
-  - var_8: "XFe"
-  - var_9: "Z_t"
-  - var_10: "Z_t"
-  - var_11: "JA"
+  - var_8: "aSe"
+  - var_9: "Wbt"
+  - var_10: "Wbt"
+  - var_11: "TC"
 -->
 Schedule a prompt to be enqueued at a future time. Use for both recurring schedules and one-shot reminders.
 

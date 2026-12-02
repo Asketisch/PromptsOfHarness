@@ -1,17 +1,17 @@
 <!--
-source_module: "/$bunfs/root/chunk-v07rc41s.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-va8t11e1.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "r?\"\":`\n## Debug Logging Just Enabled\n\nDebug logging was OFF for this session until now. Nothing prior to this /debug inv"
   - var_1: "h"
-  - var_2: "w"
-  - var_3: "v"
+  - var_2: "y"
+  - var_3: "w"
   - var_4: "e||\"The user did not describe a specific issue. Read the debug log and summarize any errors, warnings, or notable issues"
   - var_5: "En(\"userSettings\")"
   - var_6: "En(\"projectSettings\")"
   - var_7: "En(\"localSettings\")"
   - var_8: "Ie"
-  - var_9: "rqi"
+  - var_9: "vXi"
 -->
 # Debug Skill
 

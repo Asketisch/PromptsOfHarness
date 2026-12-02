@@ -1,11 +1,9 @@
 ---
 tool: Read
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -13,7 +11,6 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-haiku-5.5.md
-  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
   - Anthropic/claude-code/claude-code-headless-fable-5.2.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -27,9 +24,7 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -37,7 +32,6 @@ models:
   - fable-5
   - haiku-4.5
   - haiku-5.5
-  - headless-fable-5.1
   - headless-fable-5.2
   - opus-4.6
   - opus-4.7
@@ -53,7 +47,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Reads a file from the local filesystem.
 
@@ -92,9 +86,11 @@ Official `@anthropic-ai/claude-code` schema `FileReadInput` / `FileReadOutput`.
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `file_path` | `string` | Yes | `-` | The absolute path to the file to read |
-| `limit` | `integer` | No | `-` | The number of lines to read. Only provide if the file is too large to read at once. |
 | `offset` | `integer` | No | `-` | The line number to start reading from. Only provide if the file is too large to read at once |
+| `limit` | `integer` | No | `-` | The number of lines to read. Only provide if the file is too large to read at once. |
 | `pages` | `string` | No | `-` | Page range for PDF files (e.g., "1-5", "3", "10-20"). Only applicable to PDF files. Maximum 20 pages per request. |
+| `allow_large` | `boolean` | No | `-` | Set to true to read a text file, or a line range of one, that is over the usual size limits, up to what still fits in your context. Only use this when you genuinely need all of it or the user asked for the whole file; otherwise read it in parts with offset and limit, or search it. |
+| `_host` | `string` | No | `-` | Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -102,33 +98,41 @@ Official `@anthropic-ai/claude-code` schema `FileReadInput` / `FileReadOutput`.
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "file_path": {
       "description": "The absolute path to the file to read",
       "type": "string"
     },
-    "limit": {
-      "description": "The number of lines to read. Only provide if the file is too large to read at once.",
-      "exclusiveMinimum": 0,
-      "maximum": 9007199254740991,
-      "type": "integer"
-    },
     "offset": {
       "description": "The line number to start reading from. Only provide if the file is too large to read at once",
-      "maximum": 9007199254740991,
+      "type": "integer",
       "minimum": 0,
-      "type": "integer"
+      "maximum": 9007199254740991
+    },
+    "limit": {
+      "description": "The number of lines to read. Only provide if the file is too large to read at once.",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
     },
     "pages": {
       "description": "Page range for PDF files (e.g., "1-5", "3", "10-20"). Only applicable to PDF files. Maximum 20 pages per request.",
+      "type": "string"
+    },
+    "allow_large": {
+      "description": "Set to true to read a text file, or a line range of one, that is over the usual size limits, up to what still fits in your context. Only use this when you genuinely need all of it or the user asked for the whole file; otherwise read it in parts with offset and limit, or search it.",
+      "type": "boolean"
+    },
+    "_host": {
+      "description": "Optional. Name of an attached machine to run this tool call on; omit it to run in this session's own environment (the default). Use only a name this session listed as attached; the result says where it ran. Choose per call by which machine the command or file path concerns; the attached-machines note says what lives where and which are reachable now.",
       "type": "string"
     }
   },
   "required": [
     "file_path"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

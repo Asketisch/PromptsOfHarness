@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-shv653jw.js"
+ccVersion: "2.1.334"
 -->
 @internal With decision_reason_type 'hook': where the hook that asked comes from: 'plugin:<name>', 'plugin', 'skill:<name>', 'skill', or 'settings' for any other hook, such as one the SDK host registered. This CLI sends and passes on no other shape. It is absent when the CLI does not know it, or when the name is not 1 to 64 ASCII letters, digits, '.', '_' and '-' that start with a letter or digit. When several hooks ask on one call it is absent, or names the one whose reason decision_reason carries. The name is chosen by the plugin's or skill's author: joined words can spell a message, and it can look like a domain. Set it apart as a name, in quotation marks or in brackets as the terminal's label does. Show it in plain text, not through Markdown or an autolinker, and never as your own words. Untrusted, for display only: check and escape it, never put it in a URL, and never answer or hide a prompt because of it.

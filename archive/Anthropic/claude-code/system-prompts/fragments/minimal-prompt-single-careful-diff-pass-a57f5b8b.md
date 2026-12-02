@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-v07rc41s.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-va8t11e1.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "W(e)"
   - var_1: "e===\"all\"?\"every finding\":`at most ${e} ${P(e,\"finding\")}`"
-  - var_2: "OR"
+  - var_2: "tx"
 -->
 `minimal prompt → single careful diff pass → ${var_0}`
 

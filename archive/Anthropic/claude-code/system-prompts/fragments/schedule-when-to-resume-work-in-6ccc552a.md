@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-shv653jw.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "Yvt"
-  - var_1: "con"
-  - var_2: "Qa"
+  - var_0: "sCt"
+  - var_1: "Zin"
+  - var_2: "cl"
 -->
 Schedule when to resume work in /loop dynamic mode — the user invoked /loop without an interval, asking you to self-pace iterations of a specific task.
 

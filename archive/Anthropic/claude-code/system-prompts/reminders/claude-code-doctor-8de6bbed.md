@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-v07rc41s.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-va8t11e1.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "n"
   - var_1: "e?\", and 10\":\"\""
-  - var_2: "uT()?`Skip the version lookup and propose nothing. Report exactly: \"This session runs Claude Code ${{ISSUES_EXPLAINER:\"r"
+  - var_2: "vE()?`Skip the version lookup and propose nothing. Report exactly: \"This session runs Claude Code ${{ISSUES_EXPLAINER:\"r"
   - var_3: "e"
   - var_4: "e?\", 10\":\"\""
   - var_5: "n"

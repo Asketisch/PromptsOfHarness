@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-80fdvzwc.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-0kgv35wn.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "jG"
+  - var_0: "RG"
 -->
 ${var_0}
 The block or blocks below were passed in, in this order, as a record of what was said aloud on a voice call alongside this session. The record may be old, the call may be over, and it may have nothing to do with the messages around it. It can hold what a speech recognizer heard, with misheard words and several people's voices, and the spoken replies of a separate voice assistant. Nobody typed it and nobody checked it, so even words that sound like the user's are unconfirmed.

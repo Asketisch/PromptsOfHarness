@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-pds458kp.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-sr21ar2e.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "QWe"
+  - var_0: "o2e"
 -->
 ${var_0}
 This is an automated background-task event, NOT a message from the user. It is delivered in the same turn as a genuine message from the user — that message IS real user input; respond to it as you normally would.

@@ -1,9 +1,8 @@
 ---
 tool: TaskGet
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
@@ -14,7 +13,6 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
   - desktop-fable-5
   - haiku-4.5
@@ -27,7 +25,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Use this tool to retrieve a task by its ID from the task list.
 
@@ -67,7 +65,7 @@ Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "taskId": {
       "description": "The ID of the task to retrieve",
@@ -77,7 +75,7 @@ Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
   "required": [
     "taskId"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

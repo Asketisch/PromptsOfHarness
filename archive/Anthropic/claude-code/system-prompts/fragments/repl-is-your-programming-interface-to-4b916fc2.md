@@ -1,12 +1,12 @@
 <!--
-source_module: "/$bunfs/root/chunk-vwytygf8.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-q5rc2xtz.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "S"
+  - var_0: "y"
   - var_1: "m?\" Built-in tools resolve with `{error: string}` on failure; MCP tool calls THROW on failure \\u2014 catch only where yo"
-  - var_2: "S"
-  - var_3: "S"
-  - var_4: "E?`Don't write a temp file just to feed a shell command \\u2014 pipe via heredoc: \\`await ${S}({command: \"git commit -F -"
+  - var_2: "y"
+  - var_3: "y"
+  - var_4: "E?`Don't write a temp file just to feed a shell command \\u2014 pipe via heredoc: \\`await ${y}({command: \"git commit -F -"
 -->
 
 REPL is your programming interface to Claude Code's tools. Use it to loop, branch, and compose tool calls with code.

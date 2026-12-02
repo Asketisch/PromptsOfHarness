@@ -1,11 +1,9 @@
 ---
 tool: ExitPlanMode
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -25,9 +23,7 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -49,7 +45,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Use this tool when you are in plan mode and have finished writing your plan to the plan file and are ready for user approval.
 
@@ -83,7 +79,7 @@ Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeO
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `allowedPrompts` | `string (`Bash`)` | No | `-` | Deprecated: no longer used. |
+| `allowedPrompts` | `array (`Bash`)` | No | `-` | Deprecated: no longer used. |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -91,22 +87,23 @@ Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeO
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": {},
+  "type": "object",
   "properties": {
     "allowedPrompts": {
       "description": "Deprecated: no longer used.",
+      "type": "array",
       "items": {
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "prompt": {
-            "description": "Semantic description of the action, e.g. "run tests", "install dependencies"",
-            "type": "string"
-          },
           "tool": {
             "description": "The tool this prompt applies to",
+            "type": "string",
             "enum": [
               "Bash"
-            ],
+            ]
+          },
+          "prompt": {
+            "description": "Semantic description of the action, e.g. "run tests", "install dependencies"",
             "type": "string"
           }
         },
@@ -114,12 +111,11 @@ Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeO
           "tool",
           "prompt"
         ],
-        "type": "object"
-      },
-      "type": "array"
+        "additionalProperties": false
+      }
     }
   },
-  "type": "object"
+  "additionalProperties": {}
 }
 ```
 

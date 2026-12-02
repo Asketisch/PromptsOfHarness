@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-nyc5fwzc.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-eycvw9wj.js"
+ccVersion: "2.1.334"
 -->
 Render a clickable role-picker chip row during Cowork onboarding. Call this when asking the user what kind of work they do so they can pick their role and get a matching plugin installed. The role list is hardcoded in the frontend — call with no args.
 

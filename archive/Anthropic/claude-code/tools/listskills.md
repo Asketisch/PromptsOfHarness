@@ -1,18 +1,14 @@
 ---
 tool: ListSkills
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
 ---
 
@@ -34,20 +30,20 @@ List the user's enabled claude.ai skills. Call this when the user asks what skil
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "keywords": {
       "description": "Optional filter; omit to list everything.",
-      "items": {
-        "maxLength": 64,
-        "minLength": 1,
-        "type": "string"
-      },
       "maxItems": 8,
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
     }
   },
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

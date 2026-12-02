@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-shv653jw.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "Y4"
-  - var_1: "wf"
-  - var_2: "Qa"
+  - var_0: "j6"
+  - var_1: "df"
+  - var_2: "cl"
 -->
 Read the notifications queued for this session — GitHub activity on subscribed PRs, scheduled triggers (including check-ins you scheduled yourself), and messages from other Claude sessions — and mark them delivered.
 

@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-nyc5fwzc.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-eycvw9wj.js"
+ccVersion: "2.1.334"
 -->
 Enable Claude in Chrome, the Claude extension in the Chrome browser on the user's own computer, for this conversation. If you already have tools whose names contain claude-in-chrome__ or Claude_in_Chrome__, use those directly instead of calling this. Otherwise call it once, before any other Claude in Chrome tool, when the user asks you to do something in their browser or on a website that needs their own sign-in, or explicitly asks for Claude in Chrome. Do not call it for questions you can answer from the conversation or with web search, or merely because a request mentions a website.

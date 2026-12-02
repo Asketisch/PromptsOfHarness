@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-9zcckg9a.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-c8a4sqye.js"
+ccVersion: "2.1.334"
 -->
  Pin every write to a document you have read: pass the `version` you last saw — every document you read shows it, and so does the result of every set, update and str_replace — as `if_version` on "set", "update", "str_replace" and "delete", and in each "batch" entry. There is then no need to re-read first to check for changes: if someone has edited the document since, a pinned write fails, writes nothing and names the current version (for a batch, the entry), and you re-read and redo that write rather than overwrite their change. A write to a document that already exists is refused without it; omit it only when creating a document.

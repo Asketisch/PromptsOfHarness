@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-shv653jw.js"
+ccVersion: "2.1.334"
 -->
 An opaque value that stands for the directory this diff's paths are relative to. To open one of those paths, send it back unchanged as the `rootId` of read_file's diff_root anchor, and keep it with any file view opened that way, so that reloading the view sends the same value. It reveals no path. A directory keeps its value across restarts of Claude Code, and has the same value in every session that uses the same Claude Code configuration file, for as long as that file is kept (in a cloud session on an Anthropic-hosted container, while that container keeps its home folder); so the value does not tell one session from another. A Claude Code from 2.1.327 that does not yet keep the value gives a directory a new one after every restart, and then refuses the earlier ones with stale_root_id. A Claude Code version that predates it sends none and checks none: it reads a diff_root path against the directory it finds at the time of the read, or refuses it where its diff follows the shell's cwd between several repositories.

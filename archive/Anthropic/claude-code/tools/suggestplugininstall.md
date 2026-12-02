@@ -1,32 +1,20 @@
 ---
 tool: SuggestPluginInstall
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
 ---
 
 # `SuggestPluginInstall`
 
 ## 1. Description（模型可见描述）
-
-### cloud-fable-5.1
-
-Render an inline plugin install card. Call this after SearchPlugins returns relevant results — source pluginId, pluginName, description, and skills from those results. The card handles all UI; do not describe the plugins in text.
-
-Do NOT call this if the suggestion is not relevant, you are unsure it would help, or you already rendered one this conversation and the user did not engage.
-
-### cloud-fable-5.2
 
 Render an inline card of plugins the user can add to claude.ai, taken from SearchPlugins results. The card handles all install UI; do not describe the plugins in text.
 
@@ -50,52 +38,55 @@ Do NOT call this for one-off questions you can answer directly, when you are uns
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "contextLabel": {
       "description": "Short header tying the suggestion to the user request.",
-      "maxLength": 128,
-      "type": "string"
+      "type": "string",
+      "maxLength": 128
     },
     "plugins": {
       "description": "Plugins sourced from SearchPlugins results.",
+      "minItems": 1,
+      "maxItems": 16,
+      "type": "array",
       "items": {
-        "additionalProperties": false,
+        "type": "object",
         "properties": {
-          "description": {
-            "maxLength": 1024,
-            "type": "string"
-          },
           "pluginId": {
-            "maxLength": 256,
+            "type": "string",
             "minLength": 1,
-            "type": "string"
+            "maxLength": 256
           },
           "pluginName": {
-            "maxLength": 256,
+            "type": "string",
             "minLength": 1,
-            "type": "string"
+            "maxLength": 256
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1024
           },
           "skills": {
+            "maxItems": 32,
+            "type": "array",
             "items": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
-                "description": {
-                  "maxLength": 1024,
-                  "type": "string"
-                },
                 "name": {
-                  "maxLength": 256,
-                  "type": "string"
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 1024
                 }
               },
               "required": [
                 "name"
               ],
-              "type": "object"
-            },
-            "maxItems": 32,
-            "type": "array"
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -103,26 +94,23 @@ Do NOT call this for one-off questions you can answer directly, when you are uns
           "pluginName",
           "description"
         ],
-        "type": "object"
-      },
-      "maxItems": 16,
-      "minItems": 1,
-      "type": "array"
+        "additionalProperties": false
+      }
     },
     "trigger": {
       "description": "How this suggestion started: 'user_asked' or 'proactive'.",
+      "type": "string",
       "enum": [
         "user_asked",
         "proactive"
-      ],
-      "type": "string"
+      ]
     }
   },
   "required": [
     "contextLabel",
     "plugins"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

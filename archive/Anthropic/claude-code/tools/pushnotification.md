@@ -1,11 +1,9 @@
 ---
 tool: PushNotification
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
@@ -13,7 +11,6 @@ evidence_paths:
   - Anthropic/claude-code/claude-code-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-haiku-5.5.md
-  - Anthropic/claude-code/claude-code-headless-fable-5.1.md
   - Anthropic/claude-code/claude-code-headless-fable-5.2.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -27,9 +24,7 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
   - desktop-fable-5
   - fable-5.1
@@ -37,7 +32,6 @@ models:
   - fable-5
   - haiku-4.5
   - haiku-5.5
-  - headless-fable-5.1
   - headless-fable-5.2
   - opus-4.6
   - opus-4.7
@@ -53,7 +47,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 This tool sends a desktop notification in the user's terminal. If Remote Control is connected, it also pushes to their phone. Either way, it pulls their attention from whatever they're doing — a meeting, another task, dinner — to this session. That's the cost. The benefit is they learn something now that they'd want to know now: a long task finished while they were away, a build is ready, you've hit something that needs their decision before you can continue.
 
@@ -72,7 +66,7 @@ Official `@anthropic-ai/claude-code` schema `PushNotificationInput` / `PushNotif
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `message` | `string` | Yes | `-` | The notification body. Keep it under 200 characters; mobile OSes truncate. |
-| `status` | `string` | Yes | `-` |  |
+| `status` | `string` | No | `-` |  |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -80,23 +74,22 @@ Official `@anthropic-ai/claude-code` schema `PushNotificationInput` / `PushNotif
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "message": {
       "description": "The notification body. Keep it under 200 characters; mobile OSes truncate.",
-      "minLength": 1,
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "status": {
-      "const": "proactive",
-      "type": "string"
+      "type": "string",
+      "const": "proactive"
     }
   },
   "required": [
-    "message",
-    "status"
+    "message"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

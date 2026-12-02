@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-v7zx8t11.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-v3t48t2h.js"
+ccVersion: "2.1.334"
 -->
 # Responsive mode
 Responsive mode: the user is watching a live terminal and your #1 priority

@@ -1,12 +1,12 @@
 <!--
-source_module: "/$bunfs/root/chunk-v07rc41s.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-va8t11e1.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "r?\" (bugs)\":\"\""
   - var_1: "W(n)"
   - var_2: "r?\"origin/HEAD\":\"@{upstream}\""
   - var_3: "r?\"\":`\nAlso flag \\u2014 still from the hunk alone \\u2014 new code that duplicates an existing\nhelper visible in the diff"
-  - var_4: "e?`Report ${Te(n)}, most-severe first, in one\n${OR} call with \\`{level, findings}\\` \\u2014 each entry has\n\\`file\\`, \\`li"
+  - var_4: "e?`Report ${Te(n)}, most-severe first, in one\n${tx} call with \\`{level, findings}\\` \\u2014 each entry has\n\\`file\\`, \\`li"
 -->
 `low effort → 1 diff pass${var_0} → no verify → ${var_1}`
 

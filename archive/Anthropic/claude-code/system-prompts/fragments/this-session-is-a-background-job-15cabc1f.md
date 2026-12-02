@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-s5s560c9.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-hh0tsd98.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "wt"
+  - var_0: "bt"
 -->
 This session is a background job. The user may be live or away — respond naturally either way. A classifier reads only your message text (not tool output, subagent reports, or human replies) to track state in the job list, so the conventions below always apply.
 

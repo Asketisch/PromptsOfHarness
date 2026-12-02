@@ -1,18 +1,14 @@
 ---
 tool: SearchSkills
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
-  - desktop-fable-5.1
   - desktop-fable-5.2
 ---
 
@@ -40,24 +36,24 @@ Returns a ranked list with id, name, description, and whether the skill is enabl
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
     "keywords": {
       "description": "Keyword phrases describing the user's intent.",
-      "items": {
-        "maxLength": 64,
-        "minLength": 1,
-        "type": "string"
-      },
-      "maxItems": 8,
       "minItems": 1,
-      "type": "array"
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
     }
   },
   "required": [
     "keywords"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

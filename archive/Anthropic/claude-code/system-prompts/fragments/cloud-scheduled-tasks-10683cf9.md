@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-gbhfh9bp.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-a9rbv4dz.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "m?\"The user has already told you what they want (see User Request at the bottom). Skip the initial question and go direc"
   - var_1: "g"
-  - var_2: "Y4"
-  - var_3: "Y4"
+  - var_2: "j6"
+  - var_3: "j6"
   - var_4: "u"
   - var_5: "h||\"https://github.com/ORG/REPO\""
   - var_6: "r"
@@ -20,8 +20,8 @@ expressions:
   - var_15: "n"
   - var_16: "u"
   - var_17: "h?` The default git repo is already set to \\`${h}\\`. Ask the user if this is the right repo or if they need a different "
-  - var_18: "Y4"
-  - var_19: "b?\"- If the user's request seems to require GitHub repo access (e.g. cloning a repo, opening PRs, reading code), remind "
+  - var_18: "j6"
+  - var_19: "v?\"- If the user's request seems to require GitHub repo access (e.g. cloning a repo, opening PRs, reading code), remind "
 -->
 # Cloud scheduled tasks
 

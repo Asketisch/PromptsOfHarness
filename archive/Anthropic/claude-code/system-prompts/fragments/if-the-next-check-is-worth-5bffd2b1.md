@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-m6d8h7yd.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-efgfjzs1.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "Qa"
-  - var_1: "is"
-  - var_2: "u"
+  - var_0: "cl"
+  - var_1: "Vr"
+  - var_2: "p"
 -->
 If the next check is worth running, call ${var_0} with:
    - `delaySeconds`: with a ${var_1} armed this is the fallback heartbeat (lean 1200–1800s). Without one, pick based on what you observed this turn — quiet branch? wait longer. Lots in flight? wait shorter. Read the tool's own description for cache-aware delay guidance.

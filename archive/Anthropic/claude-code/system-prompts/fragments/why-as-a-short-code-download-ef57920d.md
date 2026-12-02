@@ -1,0 +1,5 @@
+<!--
+source_module: "/$bunfs/root/chunk-shv653jw.js"
+ccVersion: "2.1.334"
+-->
+Why, as a short code. 'download': it could not be downloaded. 'too_large': the file is over the size a session accepts, so sending it again cannot help. 'not_found': the files route answered 404 or 410, or said that the person asked for the file's deletion: the file is most likely deleted, or is not this session's to read, so sending it again rarely helps. 'write': it was downloaded and could not be saved. 'no_space': as 'write', and a save of the message's files found the disk full, so sending it again helps only once there is room. 'no_container': it was downloaded, and the session has no tool container to save it in and no file tools to open it with, so sending it again rarely helps. 'no_token': the session had no credential to download with. 'not_finished': the step that fetches a message's files was cut short or threw, so all its files are listed, though some may have been saved. 'count_cap': the message named more files than a session fetches, and this one was over the limit. More codes may be added; read an unknown one as 'did not arrive'.

@@ -1,14 +1,14 @@
 <!--
-source_module: "/$bunfs/root/chunk-v07rc41s.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-va8t11e1.js"
+ccVersion: "2.1.334"
 expressions:
   - var_0: "W(n)"
   - var_1: "we"
   - var_2: "Me"
-  - var_3: "Uo"
+  - var_3: "Bo"
   - var_4: "Ee"
   - var_5: "Ae(\"the output's\")"
-  - var_6: "Fo"
+  - var_6: "Go"
   - var_7: "$e(e,15)(n,xe)"
 -->
 `xhigh effort → 6 inline angles (bugs + conventions) → dedup (no verify) → sweep → ${var_0}`

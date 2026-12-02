@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-km97xqf9.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-27z5gaza.js"
+ccVersion: "2.1.334"
 -->
 Inbound cross-session peer messages (SendMessage from your other sessions): 'accept' delivers them, 'hold' parks them for your review without letting Claude act, 'refuse' opts this session out. An explicit value always wins. Unset (mode parity): a message auto-delivers only when the sending session's permission-mode class matches yours (bypass↔bypass or prompting↔prompting); a mismatched sender's message is held for your approval; a sender that asserts no class is held only while this session bypasses permission prompts.

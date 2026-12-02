@@ -1,9 +1,8 @@
 ---
 tool: TaskCreate
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-cloud-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
@@ -14,7 +13,6 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.1
   - cloud-fable-5.2
   - desktop-fable-5
   - haiku-4.5
@@ -27,7 +25,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Use this tool to create a structured task list for your current coding session. This helps you track progress, organize complex tasks, and demonstrate thoroughness to the user.  
 It also helps the user understand the progress of the task and overall progress of their requests.
@@ -121,10 +119,10 @@ Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutpu
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `activeForm` | `string` | No | `-` | Present continuous form shown in spinner when in_progress (e.g., "Running tests") |
-| `description` | `string` | Yes | `-` | What needs to be done |
-| `metadata` | `string` | No | `-` | Arbitrary metadata to attach to the task |
 | `subject` | `string` | Yes | `-` | A brief title for the task |
+| `description` | `string` | Yes | `-` | What needs to be done |
+| `activeForm` | `string` | No | `-` | Present continuous form shown in spinner when in_progress (e.g., "Running tests") |
+| `metadata` | `object` | No | `-` | Arbitrary metadata to attach to the task |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -132,34 +130,34 @@ Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutpu
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "type": "object",
   "properties": {
-    "activeForm": {
-      "description": "Present continuous form shown in spinner when in_progress (e.g., "Running tests")",
+    "subject": {
+      "description": "A brief title for the task",
       "type": "string"
     },
     "description": {
       "description": "What needs to be done",
       "type": "string"
     },
+    "activeForm": {
+      "description": "Present continuous form shown in spinner when in_progress (e.g., "Running tests")",
+      "type": "string"
+    },
     "metadata": {
-      "additionalProperties": {},
       "description": "Arbitrary metadata to attach to the task",
+      "type": "object",
       "propertyNames": {
         "type": "string"
       },
-      "type": "object"
-    },
-    "subject": {
-      "description": "A brief title for the task",
-      "type": "string"
+      "additionalProperties": {}
     }
   },
   "required": [
     "subject",
     "description"
   ],
-  "type": "object"
+  "additionalProperties": false
 }
 ```
 

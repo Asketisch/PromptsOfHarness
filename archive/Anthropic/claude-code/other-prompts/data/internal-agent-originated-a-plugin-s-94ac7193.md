@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-t4e3ct0t.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-shv653jw.js"
+ccVersion: "2.1.334"
 -->
 @internal Agent-originated: a plugin's `$.ui.copy({ text, surface })` naming a remote surface reached the bottom of the `ui.copy` chain; the app writes `text` to its clipboard and answers `{copied}`. `client_id` is a client attached on that surface that answers `ui_copy`: over the remote transport the client whose press the copy answers, when it is attached there and did not miss its last ask, and otherwise the first that did not. Sent only to a client whose ui_attach named `ui_copy` under `answers`; unanswered within 5 s resolves the plugin `{isCopied: false, reason: 'unanswered'}`, and an unparsable answer `reason: 'no-clipboard'`; an error-shaped reply does not settle it, and is another client's refusal over a remote session transport, the host's own (`no-clipboard` at the 5 s) over its pipes. Over a remote session transport it is sent only while the session service states that the owner's account alone writes to the session, an answer is taken only as a client's own write, at the floor the session's policy enforces, in the owner's own session, and a client that gives no answer in 5 s hands the request to another attached client that named it.

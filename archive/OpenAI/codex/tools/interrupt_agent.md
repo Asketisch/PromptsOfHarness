@@ -30,6 +30,7 @@ Interrupt an agent's current turn, if any, and return its previous status. The a
 | `id` | `string` | No | `-` | Agent id to resume. |
 | `path_prefix` | `string` | No | `-` | Task-path prefix filter without a trailing slash. Omit to list all live agents. |
 | `target` | `string` | No | `-` | Agent id to close (from spawn_agent). |
+| `target` | `string` | No | `-` | Relative or canonical task name of the worker to stop. |
 | `target` | `string` | No | `-` | Agent id or canonical task name to interrupt (from spawn_agent). |
 
 <details>
@@ -399,6 +400,24 @@ pub fn create_close_agent_tool_v1() -> ToolSpec {
                 .into(),
             ),
         })],
+    })
+}
+
+pub fn create_stop_agent_tool() -> ToolSpec {
+    let properties = BTreeMap::from([(
+        "target".to_string(),
+        JsonSchema::string(Some(
+            "Relative or canonical task name of the worker to stop.".to_string(),
+        )),
+    )]);
+
+    ToolSpec::Function(ResponsesApiTool {
+        name: "stop_agent".to_string(),
+        description: "Stop a worker's current turn and release its slot. A message resumes the worker. If one is already queued, the worker can reclaim the slot immediately. Target your own path to finish after this batch unless new input is waiting or a send failed.".to_string(),
+        strict: false,
+        defer_loading: None,
+        parameters: JsonSchema::object(properties, Some(vec!["target".to_string()]), Some(false.into())),
+        output_schema: None,
     })
 }
 

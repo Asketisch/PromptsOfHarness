@@ -1,9 +1,9 @@
 <!--
-source_module: "/$bunfs/root/chunk-1263d35p.js"
-ccVersion: "2.1.333"
+source_module: "/$bunfs/root/chunk-4gb99jvp.js"
+ccVersion: "2.1.334"
 expressions:
-  - var_0: "T3"
-  - var_1: "e?E2o:\"\""
+  - var_0: "TY"
+  - var_1: "e?w5o:\"\""
 -->
 **Before writing the file, Claude must load the `${var_0}` skill**, including for a `.md` file that a skill told Claude to write. The skill sets how much design effort the request deserves; the Format rule above settles the format, and Claude never writes Markdown to get around the design pass.${var_1} Claude then writes the content to a file (via Write/Edit) and calls Artifact with its path, putting the file in its scratchpad directory when the system prompt lists one and the person names no other location.
 
