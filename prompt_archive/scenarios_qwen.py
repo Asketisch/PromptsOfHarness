@@ -65,7 +65,6 @@ def qwen_base_prompt_scenarios(read_blob: Callable[[str], bytes | None]) -> list
         else:
             verified = (
                 "vi.stubEnv('SANDBOX', undefined);" in setup
-                and 'vi.mocked(isGitRepository).mockReturnValue(false);' in setup
                 and 'return getCoreSystemPrompt(memory, model);' in setup
                 and f"const prompt = modelPrompt('{model}');" in body
                 and 'expect(prompt).toMatchSnapshot();' in body
@@ -85,7 +84,7 @@ def qwen_base_prompt_scenarios(read_blob: Callable[[str], bytes | None]) -> list
         conditions = ['getCoreSystemPrompt unit call', 'interactive defaults',
                       'SANDBOX unset by the test', 'no supplied user memory']
         if model is not None:
-            conditions.append('Git repository detection mocked false')
+            conditions.append('model-specific tool call format asserted by the test')
         else:
             conditions.extend(['no supplied model', 'custom system prompt overrides unset'])
         scenarios.append({

@@ -21,7 +21,6 @@ def fixture_blobs():
         "});\n"
         f"describe('{model_suite}', () => {{\n"
         "  vi.stubEnv('SANDBOX', undefined);\n"
-        "  vi.mocked(isGitRepository).mockReturnValue(false);\n"
         "  return getCoreSystemPrompt(memory, model);\n"
     )
     for _, model, suite, name in CASES:
