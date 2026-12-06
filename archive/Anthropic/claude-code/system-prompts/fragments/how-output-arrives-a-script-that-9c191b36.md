@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-q5rc2xtz.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-5z0jc0h8.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "Math.round(wMn()/1000)"
+  - var_0: "Math.round(TWn()/1000)"
   - var_1: "U?'`<event kind=\"repl-eval\">` element whose body is one JSON object (`eval` is the script\\'s number, with its `log` line"
-  - var_2: "Sr"
+  - var_2: "kr"
   - var_3: "U?\"element\":\"line\""
-  - var_4: "Sr"
-  - var_5: "vye()?\"is stopped after 10 minutes (background tasks are off in this session, so what the note on `$` says about the bac"
+  - var_4: "kr"
+  - var_5: "Sbe()?\"is stopped after 10 minutes (background tasks are off in this session, so what the note on `$` says about the bac"
 -->
 
 How output arrives: a script that finishes within about ${var_0} s comes back as the `REPL` call's own result, a `<repl-output eval="N">` element holding `<log>` lines and the `<result>` (or `<error>`). One still running by then returns `(dispatched #N)` instead, runs on, and no longer holds up the scripts after it: its output arrives as an ${var_1}, in a `${var_2}` result or before your next turn, with an `<event kind="repl-status">` ${var_3} meanwhile saying what is still pending. A receipt means the script is running, so issuing it again would run it twice. Scripts start in call order.

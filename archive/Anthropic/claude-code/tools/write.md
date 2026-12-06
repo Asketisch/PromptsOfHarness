@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -52,7 +51,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `FileWriteInput` / `FileWriteOutput`.
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Writes a file to the local filesystem, overwriting if one exists.
 

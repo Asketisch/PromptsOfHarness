@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-95ybnkxq.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-gznrnqsr.js"
+ccVersion: "2.1.337"
 -->
 Has no effect when `disableAutoUpdates` is in place at launch: the updater never starts, so nothing is downloaded and this timer never arms. If the policy reaches an already-running app after an update has downloaded, that one staged update still installs on this timer; no further updates are fetched.
 

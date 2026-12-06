@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-95ybnkxq.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-gznrnqsr.js"
+ccVersion: "2.1.337"
 -->
 The ID of the endpoint security (EDR) vendor that signed the package `coworkEDRIntegration` points to: 1 to 32 characters from a to z, 0 to 9 and the hyphen, not starting with a hyphen, for example `example-vendor`. It must be an ID this release of Claude accepts; ask your vendor which ID to use. Required whenever `coworkEDRIntegration` is set. The workspace VM runs the package only if this vendor signed it; a package signed by anyone else is refused, even another vendor this release of Claude accepts. The signature the VM checks is the `.sig` file described under `coworkEDRIntegration`. macOS only.
 

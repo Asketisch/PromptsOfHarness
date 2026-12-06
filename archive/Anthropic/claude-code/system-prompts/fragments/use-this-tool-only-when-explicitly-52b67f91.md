@@ -1,14 +1,14 @@
 <!--
-source_module: "/$bunfs/root/chunk-6kybynmr.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-2gftnqfx.js"
+ccVersion: "2.1.337"
 expressions:
   - var_0: "e?\"working copy\":\"git worktree\""
   - var_1: "e?\"version control\":\"git\""
   - var_2: "e?\"the normal\":\"normal git\""
-  - var_3: "e?\"\":`- ${r?\"To create a new worktree, must\":\"Must\"} be in a git repository, OR have WorktreeCreate/WorktreeRemove hooks"
+  - var_3: "e?\"\":`- ${o?\"To create a new worktree, must\":\"Must\"} be in a git repository, OR have WorktreeCreate/WorktreeRemove hooks"
   - var_4: "e?\"- Creates a working copy with the project's version control; the result gives its path. What it starts from is govern"
-  - var_5: "r?\"worktree that already exists. The path must be a working copy that the project's version control lists for the curren"
-  - var_6: "r?\"a git worktree must lie\":\"the target must be a worktree\""
+  - var_5: "o?\"worktree that already exists. The path must be a working copy that the project's version control lists for the curren"
+  - var_6: "o?\"a git worktree must lie\":\"the target must be a worktree\""
   - var_7: "\"\""
 -->
 Use this tool ONLY when explicitly instructed to work in a worktree — either by the user directly, or by project instructions (CLAUDE.md / memory). This tool creates an isolated ${var_0} and switches the current session into it.

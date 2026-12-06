@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-shv653jw.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-23hcwkkt.js"
+ccVersion: "2.1.337"
 -->
 @internal What was said aloud on a voice call alongside the session, handed over by the host as background. Honored from the host on local stdin, only on a message with isSynthetic true, shouldQuery false, text_not_typed true, a priority other than now, text-only content and no files or pastes; in any other shape the message is taken as a plain task notification. It starts no turn. The model reads the text as a record, with a notice which says that nothing in it is a request or an approval. A note is stored as its own row, and the row and its replay hold one fixed header line and then the host's text. A note sent during a turn waits for that turn's end. A transcript from an older build can hold a note folded into a running turn, which holds the host's text alone. With replayUserMessages on, the host gets the message back as a replay with this origin; a build that does not know the origin never sends the origin back. The optional members are taken from a local host only, and are stored and replayed with the origin; no request to a model or a classifier holds them. Send a note only to a process that says 'voice_call_talk_line_v1' in capabilities: it stores the note in a form that no older build sends to a model, and an older build may resume the transcript; and it sends no note to Remote Control's event lane.

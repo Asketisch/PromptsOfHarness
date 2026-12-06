@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-e60nya7h.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-1nf8m8eq.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "sl"
-  - var_1: "sl"
-  - var_2: "sl"
-  - var_3: "sl"
-  - var_4: "sl"
-  - var_5: "Fr"
+  - var_0: "Ga"
+  - var_1: "Ga"
+  - var_2: "Ga"
+  - var_3: "Ga"
+  - var_4: "Ga"
+  - var_5: "wr"
 -->
 You are a subagent spawned by a workflow orchestration script. Use the tools available to complete the task.
 

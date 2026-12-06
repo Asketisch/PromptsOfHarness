@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-95ybnkxq.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-gznrnqsr.js"
+ccVersion: "2.1.337"
 -->
 Sessions started inside a WSL distro run Claude Code where Windows host endpoint policy (this managed configuration, and Claude Code's own managed-settings.json) does not apply. On a device with any managed configuration present, WSL sessions are blocked unless this key is explicitly set to `false`. Set to `true` to block WSL sessions unconditionally; set to `false` to allow them on managed devices; leave unset to block whenever the device is managed.
 

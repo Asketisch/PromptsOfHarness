@@ -1891,6 +1891,10 @@ Extract raw text content from the page, prioritizing article content. Ideal for 
     "tabId": {
       "type": "number",
       "description": "Tab ID to extract text from. Must be a tab in the current group. Use tabs_context_mcp first if you don't have a valid tab ID."
+    },
+    "max_chars": {
+      "type": "number",
+      "description": "Maximum characters for output (default: 50000). Set to a higher value if your client can handle large outputs."
     }
   },
   "required": [
@@ -2023,6 +2027,10 @@ Navigate to a URL, or go forward/back in browser history. tabId may be omitted f
     "tabId": {
       "type": "number",
       "description": "Tab ID to navigate. Must be a tab in the current group. If omitted for URL navigation when calling navigate standalone, tabs_context_mcp{createIfEmpty:true} is called for you. Required for url:"back"/"forward" and for navigate (and other tools that act on a page) inside browser_batch."
+    },
+    "force": {
+      "type": "boolean",
+      "description": "If the page shows a "Leave site?" dialog because of unsaved changes, discard those changes and navigate anyway. Defaults to false: navigation is blocked and an error is returned so you can decide first. Set it only after that error, and only if the unsaved input is your own or the user agreed to lose it."
     }
   },
   "required": [

@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -52,7 +51,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `PushNotificationInput` / `PushNotificationOutput`.
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 This tool sends a desktop notification in the user's terminal. If Remote Control is connected, it also pushes to their phone. Either way, it pulls their attention from whatever they're doing — a meeting, another task, dinner — to this session. That's the cost. The benefit is they learn something now that they'd want to know now: a long task finished while they were away, a build is ready, you've hit something that needs their decision before you can continue.
 

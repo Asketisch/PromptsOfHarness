@@ -3,7 +3,7 @@ harness: codex-leaks
 vendor: OpenAI
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: 97e51a477593653cb5fb4787b04c1c7cf833ee2d
+commit: 4426e53a87465a4e96212f7c7d24b8825eac77c3
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `OpenAI / codex-leaks` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`97e51a477593`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`4426e53a8746`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot archive; see `system-prompts/` and upstream repository sources.
 

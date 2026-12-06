@@ -6,7 +6,7 @@ source_path: package/claude
 read_only: false
 tools:
   - "*"
-source_module: /$bunfs/root/chunk-80fdvzwc.js
+source_module: /$bunfs/root/chunk-e7v5b1rc.js
 ---
 
 # `general-purpose` 工具配置（Tool Config）
@@ -17,4 +17,4 @@ source_module: /$bunfs/root/chunk-80fdvzwc.js
 | Model Routing | `inherit / runtime default` |
 | Read Only | `False` |
 | Allowed Tools | `*` |
-| source_module | `/$bunfs/root/chunk-80fdvzwc.js` |
+| source_module | `/$bunfs/root/chunk-e7v5b1rc.js` |

@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -50,7 +49,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `ExitPlanModeInput` / `ExitPlanModeOutput`.
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Use this tool when you are in plan mode and have finished writing your plan to the plan file and are ready for user approval.
 

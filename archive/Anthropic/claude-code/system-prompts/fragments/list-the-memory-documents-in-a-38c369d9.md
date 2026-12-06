@@ -1,7 +1,7 @@
 <!--
-source_module: "/$bunfs/root/chunk-rp6j9mvq.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-fw1dn082.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "py"
+  - var_0: "Vy"
 -->
 List the memory documents in a memory store, sorted by path — each line gives a document's path, size, and last-updated date, but no content (use ${var_0} for that). Pass store (the store's id) to choose the store, path_prefix to list one directory, and the cursor from a previous call to continue a long listing. Call with no arguments at all to list the memory stores available in this session — their ids, a one-line description, whether each is writable or read-only, and the path of each store's index document; that set can change during the session, so re-check it whenever you are unsure which store to use.

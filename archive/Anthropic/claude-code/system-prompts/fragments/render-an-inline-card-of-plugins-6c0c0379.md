@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-71gzqhbe.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-7m8m164r.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "S9e"
-  - var_1: "S9e"
-  - var_2: "K2o"
-  - var_3: "S9e"
+  - var_0: "d0e"
+  - var_1: "d0e"
+  - var_2: "pln"
+  - var_3: "d0e"
 -->
 Render an inline card of plugins the user can add to claude.ai, taken from ${var_0} results. The card handles all install UI; do not describe the plugins in text.
 

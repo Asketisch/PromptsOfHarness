@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-rdhw4gr0.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-x5823tb0.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "Xt"
+  - var_0: "Jt"
   - var_1: "e?' A comment on a watched artifact that is sent to Claude wakes this session, but only while that artifact\\'s `status` "
   - var_2: "e?\"After a `--resume` or `--continue` in an interactive terminal, the watch on the artifact this session most recently p"
 -->

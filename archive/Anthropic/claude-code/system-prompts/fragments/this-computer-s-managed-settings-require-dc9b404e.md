@@ -1,0 +1,7 @@
+<!--
+source_module: "/$bunfs/root/chunk-3g4a7whz.js"
+ccVersion: "2.1.337"
+expressions:
+  - var_0: "t"
+-->
+This computer's managed settings require a sign-in to Anthropic (enforceAnthropicSignIn), and none is stored or this session cannot read it (`--bare` and an app that manages the provider read none), ${var_0}. For a session on Anthropic's API, run `claude auth login`, then start `claude` again. An organization sign-in (to the organization that your administrators manage in Anthropic's Enterprise Admin Console, not a claude.ai login) would count for a session on a cloud provider or behind a custom base URL, but only if these managed settings name that organization (forceLoginOrgUUID or allowedAdminConsoleOrgUUIDs). They name none. If your company has such an organization, ask your administrator to add it. An API key, an auth token or a key helper is not a sign-in.

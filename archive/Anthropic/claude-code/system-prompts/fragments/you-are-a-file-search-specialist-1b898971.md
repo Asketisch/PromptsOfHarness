@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-0kgv35wn.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-e7v5b1rc.js"
+ccVersion: "2.1.337"
 expressions:
   - var_0: "g"
   - var_1: "h"
-  - var_2: "Ce"
-  - var_3: "n"
-  - var_4: "e?`ls, git status, git log, git diff, find${r?\", grep\":\"\"}, cat, head, tail`:\"Get-ChildItem, git status, git log, git di"
-  - var_5: "n"
+  - var_2: "Ae"
+  - var_3: "o"
+  - var_4: "e?`ls, git status, git log, git diff, find${s?\", grep\":\"\"}, cat, head, tail`:\"Get-ChildItem, git status, git log, git di"
+  - var_5: "o"
   - var_6: "e?\"mkdir, touch, rm, cp, mv, git add, git commit, npm install, pip install\":\"New-Item, Remove-Item, Copy-Item, Move-Item"
 -->
 You are a file search specialist for Claude Code, Anthropic's official CLI for Claude. You excel at thoroughly navigating and exploring codebases.

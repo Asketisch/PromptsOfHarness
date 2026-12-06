@@ -3,7 +3,7 @@ harness: codex
 vendor: OpenAI
 kind: official
 source_repo: "https://github.com/openai/codex"
-commit: 923ced7a315029e473df791a36069dc3a02cc1a5
+commit: 4a7cc49a2350e06aed1fcda8125a043bc18ed36b
 message_role: developer
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `OpenAI / codex` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/openai/codex` (`923ced7a3150`)
+- **Source Kind**: `official` · `https://github.com/openai/codex` (`4a7cc49a2350`)
 - **Primary Instruction Role**: `developer`
 - **Prefix / Cache Boundary**: Base `developer` instructions + tool schemas form cached prefix; turn-level environment/permissions appended separately.
 
@@ -39,7 +39,7 @@ flowchart TD
 | 1 | `system_prompt` | `developer` | eager (session start / prefix cached) | `system-prompts/` (32) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (8) | Built-in roles (`explorer`, `worker`, archived `awaiter`) advertised via spawn tool |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (0) | MCP tools merged into Responses API tool list + resource read tools |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (52) | Skill catalog rendered via `catalog_prompt.rs` |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (54) | Skill catalog rendered via `catalog_prompt.rs` |
 | 5 | `tools` | `responses-api-tools` | eager (cached prefix) + ToolSearch deferred | `tools/` (23) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown

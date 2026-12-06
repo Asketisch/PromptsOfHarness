@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-78nwyjp0.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-4t0gyzp2.js"
+ccVersion: "2.1.337"
 -->
 <system-reminder>This is a side request from the user (via Claude Code's "You should know" feature). You must answer it directly in this single response.
 

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-2903vwgk.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-24vf9xkn.js"
+ccVersion: "2.1.337"
 -->
 A Claude Project is a cloud workspace on claude.ai/code: it has a coordinator and threads that do the work. This tool posts one message there as the user. It is the last step of /send-to-project and works only in the turn where the user ran that command themselves: anywhere else it refuses, so when the user wants this and has not run the command, tell them to run /send-to-project. Call it with the inputs the command gives. Its confirmation pane is where the user reads the message and decides, so do not paste the message into the conversation or ask for a go-ahead before calling.
 

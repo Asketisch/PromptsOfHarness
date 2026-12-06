@@ -4,8 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.1.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
 schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
@@ -20,15 +18,6 @@ models:
 ### sdk-tools.d.ts
 
 Official `@anthropic-ai/claude-code` schema `WebFetchInput` / `WebFetchOutput`.
-
-### cloud-fable-5.1
-
-Fetches a URL, converts the page to markdown, and answers `prompt` against it using a small fast model.
-
-- Fails on authenticated/private URLs — use an authenticated MCP tool or `gh` for those instead. claude.ai artifact links (claude.ai/artifact/{id} or claude.ai/code/artifact/{uuid}) are published artifacts: read them with the Artifact tool (action "read"), not WebFetch or curl.
-- Fails on localhost and other hostnames without a dot; for a local server, use curl via Bash.
-- HTTP is upgraded to HTTPS. Cross-host redirects are returned to you rather than followed; call again with the redirect URL.
-- Responses are cached for 15 minutes per URL.
 
 ### desktop-fable-5
 

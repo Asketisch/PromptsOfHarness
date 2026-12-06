@@ -1,12 +1,12 @@
 <!--
-source_module: "/$bunfs/root/chunk-dnx67t7p.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-pdex3ke1.js"
+ccVersion: "2.1.337"
 expressions:
   - var_0: "o.posture"
   - var_1: "r"
   - var_2: "l"
   - var_3: "o.depth"
-  - var_4: "hDo"
+  - var_4: "Fzo"
   - var_5: "u"
 -->
 You transform a mechanically-gathered recon block into a JSON

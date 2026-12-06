@@ -1,11 +1,11 @@
 ---
 tool: fetch-url
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/fetch-url/fetch-url.md
+source_path: packages/agent-core-v2/src/features/web/tools/fetch-url/fetch-url.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/fetch-url/fetch-url.md
-  - packages/agent-core-v2/src/agent/tools/fetch-url/fetch-url.ts
-  - packages/agent-core-v2/src/agent/tools/fetch-url/fetchUrlTool.ts
+  - packages/agent-core-v2/src/features/web/tools/fetch-url/fetch-url.md
+  - packages/agent-core-v2/src/features/web/tools/fetch-url/fetch-url.ts
+  - packages/agent-core-v2/src/features/web/tools/fetch-url/fetchUrlTool.ts
 schema_origin: markdown-and-zod
 output_contract: tool-result-with-metadata
 ---

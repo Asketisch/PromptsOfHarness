@@ -404,7 +404,7 @@ If the file is not found, try using other tools like `search_files` to find the 
       "type": "boolean"
     },
     "includeRichMetadata": {
-      "description": "Optional. When true, also returns `owner_name`, `last_modifying_user_name`, `last_modifying_user_email`, `visibility`, and `last_commented_time`. Defaults to `false`.",
+      "description": "Optional. When true, also returns `owner_name`, `last_modifying_user_name`, `last_modifying_user_email`, `visibility`, `last_commented_time`, and `publish_metadata`. Defaults to `false`.",
       "type": "boolean"
     },
     "snippetVerbosity": {
@@ -794,9 +794,9 @@ Use `nextPageToken` to paginate. Duplicate results can occur across page boundar
 
 #### `mcp__claude_ai_Google_Drive__share_file`
 
-Call this tool to share a Google Drive file with a user, group, Google Chat space, target audience, or anyone with the link.
+Call this tool to share a Google Drive file with a user, group, Google Chat space, or anyone with the link.
 
-Specify the recipient using `emailAddress` (for a user or group), `chatSpaceId` (for a Google Chat space), or `permissionId` (for an organizational target audience or `"anyoneWithLink"`, which can be discovered using `get_audience_recommendations`). When shared via `permissionId`, the response includes `shareableLink` to open the file.
+Specify the recipient using `emailAddress` (for a user or group), `chatSpaceId` (for a Google Chat space), or `permissionId` (set to `"anyoneWithLink"` for public link sharing). When shared via `permissionId`, the response includes `shareableLink` to open the file.
 
 If the recipient already has permission to the file, this tool will update their permission level to match the role in this request only if the new role is higher than their current role, or update the expiration time if `expirationTime` is provided.
 
@@ -824,7 +824,7 @@ If the recipient already has permission to the file, this tool will update their
       "type": "string"
     },
     "permissionId": {
-      "description": "Optional. The permission ID of a target audience (or `"anyoneWithLink"` for public link sharing) to share with. Exactly one of `emailAddress`, `chatSpaceId`, or `permissionId` must be provided.",
+      "description": "Optional. The permission ID to share with. Set to `"anyoneWithLink"` for public link sharing. Exactly one of `emailAddress`, `chatSpaceId`, or `permissionId` must be provided.",
       "type": "string"
     },
     "role": {
@@ -1124,7 +1124,7 @@ If the file is not found, try using other tools like `search_files` to find the 
       "type": "boolean"
     },
     "includeRichMetadata": {
-      "description": "Optional. When true, also returns `owner_name`, `last_modifying_user_name`, `last_modifying_user_email`, `visibility`, and `last_commented_time`. Defaults to `false`.",
+      "description": "Optional. When true, also returns `owner_name`, `last_modifying_user_name`, `last_modifying_user_email`, `visibility`, `last_commented_time`, and `publish_metadata`. Defaults to `false`.",
       "type": "boolean"
     },
     "snippetVerbosity": {
@@ -1515,9 +1515,9 @@ Use `nextPageToken` to paginate. Duplicate results can occur across page boundar
 
 #### `mcp__claude_ai_Google_Drive__share_file`
 
-Call this tool to share a Google Drive file with a user, group, Google Chat space, target audience, or anyone with the link.
+Call this tool to share a Google Drive file with a user, group, Google Chat space, or anyone with the link.
 
-Specify the recipient using `emailAddress` (for a user or group), `chatSpaceId` (for a Google Chat space), or `permissionId` (for an organizational target audience or `"anyoneWithLink"`, which can be discovered using `get_audience_recommendations`). When shared via `permissionId`, the response includes `shareableLink` to open the file.
+Specify the recipient using `emailAddress` (for a user or group), `chatSpaceId` (for a Google Chat space), or `permissionId` (set to `"anyoneWithLink"` for public link sharing). When shared via `permissionId`, the response includes `shareableLink` to open the file.
 
 If the recipient already has permission to the file, this tool will update their permission level to match the role in this request only if the new role is higher than their current role, or update the expiration time if `expirationTime` is provided.
 
@@ -1544,7 +1544,7 @@ If the recipient already has permission to the file, this tool will update their
       "type": "string"
     },
     "permissionId": {
-      "description": "Optional. The permission ID of a target audience (or `"anyoneWithLink"` for public link sharing) to share with. Exactly one of `emailAddress`, `chatSpaceId`, or `permissionId` must be provided.",
+      "description": "Optional. The permission ID to share with. Set to `"anyoneWithLink"` for public link sharing. Exactly one of `emailAddress`, `chatSpaceId`, or `permissionId` must be provided.",
       "type": "string"
     },
     "role": {

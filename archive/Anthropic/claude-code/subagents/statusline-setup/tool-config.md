@@ -8,7 +8,7 @@ read_only: false
 tools:
   - Read
   - Edit
-source_module: /$bunfs/root/chunk-80fdvzwc.js
+source_module: /$bunfs/root/chunk-e7v5b1rc.js
 ---
 
 # `statusline-setup` 工具配置（Tool Config）
@@ -19,4 +19,4 @@ source_module: /$bunfs/root/chunk-80fdvzwc.js
 | Model Routing | `sonnet` |
 | Read Only | `False` |
 | Allowed Tools | `Read`, `Edit` |
-| source_module | `/$bunfs/root/chunk-80fdvzwc.js` |
+| source_module | `/$bunfs/root/chunk-e7v5b1rc.js` |

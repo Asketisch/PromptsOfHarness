@@ -1,15 +1,15 @@
 <!--
-source_module: "/$bunfs/root/chunk-va8t11e1.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-1qtd0x3y.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "W(r)"
-  - var_1: "Q"
-  - var_2: "bt"
-  - var_3: "ct"
-  - var_4: "Ne"
-  - var_5: "de"
-  - var_6: "ci"
-  - var_7: "e(r)"
+  - var_0: "D(n)"
+  - var_1: "F"
+  - var_2: "_t"
+  - var_3: "it"
+  - var_4: "Pe"
+  - var_5: "Z"
+  - var_6: "Zs"
+  - var_7: "e(n)"
 -->
 `high effort → 3+5 angles × 6 candidates → 1-vote verify (recall-biased) → ${var_0}`
 

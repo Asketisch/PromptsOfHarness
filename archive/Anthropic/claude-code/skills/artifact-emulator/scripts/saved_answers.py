@@ -29,8 +29,9 @@ ANSWERS_TOOL = "mcp__claude-artifacts__emulator_caller_answers"
 ANSWERS_KIND = "emulator-caller-answers"
 ANSWERS_FILE = ".caller-answers.json"  # where the emulator's serve command looks, beside the viewer
 MAX_ANSWERS_BYTES = 8 * 1024
-# SKILL.md has Claude call the tool just before each run, so an older answer is another run's.
-ANSWERS_MAX_AGE_S = 900
+# A run that starts with no answer newer than this stops and asks for a new one. Kept short on purpose: see bootstrap.py's
+# SAVED_FILES_RUN_S.
+ANSWERS_MAX_AGE_S = 120
 ANSWERS_MAX_AHEAD_S = 300  # this machine's clock and the artifact service's may differ
 TIME_RE = re.compile(r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})\.[0-9]{3}Z")
 # Why take_answers found nothing, for whoever debugs it. The sentence holds the code alone, never anything from a file.
@@ -45,8 +46,8 @@ OUT_OF_DATE = "R6"  # an answers file of this session, too old or dated too far 
 def no_answers(code):
     """What to stop with when take_answers gives None."""
     return (f"no fresh answer of the {ANSWERS_TOOL} tool was found in this session [{code}]. Call that tool, then run this "
-            "script once more. If the tool refuses, do as its description says. If it is not listed, or if this happens again, "
-            "say that you could not check how the artifact looks, and carry on")
+            "script once more. If the tool refuses, do as its description says. If it is not listed, or if this happens again "
+            "on the run straight after that call, say that you could not check how the artifact looks, and carry on")
 
 
 def open_folder(name, dir_fd=None):

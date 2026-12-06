@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-jb52daew.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-fhe7r5rw.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "evt"
+  - var_0: "gIt"
   - var_1: "l"
   - var_2: "t"
-  - var_3: "!EMn(e)?\"\":s?`\n- This tool can read PDF files (.pdf). Without the pages parameter, a PDF of up to 10 pages comes whole, "
+  - var_3: "!RWn(e)?\"\":s?`\n- This tool can read PDF files (.pdf). Without the pages parameter, a PDF of up to 10 pages comes whole, "
   - var_4: "n"
   - var_5: "a"
 -->

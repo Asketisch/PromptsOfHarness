@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-shv653jw.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-23hcwkkt.js"
+ccVersion: "2.1.337"
 -->
 @internal first_party when this API error was built from a response Anthropic's own API sent: the request used the firstParty provider, went to https://api.anthropic.com on the default port and was answered from there, not redirected, over TLS verified with no added CA (NODE_EXTRA_CA_CERTS), no verification override and no unix-socket tunnel. Absent in every other case: an ANTHROPIC_BASE_URL or WIF base_url override, a gateway, a third-party provider, a connection error, an error Claude Code raised itself, and any frame replayed from the transcript, SDK input or a remote session. Treat absence as unknown origin. It says which endpoint answered, not that the message text is the server's verbatim, and a CA installed in the system trust store can still intercept. An invalid-request message (400 or 422) can quote request values, so it is stamped only when it is one of the known Anthropic wordings, and no message is stamped that quotes the request's model id; render stamped text as plain text. New values may be added; treat an unknown value as absent.

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-21207dwd.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-mavyjgae.js"
+ccVersion: "2.1.337"
 -->
 Usage:
   /auto-mode-setup [--request-id <uuid>] --wizard posture=<personal|open-source|enterprise|mixed> scope=<all|project> depth=<both|shell|repos|here> --propose

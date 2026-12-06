@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-yq8zy0h2.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-hrqbj1cg.js"
+ccVersion: "2.1.337"
 -->
 How the question went unanswered: 'skipped' (the user skipped it), 'replied_in_chat' (the user sent a chat message instead), or 'dismissed' (the user closed the card). With 'skipped', or with the text '[No preference]' in `answers`, the model reads that the question got no answer; it does not see the other values, so put the text it should read in `answers`. Absent when the question was answered, and also when the answering client did not report it (in a session that does not advertise ask_user_question_unanswered_v1, from an older client, or in an older transcript): then only the text in `answers` says how it ended. Treat any other value as absent.

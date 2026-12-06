@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-vr1w9438.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-84cbrnar.js"
+ccVersion: "2.1.337"
 -->
 The action to perform:
 * `left_click`: Click the left mouse button at the specified coordinates.

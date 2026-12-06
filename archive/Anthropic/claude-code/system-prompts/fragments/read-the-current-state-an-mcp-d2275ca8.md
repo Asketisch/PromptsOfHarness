@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-0kgv35wn.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-e7v5b1rc.js"
+ccVersion: "2.1.337"
 -->
 Read the current state an MCP App view has shared with you. Views are drawn in the conversation from earlier tool calls; the user can see and change them. A view is named by its widget_id (widget_ and 8 characters). A view can send the host its state, and the latest state it sent is what this tool returns.
 

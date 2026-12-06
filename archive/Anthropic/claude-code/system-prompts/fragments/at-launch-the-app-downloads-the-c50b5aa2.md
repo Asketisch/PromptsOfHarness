@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-95ybnkxq.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-gznrnqsr.js"
+ccVersion: "2.1.337"
 -->
 At launch the app downloads the PAC script and asks it which proxy to use for each request, as a browser would, instead of following the operating system's proxy settings. Same value rules, coverage, exclusions, and delivery as `egressProxyUrl`, except that bypassing is the script's decision: `localhost`, `127.0.0.1`, and `[::1]` still never use a proxy, but `*.local` names and everything else follow whatever it returns. If the PAC file cannot be downloaded, the app connects directly rather than failing.
 

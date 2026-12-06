@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-27z5gaza.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-e87mrgwm.js"
+ccVersion: "2.1.337"
 -->
 When true (and set in managed settings), rejects the --plugin-dir, --plugin-url, --agents, and non-sdk --mcp-config CLI flags at startup. Closes the CLI-flag bypass of strictKnownMarketplaces. Pair with allowedMcpServers for per-server MCP control; this setting does not gate other MCP entry points (SDK setMcpServers, claude mcp add, .mcp.json). Also blocks surfaces that spawn the CLI with these flags internally (see settings documentation). Only honored from managed settings; ignored in user/project/local settings.

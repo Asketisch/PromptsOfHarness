@@ -12,10 +12,10 @@
 - [Blocked item — with the precise blocker; or "(none)"]
 
 ## Files & Artifacts
-- [`path/to/file` — created/modified/deleted/reverted; key functions/classes touched and why this file matters to the goal]
+- [`path/to/file` — read (with key findings/line ranges) or created/modified/deleted/reverted; key functions/classes touched and why this file matters to the goal]
 
 ## Verification
-- [Command or test that was run → PASS/FAIL/BLOCKED, exit code, and the most diagnostic output or error lines verbatim; or "(none run)"]
+- [Command or test that was run → PASS/FAIL/BLOCKED, exit code, and the most diagnostic output or error lines verbatim (plus whether code changed after the run); or "(none run)"]
 
 ## Decisions & Constraints
 - [User preference / technical decision / environment constraint — with brief rationale. Mark user-stated requirements vs your own inference (e.g. "(inferred)").]

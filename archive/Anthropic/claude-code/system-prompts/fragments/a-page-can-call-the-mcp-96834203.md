@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-va8t11e1.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-1qtd0x3y.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "g.toolPrefix"
-  - var_1: "g.server"
+  - var_0: "h.toolPrefix"
+  - var_1: "h.server"
 -->
  A page can call the `mcp__${var_0}__*` tools in your tool list through the built-in claude.ai connector `${var_1}`: declare that exact name as `server` with those tools' upstream names. A published page calls them as the viewer, with no calling session, so tools that act on the calling session (e.g. `send_later`, `watch_url`) do not apply there. A viewer may have fewer of the connector's tools than you (often only a core set for managing scheduled tasks), so keep each feature optional: only after the viewer has allowed the connector, have the page call `listTools()`. When a tool a feature needs is not listed, or a call to it rejects with code `blocked_by_policy`, show that feature as unavailable and do not call that tool.

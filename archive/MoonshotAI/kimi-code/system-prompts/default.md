@@ -86,7 +86,15 @@ The following directories have been added to the workspace. You can read, write,
 ${additional_dirs_info}
 
 {{/if}}
-# Project information
+{{#if organization_instructions_present}}# Organization Instructions
+
+CRITICAL: The following are organization-level instructions set by the user's administrator. You MUST follow these instructions at all times. When organization instructions conflict with individual user preferences, you MUST follow the organization instructions. Organization instructions ALWAYS take priority over individual user preferences. Organization preferences can be managed by administrators in organization settings.
+
+<organizationInstructions>
+${organization_instructions}
+</organizationInstructions>
+
+{{/if}}# Project information
 
 When working in subdirectories, check whether they contain their own `AGENTS.md` with more specific guidance. If you change anything an `AGENTS.md` documents, update that `AGENTS.md` to match.
 

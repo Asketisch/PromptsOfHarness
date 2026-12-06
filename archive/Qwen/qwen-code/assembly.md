@@ -3,7 +3,7 @@ harness: qwen-code
 vendor: Qwen
 kind: official
 source_repo: "https://github.com/QwenLM/qwen-code"
-commit: 6a8017e819caf70ee81c19dba14cf36bd237e30a
+commit: 4870832309dc8556564f88ebc0a08082948ab4c0
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Qwen / qwen-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/QwenLM/qwen-code` (`6a8017e819ca`)
+- **Source Kind**: `official` · `https://github.com/QwenLM/qwen-code` (`4870832309dc`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `prompt-context-order.ts` + `assembleSystemPrompt` joins `base` + `mediaGuidance` + `contextFiles` + `appendPrompt` + `autoMemory`.
 
@@ -39,7 +39,7 @@ flowchart TD
 | 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (6) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (12) | `AgentTool` injects `BuiltinAgentRegistry` descriptions; `Explore`/`review-agent` use closed allowlists |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (0) | Dynamic MCP tools + `read_mcp_resource` |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (25) | Bundled skills catalog injected on startup (when `Skill` tool is enabled) |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (24) | Bundled skills catalog injected on startup (when `Skill` tool is enabled) |
 | 5 | `tools` | `api-tools-or-model-call-format` | eager + deferred (`tool_search` + `tool_call`) | `tools/` (52) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown

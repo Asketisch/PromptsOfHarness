@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-71gzqhbe.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-7m8m164r.js"
+ccVersion: "2.1.337"
 -->
 Search the user's claude.ai skills by keyword. Call this when a skill (a reference document or instruction set the user has uploaded or enabled) might help complete the task.
 

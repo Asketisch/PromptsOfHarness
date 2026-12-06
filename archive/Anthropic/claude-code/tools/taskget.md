@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
@@ -30,7 +29,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `TaskGetInput` / `TaskGetOutput`.
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Use this tool to retrieve a task by its ID from the task list.
 

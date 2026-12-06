@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-sc4k3k2v.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-gg0b85m0.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "r?\"\":\", including links as markdown hyperlinks\""
+  - var_0: "a?\"\":\", including links as markdown hyperlinks\""
   - var_1: "i"
-  - var_2: "r?`- ${_Xr}\n`:`\nCRITICAL REQUIREMENT - You MUST follow this:\n  - After answering the user's question, you MUST include a"
-  - var_3: "a"
+  - var_2: "a?`- ${Ois}\n`:`\nCRITICAL REQUIREMENT - You MUST follow this:\n  - After answering the user's question, you MUST include a"
+  - var_3: "s"
 -->
 
 - Allows Claude to search the web and use the results to inform responses

@@ -1,11 +1,11 @@
 ---
 tool: web-search
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/web-search/web-search.md
+source_path: packages/agent-core-v2/src/features/web/tools/web-search/web-search.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/web-search/web-search.md
-  - packages/agent-core-v2/src/agent/tools/web-search/web-search.ts
-  - packages/agent-core-v2/src/agent/tools/web-search/webSearchTool.ts
+  - packages/agent-core-v2/src/features/web/tools/web-search/web-search.md
+  - packages/agent-core-v2/src/features/web/tools/web-search/web-search.ts
+  - packages/agent-core-v2/src/features/web/tools/web-search/webSearchTool.ts
 schema_origin: markdown-and-zod
 output_contract: tool-result-with-metadata
 ---

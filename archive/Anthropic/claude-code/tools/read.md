@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -52,7 +51,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `FileReadInput` / `FileReadOutput`.
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Reads a file from the local filesystem.
 
@@ -252,7 +251,7 @@ export type FileReadOutput =
          */
         count: number;
         /**
-         * Directory containing extracted page images
+         * Temporary directory containing extracted page images. Do not rely on it after the call and the PostToolUse hooks that it waits for
          */
         outputDir: string;
       };

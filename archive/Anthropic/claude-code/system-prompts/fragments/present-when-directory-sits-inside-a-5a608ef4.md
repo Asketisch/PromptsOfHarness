@@ -1,5 +1,5 @@
 <!--
-source_module: "/$bunfs/root/chunk-shv653jw.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-vh63a1m4.js"
+ccVersion: "2.1.337"
 -->
 Present when `directory` sits inside a git repository whose canonical root differs from it (a subdirectory or a linked worktree). Accepting trust grants that whole repository — every subdirectory and linked worktree of the root — so the trust dialog should name this root alongside `directory`. Informational only: the attestation echo still pins `trusted_directory` to `directory`. Vetted by the same visible-glyph rule as `directory`: a canonical root that fails it rejects the request (reason: unsafe_path), since accepting would record trust under that root.

@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
@@ -52,7 +51,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `NotebookEditInput` / `NotebookEditOutput`.
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Replaces, inserts, or deletes a single cell in a Jupyter notebook (.ipynb file).
 
@@ -105,7 +104,7 @@ export interface NotebookEditInput {
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Typed contract `NotebookEditOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
-- Output fields: `new_source` (`string`), `old_source` (`string`), `cell_id` (`string`), `cell_type` (`"code" | "markdown"`), `language` (`string`), `edit_mode` (`string`), `error` (`string`), `notebook_path` (`string`), `original_file` (`string`), `updated_file` (`string`)
+- Output fields: `new_source` (`string`), `old_source` (`string`), `old_cell_type` (`"code" | "markdown" | "raw"`), `cell_id` (`string`), `cell_type` (`"code" | "markdown"`), `language` (`string`), `edit_mode` (`string`), `error` (`string`), `notebook_path` (`string`), `original_file` (`string`), `updated_file` (`string`)
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>

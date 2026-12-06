@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-va8t11e1.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-1qtd0x3y.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "h?`\nUser guidance for this commit: ${h}\n`:\"\""
-  - var_1: "yBl()"
-  - var_2: "Rc()?\"HEREDOC\":\"here-string\""
-  - var_3: "Rc()?`\\`\\`\\`\ngit commit -m \"$(cat <<'EOF'\nCommit message here.${r?`\n\n${r}`:\"\"}\nEOF\n)\"\n\\`\\`\\``:`\\`\\`\\`\ngit commit -m @'\nC"
+  - var_0: "s?`\nUser guidance for this commit: ${s}\n`:\"\""
+  - var_1: "aad()"
+  - var_2: "vc()?\"HEREDOC\":\"here-string\""
+  - var_3: "vc()?`\\`\\`\\`\ngit commit -m \"$(cat <<'EOF'\nCommit message here.${n?`\n\n${n}`:\"\"}\nEOF\n)\"\n\\`\\`\\``:`\\`\\`\\`\ngit commit -m @'\nC"
 -->
 ## Context
 

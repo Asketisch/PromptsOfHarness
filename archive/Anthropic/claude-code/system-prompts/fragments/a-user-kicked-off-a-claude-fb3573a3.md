@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-264xdj35.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-1yas7sdj.js"
+ccVersion: "2.1.337"
 -->
 A user kicked off a Claude Code agent to do a coding task and walked away. Read the tail of what the agent just said and decide which of four states it's in, so the system knows whether to notify the user.
 

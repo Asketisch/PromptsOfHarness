@@ -5,5 +5,4 @@ Detail requirements:
 4. Separate facts from inference: if something was not directly observed in the conversation, label it as inferred or unverified.
 5. No empty statements: "fixed the bug" or "made progress" is useless — every item must say what changed, where, and what evidence supports it.
 6. If you must shorten, first cut repetition, rhetoric, and background that is closed or superseded; cut the active User Goal, Verification results, and Next Actions last.
-
-Be thorough. A complete handoff matters more than brevity, but every line must carry information the next model can act on.
+7. State completed reads and command runs as concrete, verifiable evidence (file path + key findings/lines read, exact command + exit code + diagnostic output). Avoid bare negative warnings such as "Do not rerun ..." or "Do not re-read ..."; instead record the observed state so the next model has what it needs without guessing.

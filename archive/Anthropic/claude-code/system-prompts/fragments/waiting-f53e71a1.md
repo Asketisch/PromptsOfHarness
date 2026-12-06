@@ -1,17 +1,17 @@
 <!--
-source_module: "/$bunfs/root/chunk-7mp7gmxk.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-3gsgczfm.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "n?`1. First ${r}\n2. Then, as the last action of the turn, ${h}`:`1. First ${h}\n2. Then ${r}`"
-  - var_1: "Qn"
-  - var_2: "Rr"
-  - var_3: "cl"
-  - var_4: "vs"
-  - var_5: "Xme"
-  - var_6: "cl"
-  - var_7: "rQe({briefMode:pR()})"
-  - var_8: "x"
-  - var_9: "bn()"
+  - var_0: "o?`1. First ${s}\n2. Then, as the last action of the turn, ${h}`:`1. First ${h}\n2. Then ${s}`"
+  - var_1: "Jn"
+  - var_2: "Ar"
+  - var_3: "La"
+  - var_4: "ys"
+  - var_5: "vSe"
+  - var_6: "La"
+  - var_7: "yst({briefMode:KC()})"
+  - var_8: "D"
+  - var_9: "_n()"
 -->
 ## Waiting
 

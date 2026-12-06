@@ -55,6 +55,8 @@ Here are the functions available in JSONSchema format:
 - `easel` (`mcp/servers/easel.md`)
 - `github` (`mcp/servers/github.md`)
 - `mcp-registry` (`mcp/servers/mcp-registry.md`)
+- `plugin:claude-platform:docs` (`mcp/servers/plugin-claude-platform-docs.md`)
+- `plugin_claude-platform_docs` (`mcp/servers/plugin_claude-platform_docs.md`)
 - `scheduled-tasks` (`mcp/servers/scheduled-tasks.md`)
 - `terminal` (`mcp/servers/terminal.md`)
 - `visualize` (`mcp/servers/visualize.md`)

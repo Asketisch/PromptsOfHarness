@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-h7p6vpna.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-dcvr4a6c.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "_o"
-  - var_1: "ve"
-  - var_2: "_o"
-  - var_3: "joe()===\"default\"?`  - Use ${bt} tool (if available) for open-ended searches requiring multiple rounds\n`:\"\""
+  - var_0: "io"
+  - var_1: "ke"
+  - var_2: "io"
+  - var_3: "vae()===\"default\"?`  - Use ${_t} tool (if available) for open-ended searches requiring multiple rounds\n`:\"\""
 -->
 A powerful search tool built on ripgrep
 

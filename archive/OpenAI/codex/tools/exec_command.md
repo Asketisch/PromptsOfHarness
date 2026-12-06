@@ -26,7 +26,7 @@ Dynamically constructed: `if options.include_windows_shell_guidance {`
 | `max_output_tokens` | `number` | No | `-` | Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy. |
 | `shell` | `string` | No | `-` | Shell binary to launch. Defaults to the user's default shell. |
 | `login` | `boolean` | No | `-` | Login-shell startup. In PowerShell, false skips profiles. Keep them enabled for profile-defined commands, even unattended. Omit to inherit. |
-| `environment_id` | `string` | No | `-` | Environment id from <environment_context>. Omit to use the primary environment. |
+| `environment_id` | `string` | No | `-` |  |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -85,13 +85,10 @@ pub(crate) fn create_exec_command_tool(options: ExecCommandHandlerOptions) -> To
             .to_string(),
         )),
     );
-    if options.include_environment_id {
+    if let Some(description) = options.environment_id_description {
         properties.insert(
             "environment_id".to_string(),
-            JsonSchema::string(Some(
-                "Environment id from <environment_context>. Omit to use the primary environment."
-                    .to_string(),
-            )),
+            JsonSchema::string(Some(description.to_string())),
         );
     }
     properties.extend(create_approval_parameters(

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-vr1w9438.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-84cbrnar.js"
+ccVersion: "2.1.337"
 -->
 Use a mouse and keyboard to interact with a web browser, and take screenshots. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs.
 * Whenever you intend to click on an element like an icon, you should consult a screenshot to determine the coordinates of the element before moving the cursor.

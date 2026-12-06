@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-eycvw9wj.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-c0krep5q.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "nZ()?\"\":`  - IMPORTANT: If an MCP-provided web fetch tool is available, prefer using that tool instead of this one, as i"
-  - var_1: "nZ()?\"\":\"; for a local server, use curl via Bash\""
-  - var_2: "nzo()"
+  - var_0: "Bte()?\"\":`  - IMPORTANT: If an MCP-provided web fetch tool is available, prefer using that tool instead of this one, as "
+  - var_1: "Bte()?\"\":\"; for a local server, use curl via Bash\""
+  - var_2: "hJo()"
 -->
 
 - Fetches content from a specified URL and processes it using an AI model

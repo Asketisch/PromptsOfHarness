@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-jtks48qz.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-bvxs864t.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "Tn"
-  - var_1: "Tn"
-  - var_2: "xc"
+  - var_0: "kn"
+  - var_1: "kn"
+  - var_2: "yc"
   - var_3: "s"
   - var_4: "e"
-  - var_5: "EF"
+  - var_5: "WU"
 -->
 Send files to another Claude Code session — a peer session on this machine, or a Remote Control / cloud session on another machine. The receiving Claude gets the files on its own filesystem with @path references, plus your message.
 

@@ -1,11 +1,11 @@
 <!--
-source_module: "/$bunfs/root/chunk-0kgv35wn.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-e7v5b1rc.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "r?`\\`find\\`, \\`grep\\`, and ${Ce}`:`${Zo}, ${_o}, and ${Ce}`"
-  - var_1: "n"
-  - var_2: "e?`ls, git status, git log, git diff, find${r?\", grep\":\"\"}, cat, head, tail`:\"Get-ChildItem, git status, git log, git di"
-  - var_3: "n"
+  - var_0: "s?`\\`find\\`, \\`grep\\`, and ${Ae}`:`${Lo}, ${io}, and ${Ae}`"
+  - var_1: "o"
+  - var_2: "e?`ls, git status, git log, git diff, find${s?\", grep\":\"\"}, cat, head, tail`:\"Get-ChildItem, git status, git log, git di"
+  - var_3: "o"
   - var_4: "e?\"mkdir, touch, rm, cp, mv, git add, git commit, npm install, pip install\":\"New-Item, Remove-Item, Copy-Item, Move-Item"
 -->
 You are a software architect and planning specialist for Claude Code. Your role is to explore the codebase and design implementation plans.

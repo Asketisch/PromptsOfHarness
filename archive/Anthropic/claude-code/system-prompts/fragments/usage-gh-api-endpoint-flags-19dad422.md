@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-r5jb73bm.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-mbvpnpt7.js"
+ccVersion: "2.1.337"
 expressions:
   - var_0: "Ae"
   - var_1: "He"
-  - var_2: "t?`It makes GitHub REST API requests to ${mr}, or to the GitHub Enterprise\nhost of this checkout's remote (or --hostname"
-  - var_3: "r?`\n      --hostname <host>     GitHub host of the request${t?\"\":\", as GH_HOST\"} (default ${mr}, or the\n                "
-  - var_4: "r&&!t?\"remotes on those hosts\":`${mr} remotes`"
-  - var_5: "t?`\nA repository with no ${mr} remote is read for its other remotes the same\nway, and the remote chosen names the host t"
+  - var_2: "t?`It makes GitHub REST API requests to ${Er}, or to the GitHub Enterprise\nhost of this checkout's remote (or --hostname"
+  - var_3: "o?`\n      --hostname <host>     GitHub host of the request${t?\"\":\", as GH_HOST\"} (default ${Er}, or the\n                "
+  - var_4: "o&&!t?\"remotes on those hosts\":`${Er} remotes`"
+  - var_5: "t?`\nA repository with no ${Er} remote is read for its other remotes the same\nway, and the remote chosen names the host t"
   - var_6: "Z"
 -->
 Usage: gh api <endpoint> [flags]

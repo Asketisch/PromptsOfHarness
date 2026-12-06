@@ -247,7 +247,7 @@ Export one tab inline as base64: pdf, docx, html, text, markdown or notion (Noti
 
 #### `mcp__claude_ai_Claude_Docs__guide`
 
-Docs guides: topic.instructions repeats the server instructions. Read it only if your client dropped them. Also topic.`<name>`, refusal.`<code>`. After a doc's birth → ["topic.index"].
+Docs guides: topic.instructions repeats the server instructions. Read it only if your client dropped them. Also topic.`<name>`, refusal.`<code>`. After a doc's birth → ["topic.index"]. How to share, export or find a doc; Projects → ["topic.sharing"].
 
 ```yaml
 {

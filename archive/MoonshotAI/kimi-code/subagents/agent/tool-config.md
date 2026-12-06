@@ -36,18 +36,6 @@ tools:
   - GetGoal
   - SetGoalBudget
   - UpdateGoal
-  - TowerInit
-  - TowerPlan
-  - TowerSpawn
-  - TowerMerge
-  - TowerRebase
-  - TowerTeardown
-  - TowerSend
-  - TowerInbox
-  - TowerFinding
-  - TowerReview
-  - TowerMission
-  - TowerStatus
   - mcp__*
 ---
 
@@ -58,4 +46,4 @@ tools:
 | Agent | `agent` |
 | Model Routing | `inherit / runtime default` |
 | Read Only | `False` |
-| Allowed Tools | `Read`, `Write`, `Edit`, `Grep`, `Glob`, `Bash`, `TaskList`, `TaskOutput`, `TaskStop`, `WaitFor`, `CronCreate`, `CronList`, `CronDelete`, `ReadMediaFile`, `TodoList`, `Skill`, `WebSearch`, `Agent`, `AgentSwarm`, `FetchURL`, `AskUserQuestion`, `NotifyUser`, `ExitPlanMode`, `CreateGoal`, `GetGoal`, `SetGoalBudget`, `UpdateGoal`, `TowerInit`, `TowerPlan`, `TowerSpawn`, `TowerMerge`, `TowerRebase`, `TowerTeardown`, `TowerSend`, `TowerInbox`, `TowerFinding`, `TowerReview`, `TowerMission`, `TowerStatus`, `mcp__*` |
+| Allowed Tools | `Read`, `Write`, `Edit`, `Grep`, `Glob`, `Bash`, `TaskList`, `TaskOutput`, `TaskStop`, `WaitFor`, `CronCreate`, `CronList`, `CronDelete`, `ReadMediaFile`, `TodoList`, `Skill`, `WebSearch`, `Agent`, `AgentSwarm`, `FetchURL`, `AskUserQuestion`, `NotifyUser`, `ExitPlanMode`, `CreateGoal`, `GetGoal`, `SetGoalBudget`, `UpdateGoal`, `mcp__*` |

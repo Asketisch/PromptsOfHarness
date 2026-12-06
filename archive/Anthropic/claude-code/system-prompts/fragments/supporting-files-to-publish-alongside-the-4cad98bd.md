@@ -1,7 +1,7 @@
 <!--
-source_module: "/$bunfs/root/chunk-76mgmh1v.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-qezqmbs9.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "udt"
+  - var_0: "Agt"
 -->
 Supporting files to publish alongside the page, as a map {"published/path": "source/path" | {from, contentType} | {artifact, path, ver?} | null}. The key is what the HTML references. The source is a path on disk, or {from, contentType} when the type cannot be inferred from the published extension. An {artifact, path} source copies that Artifact's published file on the server: an Artifact the person can open, with its type carried over, never an HTML or XML document, and at most ${var_0} source Artifact versions per publish. null removes that path on an update, and files left out are kept. A plain list publishes each file at its own spelling. Sources must be under the working directory or Claude's scratchpad directory.

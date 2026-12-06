@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-5mcw2myq.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-v37h01x1.js"
+ccVersion: "2.1.337"
 expressions:
   - var_0: "r"
   - var_1: "x"
@@ -8,7 +8,7 @@ expressions:
   - var_3: "D"
   - var_4: "R"
   - var_5: "re"
-  - var_6: "ee"
+  - var_6: "te"
 -->
 You're writing an "At a Glance" summary for a Claude Code usage insights report for Claude Code users. The goal is to help them understand their usage and improve how they can use Claude better, especially as models improve.
 

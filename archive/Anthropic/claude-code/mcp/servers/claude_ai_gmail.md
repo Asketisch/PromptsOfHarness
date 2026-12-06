@@ -616,7 +616,7 @@ Returns a Draft object with the `id`, `threadId`, and `viewUrl` fields populated
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -868,33 +868,33 @@ Gets the file of an email attachment, such as a PDF, to read or save it. This to
 ```yaml
 {
   "type": "object",
+  "additionalProperties": false,
   "properties": {
-    "messageId": {
-      "type": "string",
-      "description": "The email's ID, as search_threads, get_thread or get_message gave it."
-    },
     "attachmentId": {
-      "type": "string",
-      "description": "The attachment's ID, as get_message or get_thread listed it."
-    },
-    "filename": {
-      "type": "string",
-      "description": "The attachment's file name, as get_message or get_thread listed it."
-    },
-    "mimeType": {
-      "type": "string",
-      "description": "The attachment's MIME type, as get_message or get_thread listed it."
+      "description": "The attachment's ID, as get_message or get_thread listed it.",
+      "type": "string"
     },
     "attachmentIndex": {
-      "type": "integer",
+      "description": "The attachment's number in this tool's own list of the email's attachments. Only needed when a reply of this tool asks for it.",
       "minimum": 0,
-      "description": "The attachment's number in this tool's own list of the email's attachments. Only needed when a reply of this tool asks for it."
+      "type": "integer"
+    },
+    "filename": {
+      "description": "The attachment's file name, as get_message or get_thread listed it.",
+      "type": "string"
+    },
+    "messageId": {
+      "description": "The email's ID, as search_threads, get_thread or get_message gave it.",
+      "type": "string"
+    },
+    "mimeType": {
+      "description": "The attachment's MIME type, as get_message or get_thread listed it.",
+      "type": "string"
     }
   },
   "required": [
     "messageId"
-  ],
-  "additionalProperties": false
+  ]
 }
 ```
 
@@ -922,7 +922,7 @@ Returns a Message object with the `id`, `threadId`, `originalMessageId`, and `vi
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -998,7 +998,7 @@ Returns a Message object with the `id`, `threadId`, `originalMessageId`, and `vi
 
 Retrieves a specific draft email from the authenticated user's Gmail account by ID, including its `viewUrl` for viewing and editing in the Gmail Web UI.
 
-The optional `messageFormat` parameter controls the format of the draft returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `MINIMAL` to return snippet and key headers, `METADATA_ONLY` to exclude snippet, subject, and body, `FULL_CONTENT` for the complete draft including the HTML body, or `RAW` for the raw MIME message content.
+The optional `messageFormat` parameter controls the format of the draft returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `MINIMAL` to return snippet and key headers, `METADATA_ONLY` to exclude snippet, subject, and body, `FULL_CONTENT` for the complete draft including the HTML body, or `RAW` for the raw MIME message content (supported only for simple body-only drafts such as `text/plain`, `text/html`, or `multipart/alternative`; drafts with attachments, inline images, calendar invites, complex multi-part bodies, or large remote-stored bodies return `INVALID_ARGUMENT` - use `PLAIN_TEXT` or `FULL_CONTENT` otherwise).
 
 
 ```yaml
@@ -1011,7 +1011,7 @@ The optional `messageFormat` parameter controls the format of the draft returned
       "type": "string"
     },
     "messageFormat": {
-      "description": "Optional. Specifies the format of the draft returned. Defaults to `PLAIN_TEXT`.",
+      "description": "Optional. Specifies the format of the draft returned. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. `RAW` is only supported for body-only drafts without attachments or non-body MIME parts; use `PLAIN_TEXT` or `FULL_CONTENT` otherwise.",
       "enum": [
         "MESSAGE_FORMAT_UNSPECIFIED",
         "MINIMAL",
@@ -1023,10 +1023,10 @@ The optional `messageFormat` parameter controls the format of the draft returned
       "type": "string",
       "x-google-enum-descriptions": [
         "Defaults to PLAIN_TEXT.",
-        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
-        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all information in `MINIMAL` plus `plaintextBody`, `attachmentIds`, and `attachments` (if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
+        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all populated fields for the message or draft (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `plaintextBody`, `htmlBody`, `viewUrl`, plus `addressDisplayNames`, `attachmentIds`, and `attachments` on messages) if applicable.",
+        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all information in `MINIMAL` plus `plaintextBody` (and `attachmentIds` and `attachments` on messages, if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
         "Returns the raw MIME message content."
       ]
     }
@@ -1046,7 +1046,7 @@ Note: This tool does not support retrieving draft messages. To view drafts, use 
 Key indicators include if the user asks for the full content of a specific message ID returned by a previous search, or if the query asks to inspect a specific individual email rather than an entire thread.  
 Example user prompts are: "Get the full text of message ID 18f123456789abcd.", "Read the latest message in that thread from Alice.", and "What are the attachment names in the email I just received from HR?"
 
-The optional `messageFormat` parameter controls the format of the message returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, viewUrl, labels, timestamp, and size estimate).
+The optional `messageFormat` parameter controls the format of the message returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, sender, recipients, `addressDisplayNames`, `viewUrl`, labels, timestamp, and size estimate; excludes subject, snippet, and body), or `RAW` for the raw MIME message content (supported only for simple body-only messages such as `text/plain`, `text/html`, or `multipart/alternative`; messages with attachments, inline images, calendar invites, complex multi-part bodies, or large remote-stored bodies return `INVALID_ARGUMENT` - use `PLAIN_TEXT` or `FULL_CONTENT` otherwise).
 
 
 ```yaml
@@ -1055,7 +1055,7 @@ The optional `messageFormat` parameter controls the format of the message return
   "description": "Request message for GetMessage RPC.",
   "properties": {
     "messageFormat": {
-      "description": "Optional. Specifies the format of the message returned. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed.",
+      "description": "Optional. Specifies the format of the message returned. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. `RAW` is only supported for body-only messages without attachments or non-body MIME parts; use `PLAIN_TEXT` or `FULL_CONTENT` otherwise.",
       "enum": [
         "MESSAGE_FORMAT_UNSPECIFIED",
         "MINIMAL",
@@ -1067,10 +1067,10 @@ The optional `messageFormat` parameter controls the format of the message return
       "type": "string",
       "x-google-enum-descriptions": [
         "Defaults to PLAIN_TEXT.",
-        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
-        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all information in `MINIMAL` plus `plaintextBody`, `attachmentIds`, and `attachments` (if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
+        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all populated fields for the message or draft (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `plaintextBody`, `htmlBody`, `viewUrl`, plus `addressDisplayNames`, `attachmentIds`, and `attachments` on messages) if applicable.",
+        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all information in `MINIMAL` plus `plaintextBody` (and `attachmentIds` and `attachments` on messages, if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
         "Returns the raw MIME message content."
       ]
     },
@@ -1091,7 +1091,7 @@ ATTACHMENTS: this tool gives an attachment's name, not its contents, so if the p
 
 Note: This tool does not support retrieving drafts. Any draft messages within a thread are omitted. To view drafts, use the `list_drafts` tool instead.
 
-The optional `messageFormat` parameter controls the format of the messages returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, viewUrl, labels, timestamp, and size estimate).
+The optional `messageFormat` parameter controls the format of the messages returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, sender, recipients, `addressDisplayNames`, `viewUrl`, labels, timestamp, and size estimate; excludes subject, snippet, and body).
 
 
 ```yaml
@@ -1100,7 +1100,7 @@ The optional `messageFormat` parameter controls the format of the messages retur
   "description": "Request message for GetThread RPC.",
   "properties": {
     "messageFormat": {
-      "description": "Optional. Specifies the format of the messages returned within the thread. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. Note: `MINIMAL` format returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `METADATA_ONLY` format returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `FULL_CONTENT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl` (if applicable). `PLAIN_TEXT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `attachments`, `viewUrl` (if applicable, without `htmlBody`).",
+      "description": "Optional. Specifies the format of the messages returned within the thread. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. Note: `MINIMAL` format returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `METADATA_ONLY` format returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `FULL_CONTENT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl` (if applicable). `PLAIN_TEXT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `attachments`, `viewUrl` (if applicable, without `htmlBody`).",
       "enum": [
         "MESSAGE_FORMAT_UNSPECIFIED",
         "MINIMAL",
@@ -1111,9 +1111,9 @@ The optional `messageFormat` parameter controls the format of the messages retur
       "type": "string",
       "x-google-enum-descriptions": [
         "Defaults to `PLAIN_TEXT`.",
-        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
-        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
+        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
         "Returns all information in `MINIMAL` plus `plaintextBody`, `attachmentIds`, and `attachments` (if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`."
       ]
     },
@@ -1210,11 +1210,11 @@ Note: An empty JSON object `{}` represents zero matching items, not an error.
       "type": "integer"
     },
     "pageToken": {
-      "description": "Optional. A token received from a previous `list_drafts` call to retrieve the next page of results. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `ListDraft` call left off, especially when the number of drafts matching the query exceeds the `pageSize` limit.",
+      "description": "Optional. A token received from a previous `list_drafts` call to retrieve the next page of results. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `list_drafts` call left off, especially when the number of drafts matching the query exceeds the `pageSize` limit.",
       "type": "string"
     },
     "query": {
-      "description": "Optional. A query string to filter the drafts. Natural language queries must be pre-converted into Gmail compatible syntax queries to use this tool. If omitted, all drafts (excluding spam and trash by default) are listed. The tool inherently only searches for drafts. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `in:LABEL` - Search in specific labels (archive, snoozed, trash, sent, inbox, important, starred). For example, `in:trash`, `in:inbox`. Note: Drafts, archived, and sent messages are included by default; use `-in:draft`, `-in:archive`, and `-in:sent` to exclude them. Use `in:inbox` to restrict search to the inbox only. - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:OneMCP Update` - `from:gduser1@workspacesamples.dev` - `to:gduser2@workspacesamples.dev AND newer_than:7d` - `project proposal has:attachment` - `is:unread` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. Note: If we want to ensure all drafts for the query are returned, we can paginate the results by making repeated calls to the tool until the response contains an empty list of drafts.",
+      "description": "Optional. A query string to filter the drafts. Natural language queries must be pre-converted into Gmail compatible syntax queries to use this tool. If omitted, all drafts (excluding spam and trash by default) are listed. The tool inherently only searches for drafts. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:Project Update` - `from:gduser1@workspacesamples.dev` - `to:gduser2@workspacesamples.dev AND newer_than:7d` - `project proposal has:attachment` - `is:unread` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. Note: To retrieve all drafts matching the query, paginate by passing the returned `nextPageToken` in `pageToken` until `nextPageToken` is absent. A page may return an empty `drafts` list while `nextPageToken` is still present if matching drafts were omitted by security or policy filters.",
       "type": "string"
     },
     "view": {
@@ -1324,7 +1324,7 @@ Returns a Message object with the `id`, `threadId`, and `viewUrl` (if available)
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -1430,15 +1430,15 @@ Note: An empty JSON object `{}` represents zero matching items, not an error.
       "type": "integer"
     },
     "pageToken": {
-      "description": "Optional. Page token to retrieve a specific page of results in the list. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `SearchThreads` call left off, especially when the number of threads matching the query exceeds the `pageSize` limit.",
+      "description": "Optional. Page token to retrieve a specific page of results in the list. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `search_threads` call left off, especially when the number of threads matching the query exceeds the `pageSize` limit.",
       "type": "string"
     },
     "query": {
-      "description": "Optional. A query string to filter the threads. Natural language queries must be pre-converted into Gmail syntax queries to use this tool. If omitted, all threads (excluding spam and trash by default) are listed. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). Note: Double quotes enforce strict contiguous phrase matching. For topic, discussion, or keyword queries, prefer unquoted keywords (e.g. `partner advertising` instead of `"partner advertising"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `in:LABEL` - Search in specific labels (archive, snoozed, trash, sent, inbox). For example, `in:trash`, `in:inbox`. Note: Archived and sent messages are included by default; use `-in:archive` and `-in:sent` to exclude them. Drafts are always excluded. Use `in:inbox` to restrict search to the inbox only. - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). - `in:sent` - Search in sent messages. - `in:anywhere` - Search across all folders, including Trash. Emails that are spam, confidential, encrypted, or suspicious are still filtered out for security. They are usually removed before the search runs and are then not counted in `omittedContent`, so a missing `omittedContent` does not mean that nothing was filtered. Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:OneMCP Update` - `from:user@example.com` - `to:user2@example.com AND newer_than:7d` - `project proposal has:attachment` - `is:unread -in:sent` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. To prevent overly strict queries, favor concise, keyword-based queries over long subject strings or full sentences. Avoid copying overly detailed subjects from the user prompt verbatim, as this often leads to search misses. Instead, extract the most unique keywords (e.g., subject:amazon \"delivery\" OR \"order\" instead of \"amazon order\"). Use boolean operators to broaden your search coverage. Use OR to search for synonyms or multiple potential senders, and use ( ) for grouping criteria. Note that whitespace between terms acts as an implicit AND.",
+      "description": "Optional. A query string to filter the threads. Natural language queries must be pre-converted into Gmail syntax queries to use this tool. If omitted, all threads (excluding spam and trash by default) are listed. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). Note: Double quotes enforce strict contiguous phrase matching. For topic, discussion, or keyword queries, prefer unquoted keywords (e.g. `partner advertising` instead of `"partner advertising"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `in:LABEL` - Search in specific labels (archive, snoozed, trash, sent, inbox). For example, `in:trash`, `in:inbox`. Note: Archived and sent messages are included by default; use `-in:archive` and `-in:sent` to exclude them. Drafts are always excluded. Use `in:inbox` to restrict search to the inbox only. - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). - `in:sent` - Search in sent messages. - `in:anywhere` - Search across all folders, including Trash. Emails that are spam, confidential, encrypted, or suspicious are still filtered out for security. They are usually removed before the search runs and are then not counted in `omittedContent`, so a missing `omittedContent` does not mean that nothing was filtered. Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:Project Update` - `from:user@example.com` - `to:user2@example.com AND newer_than:7d` - `project proposal has:attachment` - `is:unread -in:sent` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. To prevent overly strict queries, favor concise, keyword-based queries over long subject strings or full sentences. Avoid copying overly detailed subjects from the user prompt verbatim, as this often leads to search misses. Instead, extract the most unique keywords (e.g., `subject:amazon "delivery" OR "order"` instead of `"amazon order"`). Use boolean operators to broaden your search coverage. Use OR to search for synonyms or multiple potential senders, and use ( ) for grouping criteria. Note that whitespace between terms acts as an implicit AND.",
       "type": "string"
     },
     "view": {
-      "description": "Optional. Controls the fields populated for threads in the thread list. Defaults to `THREAD_VIEW_MINIMAL`. `THREAD_VIEW_MINIMAL` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_METADATA_ONLY` returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_IDS_ONLY` returns only `id` on each `Thread` without fetching per-thread message metadata. `THREAD_VIEW_SUMMARY` returns `THREAD_VIEW_MINIMAL` fields with only the most recent message per thread (`messages` has at most 1 entry), plus `messageCount` and `viewUrl` on the thread.",
+      "description": "Optional. Controls the fields populated for threads in the thread list. Defaults to `THREAD_VIEW_MINIMAL`. `THREAD_VIEW_MINIMAL` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_METADATA_ONLY` returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_IDS_ONLY` returns only `id` on each `Thread` without fetching per-thread message metadata. `THREAD_VIEW_SUMMARY` returns `THREAD_VIEW_MINIMAL` fields with only the most recent message per thread (`messages` has at most 1 entry), plus `messageCount` and `viewUrl` on the thread.",
       "enum": [
         "THREAD_VIEW_UNSPECIFIED",
         "THREAD_VIEW_METADATA_ONLY",
@@ -1485,7 +1485,7 @@ Returns a Message object with the `id`, `threadId`, and `viewUrl` (if available)
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -1785,7 +1785,7 @@ Returns a Draft object with the `id`, `threadId`, and `viewUrl` fields populated
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -1992,7 +1992,8 @@ Modifies an existing label's name, color, and visibility settings in the user's 
 Atomically adds and/or removes labels from a specific message in the authenticated user's Gmail account.
 
 Requires at least one of `addLabelIds` or `removeLabelIds` to be provided. Moving an email between labels can be accomplished in a single call by specifying the target label in `addLabelIds` and the current label in `removeLabelIds`.  
-For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PERSONAL` for Primary) is sufficient; Gmail automatically removes the previous category.
+For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PERSONAL` for Primary) is sufficient; Gmail automatically removes the previous category.  
+`TRASH` and `SPAM` cannot be added or removed with this tool.
 
 
 ```yaml
@@ -2001,7 +2002,7 @@ For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PE
   "description": "Request message for UpdateMessageLabels RPC.",
   "properties": {
     "addLabelIds": {
-      "description": "Optional. The IDs of the labels to add. Can be a system label ID (e.g., `INBOX`, `STARRED`, `UNREAD`, `IMPORTANT`) or a user-defined label ID.",
+      "description": "Optional. The IDs of the labels to add. Can be a system label ID (e.g., `INBOX`, `STARRED`, `UNREAD`, `IMPORTANT`) or a user-defined label ID. `TRASH` and `SPAM` cannot be added with this tool.",
       "items": {
         "type": "string"
       },
@@ -2012,7 +2013,7 @@ For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PE
       "type": "string"
     },
     "removeLabelIds": {
-      "description": "Optional. The IDs of the labels to remove. Can be a system label ID or a user-defined label ID.",
+      "description": "Optional. The IDs of the labels to remove. Can be a system label ID (e.g., `INBOX`, `STARRED`, `UNREAD`, `IMPORTANT`) or a user-defined label ID. `TRASH` and `SPAM` cannot be removed with this tool.",
       "items": {
         "type": "string"
       },
@@ -2022,6 +2023,43 @@ For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PE
   "required": [
     "messageId"
   ]
+}
+```
+
+#### `mcp__claude_ai_Gmail__download_gmail_attachment`
+
+Gets the file of an email attachment, such as a PDF, to read or save it. This tool is provided by Anthropic, not by Google: Anthropic reads the attachment from Gmail's API with this Gmail connection. Give the email's messageId, and the attachmentId and filename that get_message or get_thread listed for the attachment. Attachments over 12 MB are refused. That limit is on the file itself, and a size get_message or get_thread lists can be about a third larger, so call this tool even if that size is over 12 MB. If the attachment can't be identified, the reply lists the email's attachments with a number for each; call again with attachmentIndex set to that number.
+
+```yaml
+{
+  "type": "object",
+  "properties": {
+    "messageId": {
+      "type": "string",
+      "description": "The email's ID, as search_threads, get_thread or get_message gave it."
+    },
+    "attachmentId": {
+      "type": "string",
+      "description": "The attachment's ID, as get_message or get_thread listed it."
+    },
+    "filename": {
+      "type": "string",
+      "description": "The attachment's file name, as get_message or get_thread listed it."
+    },
+    "mimeType": {
+      "type": "string",
+      "description": "The attachment's MIME type, as get_message or get_thread listed it."
+    },
+    "attachmentIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The attachment's number in this tool's own list of the email's attachments. Only needed when a reply of this tool asks for it."
+    }
+  },
+  "required": [
+    "messageId"
+  ],
+  "additionalProperties": false
 }
 ```
 
@@ -2183,7 +2221,7 @@ Returns a Draft object with the `id`, `threadId`, and `viewUrl` fields populated
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -2378,6 +2416,43 @@ Deletes a label in the authenticated user's Gmail account.
 }
 ```
 
+#### `mcp__claude_ai_Gmail__download_gmail_attachment`
+
+Gets the file of an email attachment, such as a PDF, to read or save it. This tool is provided by Anthropic, not by Google: Anthropic reads the attachment from Gmail's API with this Gmail connection. Give the email's messageId, and the attachmentId and filename that get_message or get_thread listed for the attachment. Attachments over 12 MB are refused. That limit is on the file itself, and a size get_message or get_thread lists can be about a third larger, so call this tool even if that size is over 12 MB. If the attachment can't be identified, the reply lists the email's attachments with a number for each; call again with attachmentIndex set to that number.
+
+```yaml
+{
+  "type": "object",
+  "properties": {
+    "attachmentId": {
+      "description": "The attachment's ID, as get_message or get_thread listed it.",
+      "type": "string"
+    },
+    "attachmentIndex": {
+      "description": "The attachment's number in this tool's own list of the email's attachments. Only needed when a reply of this tool asks for it.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "filename": {
+      "description": "The attachment's file name, as get_message or get_thread listed it.",
+      "type": "string"
+    },
+    "messageId": {
+      "description": "The email's ID, as search_threads, get_thread or get_message gave it.",
+      "type": "string"
+    },
+    "mimeType": {
+      "description": "The attachment's MIME type, as get_message or get_thread listed it.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "messageId"
+  ],
+  "additionalProperties": false
+}
+```
+
 #### `mcp__claude_ai_Gmail__forward`
 
 Forwards a specific email message in the authenticated user's Gmail account. Optional comments can be added before the forwarded message using `forwardText` for plain text (do NOT format with Markdown) or `htmlBody` for rich HTML. Additional attachments can be included via the `attachments` field (in addition to any attachments on the original message), but the combined size cannot exceed 25MB. Set `includeSignature` to true to append the user's configured Gmail web signature to the forwarded message.
@@ -2451,7 +2526,7 @@ Returns a Message object with the `id`, `threadId`, `originalMessageId`, and `vi
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -2478,7 +2553,7 @@ Returns a Message object with the `id`, `threadId`, `originalMessageId`, and `vi
 
 Retrieves a specific draft email from the authenticated user's Gmail account by ID, including its `viewUrl` for viewing and editing in the Gmail Web UI.
 
-The optional `messageFormat` parameter controls the format of the draft returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `MINIMAL` to return snippet and key headers, `METADATA_ONLY` to exclude snippet, subject, and body, `FULL_CONTENT` for the complete draft including the HTML body, or `RAW` for the raw MIME message content.
+The optional `messageFormat` parameter controls the format of the draft returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `MINIMAL` to return snippet and key headers, `METADATA_ONLY` to exclude snippet, subject, and body, `FULL_CONTENT` for the complete draft including the HTML body, or `RAW` for the raw MIME message content (supported only for simple body-only drafts such as `text/plain`, `text/html`, or `multipart/alternative`; drafts with attachments, inline images, calendar invites, complex multi-part bodies, or large remote-stored bodies return `INVALID_ARGUMENT` - use `PLAIN_TEXT` or `FULL_CONTENT` otherwise).
 
 
 ```yaml
@@ -2490,7 +2565,7 @@ The optional `messageFormat` parameter controls the format of the draft returned
       "type": "string"
     },
     "messageFormat": {
-      "description": "Optional. Specifies the format of the draft returned. Defaults to `PLAIN_TEXT`.",
+      "description": "Optional. Specifies the format of the draft returned. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. `RAW` is only supported for body-only drafts without attachments or non-body MIME parts; use `PLAIN_TEXT` or `FULL_CONTENT` otherwise.",
       "enum": [
         "MESSAGE_FORMAT_UNSPECIFIED",
         "MINIMAL",
@@ -2502,10 +2577,10 @@ The optional `messageFormat` parameter controls the format of the draft returned
       "type": "string",
       "x-google-enum-descriptions": [
         "Defaults to PLAIN_TEXT.",
-        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
-        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all information in `MINIMAL` plus `plaintextBody`, `attachmentIds`, and `attachments` (if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
+        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all populated fields for the message or draft (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `plaintextBody`, `htmlBody`, `viewUrl`, plus `addressDisplayNames`, `attachmentIds`, and `attachments` on messages) if applicable.",
+        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all information in `MINIMAL` plus `plaintextBody` (and `attachmentIds` and `attachments` on messages, if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
         "Returns the raw MIME message content."
       ]
     }
@@ -2526,7 +2601,7 @@ Note: This tool does not support retrieving draft messages. To view drafts, use 
 Key indicators include if the user asks for the full content of a specific message ID returned by a previous search, or if the query asks to inspect a specific individual email rather than an entire thread.  
 Example user prompts are: "Get the full text of message ID 18f123456789abcd.", "Read the latest message in that thread from Alice.", and "What are the attachment names in the email I just received from HR?"
 
-The optional `messageFormat` parameter controls the format of the message returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, viewUrl, labels, timestamp, and size estimate).
+The optional `messageFormat` parameter controls the format of the message returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, sender, recipients, `addressDisplayNames`, `viewUrl`, labels, timestamp, and size estimate; excludes subject, snippet, and body), or `RAW` for the raw MIME message content (supported only for simple body-only messages such as `text/plain`, `text/html`, or `multipart/alternative`; messages with attachments, inline images, calendar invites, complex multi-part bodies, or large remote-stored bodies return `INVALID_ARGUMENT` - use `PLAIN_TEXT` or `FULL_CONTENT` otherwise).
 
 
 ```yaml
@@ -2534,7 +2609,7 @@ The optional `messageFormat` parameter controls the format of the message return
   "type": "object",
   "properties": {
     "messageFormat": {
-      "description": "Optional. Specifies the format of the message returned. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed.",
+      "description": "Optional. Specifies the format of the message returned. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. `RAW` is only supported for body-only messages without attachments or non-body MIME parts; use `PLAIN_TEXT` or `FULL_CONTENT` otherwise.",
       "enum": [
         "MESSAGE_FORMAT_UNSPECIFIED",
         "MINIMAL",
@@ -2546,10 +2621,10 @@ The optional `messageFormat` parameter controls the format of the message return
       "type": "string",
       "x-google-enum-descriptions": [
         "Defaults to PLAIN_TEXT.",
-        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
-        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all information in `MINIMAL` plus `plaintextBody`, `attachmentIds`, and `attachments` (if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
+        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all populated fields for the message or draft (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `plaintextBody`, `htmlBody`, `viewUrl`, plus `addressDisplayNames`, `attachmentIds`, and `attachments` on messages) if applicable.",
+        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable), plus `addressDisplayNames` on messages. Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all information in `MINIMAL` plus `plaintextBody` (and `attachmentIds` and `attachments` on messages, if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`.",
         "Returns the raw MIME message content."
       ]
     },
@@ -2571,7 +2646,7 @@ ATTACHMENTS: this tool gives an attachment's name, not its contents, so if the p
 
 Note: This tool does not support retrieving drafts. Any draft messages within a thread are omitted. To view drafts, use the `list_drafts` tool instead.
 
-The optional `messageFormat` parameter controls the format of the messages returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, viewUrl, labels, timestamp, and size estimate).
+The optional `messageFormat` parameter controls the format of the messages returned. By default (or with `PLAIN_TEXT`), it returns the plain text body without the HTML body. Use `FULL_CONTENT` only when the HTML body is needed. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to include only basic metadata (message ID, thread ID, sender, recipients, `addressDisplayNames`, `viewUrl`, labels, timestamp, and size estimate; excludes subject, snippet, and body).
 
 
 ```yaml
@@ -2579,7 +2654,7 @@ The optional `messageFormat` parameter controls the format of the messages retur
   "type": "object",
   "properties": {
     "messageFormat": {
-      "description": "Optional. Specifies the format of the messages returned within the thread. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. Note: `MINIMAL` format returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `METADATA_ONLY` format returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `FULL_CONTENT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl` (if applicable). `PLAIN_TEXT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `attachments`, `viewUrl` (if applicable, without `htmlBody`).",
+      "description": "Optional. Specifies the format of the messages returned within the thread. Defaults to `PLAIN_TEXT`. Use `FULL_CONTENT` only when the HTML body is needed. Note: `MINIMAL` format returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `METADATA_ONLY` format returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `FULL_CONTENT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl` (if applicable). `PLAIN_TEXT` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `attachments`, `viewUrl` (if applicable, without `htmlBody`).",
       "enum": [
         "MESSAGE_FORMAT_UNSPECIFIED",
         "MINIMAL",
@@ -2590,9 +2665,9 @@ The optional `messageFormat` parameter controls the format of the messages retur
       "type": "string",
       "x-google-enum-descriptions": [
         "Defaults to `PLAIN_TEXT`.",
-        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
-        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
-        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
+        "Returns all message fields (`id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `attachmentIds`, `plaintextBody`, `htmlBody`, `attachments`, `viewUrl`) if applicable.",
+        "Returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). Omits `subject`, `snippet`, `plaintextBody`, `htmlBody`, `attachmentIds`, `attachments`.",
         "Returns all information in `MINIMAL` plus `plaintextBody`, `attachmentIds`, and `attachments` (if applicable). If plain text body is not available, converts the HTML body to plain text/markdown. Omits `htmlBody`."
       ]
     },
@@ -2689,11 +2764,11 @@ Note: An empty JSON object `{}` represents zero matching items, not an error.
       "type": "integer"
     },
     "pageToken": {
-      "description": "Optional. A token received from a previous `list_drafts` call to retrieve the next page of results. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `ListDraft` call left off, especially when the number of drafts matching the query exceeds the `pageSize` limit.",
+      "description": "Optional. A token received from a previous `list_drafts` call to retrieve the next page of results. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `list_drafts` call left off, especially when the number of drafts matching the query exceeds the `pageSize` limit.",
       "type": "string"
     },
     "query": {
-      "description": "Optional. A query string to filter the drafts. Natural language queries must be pre-converted into Gmail compatible syntax queries to use this tool. If omitted, all drafts (excluding spam and trash by default) are listed. The tool inherently only searches for drafts. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `in:LABEL` - Search in specific labels (archive, snoozed, trash, sent, inbox, important, starred). For example, `in:trash`, `in:inbox`. Note: Drafts, archived, and sent messages are included by default; use `-in:draft`, `-in:archive`, and `-in:sent` to exclude them. Use `in:inbox` to restrict search to the inbox only. - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:OneMCP Update` - `from:gduser1@workspacesamples.dev` - `to:gduser2@workspacesamples.dev AND newer_than:7d` - `project proposal has:attachment` - `is:unread` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. Note: If we want to ensure all drafts for the query are returned, we can paginate the results by making repeated calls to the tool until the response contains an empty list of drafts.",
+      "description": "Optional. A query string to filter the drafts. Natural language queries must be pre-converted into Gmail compatible syntax queries to use this tool. If omitted, all drafts (excluding spam and trash by default) are listed. The tool inherently only searches for drafts. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:Project Update` - `from:gduser1@workspacesamples.dev` - `to:gduser2@workspacesamples.dev AND newer_than:7d` - `project proposal has:attachment` - `is:unread` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. Note: To retrieve all drafts matching the query, paginate by passing the returned `nextPageToken` in `pageToken` until `nextPageToken` is absent. A page may return an empty `drafts` list while `nextPageToken` is still present if matching drafts were omitted by security or policy filters.",
       "type": "string"
     },
     "view": {
@@ -2857,7 +2932,7 @@ Returns a Message object with the `id`, `threadId`, and `viewUrl` (if available)
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -2909,15 +2984,15 @@ Note: An empty JSON object `{}` represents zero matching items, not an error.
       "type": "integer"
     },
     "pageToken": {
-      "description": "Optional. Page token to retrieve a specific page of results in the list. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `SearchThreads` call left off, especially when the number of threads matching the query exceeds the `pageSize` limit.",
+      "description": "Optional. Page token to retrieve a specific page of results in the list. Leave empty to fetch the first page. This is primarily used for pagination to continue fetching results from where the previous `search_threads` call left off, especially when the number of threads matching the query exceeds the `pageSize` limit.",
       "type": "string"
     },
     "query": {
-      "description": "Optional. A query string to filter the threads. Natural language queries must be pre-converted into Gmail syntax queries to use this tool. If omitted, all threads (excluding spam and trash by default) are listed. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). Note: Double quotes enforce strict contiguous phrase matching. For topic, discussion, or keyword queries, prefer unquoted keywords (e.g. `partner advertising` instead of `"partner advertising"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `in:LABEL` - Search in specific labels (archive, snoozed, trash, sent, inbox). For example, `in:trash`, `in:inbox`. Note: Archived and sent messages are included by default; use `-in:archive` and `-in:sent` to exclude them. Drafts are always excluded. Use `in:inbox` to restrict search to the inbox only. - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). - `in:sent` - Search in sent messages. - `in:anywhere` - Search across all folders, including Trash. Emails that are spam, confidential, encrypted, or suspicious are still filtered out for security. They are usually removed before the search runs and are then not counted in `omittedContent`, so a missing `omittedContent` does not mean that nothing was filtered. Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:OneMCP Update` - `from:user@example.com` - `to:user2@example.com AND newer_than:7d` - `project proposal has:attachment` - `is:unread -in:sent` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. To prevent overly strict queries, favor concise, keyword-based queries over long subject strings or full sentences. Avoid copying overly detailed subjects from the user prompt verbatim, as this often leads to search misses. Instead, extract the most unique keywords (e.g., subject:amazon \"delivery\" OR \"order\" instead of \"amazon order\"). Use boolean operators to broaden your search coverage. Use OR to search for synonyms or multiple potential senders, and use ( ) for grouping criteria. Note that whitespace between terms acts as an implicit AND.",
+      "description": "Optional. A query string to filter the threads. Natural language queries must be pre-converted into Gmail syntax queries to use this tool. If omitted, all threads (excluding spam and trash by default) are listed. Supported Operators by Category: Sender & Recipient: - `from:EMAIL` - Sent from a specific person. - `to:EMAIL` - Sent to a specific person. - `cc:EMAIL` - Specific people in Cc. - `bcc:EMAIL` - Specific people in Bcc. - `deliveredto:EMAIL` - Delivered to a specific address. - `list:EMAIL` - From a specific mailing list. Time & Date: - `after:YYYY/MM/DD` / `newer:YYYY/MM/DD` - Received after a date (evaluates against midnight 00:00:00 of that day, inclusive). - `before:YYYY/MM/DD` / `older:YYYY/MM/DD` - Received before a date (evaluates against midnight 00:00:00 of that day, exclusive; excludes that day). To search through a specific day D (or for a single day D), set `before:` to the day after (for example, `after:2026/02/01 before:2026/02/02` for Feb 1, or `after:2026/02/01 before:2026/02/06` for Feb 1-5). - `older_than:DURATION` - Older than a duration (for example, `1y`, `2d`). - `newer_than:DURATION` - Newer than a duration. Content: - `subject:WORDS` - Words in the subject line. - `has:TYPE` - Has specific content types (attachment, drive, youtube, document). - `filename:NAME` - Attachment with a specific name or type. - `"PHRASE"` - Search for an exact word or phrase. (for example, `"holiday"`, `"holiday vacation"`). Note: Double quotes enforce strict contiguous phrase matching. For topic, discussion, or keyword queries, prefer unquoted keywords (e.g. `partner advertising` instead of `"partner advertising"`). - `+WORD` - Match a word exactly. (for example, `+holiday`, `+unicorn`) - `rfc822msgid:ID` - Specific message ID header. - `AROUND N` - Find words near each other (for example, `holiday AROUND 10 vacation`). Labels & Categories: - `label:NAME` - Under a specific label, matched by its display name (the `name` from `list_labels`), for example `label:wins`. Label IDs such as `Label_123` match nothing. Quote a name that contains spaces (`label:"Board Prep"`) or replace its spaces and `/` with `-` (`label:board-prep`). - `category:NAME` - In a category (primary, social, promotions, updates, forums, reservations, purchases). - `in:LABEL` - Search in specific labels (archive, snoozed, trash, sent, inbox). For example, `in:trash`, `in:inbox`. Note: Archived and sent messages are included by default; use `-in:archive` and `-in:sent` to exclude them. Drafts are always excluded. Use `in:inbox` to restrict search to the inbox only. - `has:userlabels` - Has any user labels. - `has:nouserlabels` - Does not have any user labels. - `has:*-star` - Specific star colors (if enabled, for example, `has:yellow-star`). - `in:sent` - Search in sent messages. - `in:anywhere` - Search across all folders, including Trash. Emails that are spam, confidential, encrypted, or suspicious are still filtered out for security. They are usually removed before the search runs and are then not counted in `omittedContent`, so a missing `omittedContent` does not mean that nothing was filtered. Status: - `is:STATUS` - Search by status (important, starred, unread, read, muted). Size: - `size:BYTES` - Specific size in bytes. - `larger:SIZE` / `smaller:SIZE` - Larger or smaller than a size (for example, `10M` for 10 MB). Logic & Grouping: - `AND` - Match all criteria (default behavior). - `OR` or `{ }` - Match one or more criteria (for example, `from:amy OR from:david`, `{from:amy from:david}`). - `-` (minus) - Exclude criteria (for example, `-movie`). - `( )` - Group multiple search terms (for example, `subject:(dinner film)`). Examples: - `subject:Project Update` - `from:user@example.com` - `to:user2@example.com AND newer_than:7d` - `project proposal has:attachment` - `is:unread -in:sent` A space or a dash (`-`) separates numbers, while a dot (`.`) is treated as a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. To search for hyphenated or dotted identifiers (such as order numbers, tracking IDs, or invoice codes like `INV-12345`), enclose them in double quotes (e.g., `"INV-12345"` or `"01.2047-100"`) so the dash is not interpreted as a negation operator and exact phrase matching is preserved. To prevent overly strict queries, favor concise, keyword-based queries over long subject strings or full sentences. Avoid copying overly detailed subjects from the user prompt verbatim, as this often leads to search misses. Instead, extract the most unique keywords (e.g., `subject:amazon "delivery" OR "order"` instead of `"amazon order"`). Use boolean operators to broaden your search coverage. Use OR to search for synonyms or multiple potential senders, and use ( ) for grouping criteria. Note that whitespace between terms acts as an implicit AND.",
       "type": "string"
     },
     "view": {
-      "description": "Optional. Controls the fields populated for threads in the thread list. Defaults to `THREAD_VIEW_MINIMAL`. `THREAD_VIEW_MINIMAL` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_METADATA_ONLY` returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_IDS_ONLY` returns only `id` on each `Thread` without fetching per-thread message metadata. `THREAD_VIEW_SUMMARY` returns `THREAD_VIEW_MINIMAL` fields with only the most recent message per thread (`messages` has at most 1 entry), plus `messageCount` and `viewUrl` on the thread.",
+      "description": "Optional. Controls the fields populated for threads in the thread list. Defaults to `THREAD_VIEW_MINIMAL`. `THREAD_VIEW_MINIMAL` returns `id`, `snippet`, `subject`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_METADATA_ONLY` returns `id`, `sender`, `toRecipients`, `ccRecipients`, `bccRecipients`, `addressDisplayNames`, `date`, `labelIds`, `viewUrl` (if applicable). `THREAD_VIEW_IDS_ONLY` returns only `id` on each `Thread` without fetching per-thread message metadata. `THREAD_VIEW_SUMMARY` returns `THREAD_VIEW_MINIMAL` fields with only the most recent message per thread (`messages` has at most 1 entry), plus `messageCount` and `viewUrl` on the thread.",
       "enum": [
         "THREAD_VIEW_UNSPECIFIED",
         "THREAD_VIEW_METADATA_ONLY",
@@ -3023,7 +3098,7 @@ Returns a Message object with the `id`, `threadId`, and `viewUrl` (if available)
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -3314,7 +3389,7 @@ Returns a Draft object with the `id`, `threadId`, and `viewUrl` fields populated
           "type": "string"
         },
         "id": {
-          "description": "Optional. Output only. When present, contains the ID of an external attachment that can be retrieved in a separate `GetMessageAttachment` request.",
+          "description": "Output only. When present, contains the ID of an external attachment.",
           "readOnly": true,
           "type": "string"
         },
@@ -3472,7 +3547,8 @@ Modifies an existing label's name, color, and visibility settings in the user's 
 Atomically adds and/or removes labels from a specific message in the authenticated user's Gmail account.
 
 Requires at least one of `addLabelIds` or `removeLabelIds` to be provided. Moving an email between labels can be accomplished in a single call by specifying the target label in `addLabelIds` and the current label in `removeLabelIds`.  
-For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PERSONAL` for Primary) is sufficient; Gmail automatically removes the previous category.
+For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PERSONAL` for Primary) is sufficient; Gmail automatically removes the previous category.  
+`TRASH` and `SPAM` cannot be added or removed with this tool.
 
 
 ```yaml
@@ -3480,7 +3556,7 @@ For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PE
   "type": "object",
   "properties": {
     "addLabelIds": {
-      "description": "Optional. The IDs of the labels to add. Can be a system label ID (e.g., `INBOX`, `STARRED`, `UNREAD`, `IMPORTANT`) or a user-defined label ID.",
+      "description": "Optional. The IDs of the labels to add. Can be a system label ID (e.g., `INBOX`, `STARRED`, `UNREAD`, `IMPORTANT`) or a user-defined label ID. `TRASH` and `SPAM` cannot be added with this tool.",
       "items": {
         "type": "string"
       },
@@ -3491,7 +3567,7 @@ For inbox category tabs, adding the target `CATEGORY_*` label (e.g. `CATEGORY_PE
       "type": "string"
     },
     "removeLabelIds": {
-      "description": "Optional. The IDs of the labels to remove. Can be a system label ID or a user-defined label ID.",
+      "description": "Optional. The IDs of the labels to remove. Can be a system label ID (e.g., `INBOX`, `STARRED`, `UNREAD`, `IMPORTANT`) or a user-defined label ID. `TRASH` and `SPAM` cannot be removed with this tool.",
       "items": {
         "type": "string"
       },

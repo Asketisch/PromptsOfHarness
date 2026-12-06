@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-rp6j9mvq.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-fw1dn082.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "jv"
-  - var_1: "py"
-  - var_2: "Wh"
-  - var_3: "py"
+  - var_0: "IT"
+  - var_1: "Vy"
+  - var_2: "wg"
+  - var_3: "Vy"
 -->
 Create or update a memory document with full content, in the memory store named by store (call ${var_0} with no arguments to see the stores available in this session). Overwrites if the path already exists: content replaces the ENTIRE document — this is not an append or a patch. Include every existing line you intend to keep; any line you omit is deleted. Use this to save durable knowledge about the project and how to work in it — not transient task state. Always pass if_version: the version token from your most recent ${var_1} or ${var_2} of this path, or the literal word new (without quotes) for a file that does not yet exist. The listing shows paths but not version tokens, so for any file already there you must ${var_3} it first. Writes with if_version=new to an existing path are rejected so you can't overwrite content you haven't seen. Both the rejection and a version conflict return the current content (when it is within the read cap) so you can merge and retry; an oversized document's content is withheld and must be replaced wholesale. The result includes the new version token for follow-up writes. Never write secrets or credentials into a memory — project stores are shared with every collaborator, and such writes are refused in every store.

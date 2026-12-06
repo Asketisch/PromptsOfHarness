@@ -1,13 +1,13 @@
 <!--
-source_module: "/$bunfs/root/chunk-va8t11e1.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-1qtd0x3y.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "W(n)"
-  - var_1: "we"
-  - var_2: "Me"
-  - var_3: "Ee"
-  - var_4: "Ae(\"the same\")"
-  - var_5: "$e(e,10)(n,xe)"
+  - var_0: "D(o)"
+  - var_1: "oe"
+  - var_2: "De"
+  - var_3: "ce"
+  - var_4: "ge(\"the same\")"
+  - var_5: "Le(e,10)(o,we)"
 -->
 `high effort → 4 inline angles (bugs + conventions) → dedup (no verify) → ${var_0}`
 

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-6kybynmr.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-2gftnqfx.js"
+ccVersion: "2.1.337"
 -->
 Re-query the tool lists of connected MCP servers and update the available tools.
 

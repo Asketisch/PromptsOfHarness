@@ -1,11 +1,11 @@
 ---
 tool: ask-user-question
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/ask-user-question/ask-user.md
+source_path: packages/agent-core-v2/src/features/interaction/tools/ask-user-question/ask-user.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/ask-user-question/ask-user.md
-  - packages/agent-core-v2/src/agent/tools/ask-user-question/ask-user-question.ts
-  - packages/agent-core-v2/src/agent/tools/ask-user-question/askUserQuestionTool.ts
+  - packages/agent-core-v2/src/features/interaction/tools/ask-user-question/ask-user.md
+  - packages/agent-core-v2/src/features/interaction/tools/ask-user-question/ask-user-question.ts
+  - packages/agent-core-v2/src/features/interaction/tools/ask-user-question/askUserQuestionTool.ts
 schema_origin: markdown-and-zod
 output_contract: tool-result-with-metadata
 ---

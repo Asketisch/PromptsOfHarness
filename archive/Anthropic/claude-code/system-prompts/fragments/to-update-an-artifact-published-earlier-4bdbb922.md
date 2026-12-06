@@ -1,9 +1,9 @@
 <!--
-source_module: "/$bunfs/root/chunk-mhma1ehy.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-pw5y0g4q.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "t?Fed:\"\""
-  - var_1: "xed(t)"
+  - var_0: "t?qPd:\"\""
+  - var_1: "$Pd(t)"
   - var_2: "e?b:C"
 -->
 **To update** an artifact published earlier in this conversation, Claude calls Artifact again with the same file path, which redeploys it to the same URL. A different path creates a new URL, so Claude changes the path only when it wants a separate artifact.${var_0}${var_1}

@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-sr21ar2e.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-dcwgpn60.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "s"
+  - var_0: "\"[SCHEDULED TASK - AUTOMATED FIRING OF A CONFIGURED PROMPT]\""
 -->
 ${var_0}
 This turn was started automatically by a schedule, not typed live by the user.

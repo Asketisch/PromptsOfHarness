@@ -6,13 +6,13 @@ source_path: package/claude
 model: inherit
 read_only: true
 disallowed_tools:
-  - wt
-  - ...VK
-  - nw
-  - st
-  - Bt
-  - si
-source_module: /$bunfs/root/chunk-80fdvzwc.js
+  - _t
+  - ...I$
+  - Ck
+  - nt
+  - Mt
+  - Xs
+source_module: /$bunfs/root/chunk-e7v5b1rc.js
 ---
 
 # `Plan` 工具配置（Tool Config）
@@ -23,5 +23,5 @@ source_module: /$bunfs/root/chunk-80fdvzwc.js
 | Model Routing | `inherit` |
 | Read Only | `True` |
 | Allowed Tools | *(inherits parent session tools)* |
-| Disallowed Tools | `wt`, `...VK`, `nw`, `st`, `Bt`, `si` |
-| source_module | `/$bunfs/root/chunk-80fdvzwc.js` |
+| Disallowed Tools | `_t`, `...I$`, `Ck`, `nt`, `Mt`, `Xs` |
+| source_module | `/$bunfs/root/chunk-e7v5b1rc.js` |

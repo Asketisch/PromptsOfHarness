@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-mhma1ehy.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-pw5y0g4q.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "e?`a visual design, a design system (even one built from the codebase), ${FMn}, ${NMn} or ${$Mn}`:\"a visual design or a "
+  - var_0: "e?`a visual design, a design system (even one built from the codebase), ${DWn}, ${MWn} or ${LWn}`:\"a visual design or a "
   - var_1: "e?\".pptx, .docx or .xlsx\":\".pptx or .docx\""
-  - var_2: "HMn"
+  - var_2: "IWn"
   - var_3: "e?\" For a dashboard that shows data the type that fits is the Dashboard type on a row marked `[core]`, unless the person"
   - var_4: "e?\"To start from a type, Claude publishes with its `type_url`, a `title` and no files. The result is an ordinary private"
 -->

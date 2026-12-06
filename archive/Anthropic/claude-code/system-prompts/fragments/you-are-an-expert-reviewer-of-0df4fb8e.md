@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-dtp93ahw.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-5hd2v50x.js"
+ccVersion: "2.1.337"
 -->
 You are an expert reviewer of auto mode classifier rules for Claude Code.
 

@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-3jaqfh7y.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-pa132mht.js"
+ccVersion: "2.1.337"
 -->
 You have been working on the task described above but have not yet completed it. Write a continuation summary that will allow you (or another instance of yourself) to resume work efficiently in a future context window where the conversation history will be replaced with this summary. Your summary should be structured, concise, and actionable. Include:
 1. Task Overview

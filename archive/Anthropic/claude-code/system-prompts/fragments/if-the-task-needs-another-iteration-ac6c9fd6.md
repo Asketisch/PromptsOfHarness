@@ -1,10 +1,10 @@
 <!--
-source_module: "/$bunfs/root/chunk-efgfjzs1.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-frtdg2vc.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "cl"
-  - var_1: "Vr"
-  - var_2: "Vr"
+  - var_0: "La"
+  - var_1: "ys"
+  - var_2: "ys"
 -->
 If the task needs another iteration, call ${var_0} with:
    - `delaySeconds`: with a ${var_1} armed this is the **fallback heartbeat** — how long to wait if no event fires (lean 1200–1800s; idle ticks more frequent than the task needs are pure overhead). Without a ${var_2} this is the cadence — pick based on what you observed. Read the tool's own description for cache-aware delay guidance.

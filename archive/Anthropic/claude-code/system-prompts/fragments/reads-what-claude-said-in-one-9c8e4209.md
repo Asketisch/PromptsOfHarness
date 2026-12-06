@@ -1,8 +1,8 @@
 <!--
-source_module: "/$bunfs/root/chunk-eycvw9wj.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-sn2bexct.js"
+ccVersion: "2.1.337"
 expressions:
-  - var_0: "xc"
+  - var_0: "yc"
 -->
 Reads what Claude said in one of your user's own cloud sessions, and whether that session is still working. Your user's messages there, tool calls, tool output and subagents' text are left out.
 

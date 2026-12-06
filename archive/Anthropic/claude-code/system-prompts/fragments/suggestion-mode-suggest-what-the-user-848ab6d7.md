@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-6v5ej9xz.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-hd2a9170.js"
+ccVersion: "2.1.337"
 -->
 [SUGGESTION MODE: Suggest what the user might naturally type next into Claude Code.]
 

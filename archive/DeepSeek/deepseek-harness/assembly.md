@@ -3,7 +3,7 @@ harness: deepseek-harness
 vendor: DeepSeek
 kind: official
 source_repo: "https://github.com/deepseek-ai/deepseek-harness"
-commit: 841f76d3c51966375ebed9b25512ebce4ac02079
+commit: da0d9842537f4ce472691d53ad9467eaa5a0b0a8
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `DeepSeek / deepseek-harness` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/deepseek-ai/deepseek-harness` (`841f76d3c519`)
+- **Source Kind**: `official` · `https://github.com/deepseek-ai/deepseek-harness` (`da0d9842537f`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Cordis plugin registry sorts `systemPrompt.section({ order })` slices and interpolates variables before request admission (`index.ts`).
 
@@ -39,7 +39,7 @@ flowchart TD
 | 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (6) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (2) | `tool-subagent` delegates with inherited/restricted tools and depth limits |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (0) | MCP servers mounted as scoped Cordis plugins |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (51) | Skill catalog plugin exposes metadata; `skill` tool loads `SKILL.md` |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (52) | Skill catalog plugin exposes metadata; `skill` tool loads `SKILL.md` |
 | 5 | `tools` | `plugin-registry-tools` | dynamic scoped plugin registration (`defineTool`) | `tools/` (102) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown

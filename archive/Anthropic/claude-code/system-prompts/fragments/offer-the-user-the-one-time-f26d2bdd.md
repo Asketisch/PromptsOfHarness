@@ -1,6 +1,6 @@
 <!--
-source_module: "/$bunfs/root/chunk-eycvw9wj.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-c0krep5q.js"
+ccVersion: "2.1.337"
 -->
 Offer the user the one-time setup of Claude in Chrome so this task can use their own signed-in browser: their accounts, cookies and open tabs. The call shows the user a setup card and blocks until they respond.
 

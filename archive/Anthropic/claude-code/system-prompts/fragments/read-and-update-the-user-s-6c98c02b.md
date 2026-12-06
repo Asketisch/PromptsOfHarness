@@ -1,9 +1,9 @@
 <!--
-source_module: "/$bunfs/root/chunk-6y431c3w.js"
-ccVersion: "2.1.334"
+source_module: "/$bunfs/root/chunk-mza6m6xk.js"
+ccVersion: "2.1.337"
 expressions:
   - var_0: "e?t:\"\""
-  - var_1: "b8e"
+  - var_1: "Ret"
 -->
 Read and update the user's claude.ai/design design-system projects through their claude.ai login (or, for sessions without one, a dedicated design authorization from /design-login). Use this only with the /design-sync skill, which the user starts, to keep a local component library in sync with one of those projects — incrementally, one component at a time, never as a wholesale replace.${var_0}
 

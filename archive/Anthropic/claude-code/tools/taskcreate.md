@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.1.md
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
@@ -30,7 +29,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `TaskCreateInput` / `TaskCreateOutput`.
 
-### cloud-fable-5.1
+### cloud-fable-5.2
 
 Use this tool to create a structured task list for your current coding session. This helps you track progress, organize complex tasks, and demonstrate thoroughness to the user.  
 It also helps the user understand the progress of the task and overall progress of their requests.

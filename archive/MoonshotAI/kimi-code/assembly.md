@@ -3,7 +3,7 @@ harness: kimi-code
 vendor: MoonshotAI
 kind: official
 source_repo: "https://github.com/MoonshotAI/kimi-code"
-commit: 701c7d609785f220969d6a26e3bd2f6c011a3250
+commit: c2dcfe7280189f02561ee1f488958d3681ec792c
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `MoonshotAI / kimi-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/MoonshotAI/kimi-code` (`701c7d609785`)
+- **Source Kind**: `official` · `https://github.com/MoonshotAI/kimi-code` (`c2dcfe728018`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `profile-shared.ts` interpolates `${role_additional}`, `${coding_section}`, `${delivering_work_section}`, `${agents_section}`, `# Skills`.
 
@@ -40,7 +40,7 @@ flowchart TD
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (6) | `profiles.ts` registers `coder` and read-only `explore` |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (0) | Granted via `mcp__*` tool pattern in writable profiles |
 | 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (10) | `# Skills` section prose + `${skills}` list; `Skill` tool loads content |
-| 5 | `tools` | `api-tools-array` | eager filtered per AgentProfile (`AGENT_TOOLS` / `EXPLORE_TOOLS`) | `tools/` (40) | Function definitions & parameter schemas |
+| 5 | `tools` | `api-tools-array` | eager filtered per AgentProfile (`AGENT_TOOLS` / `EXPLORE_TOOLS`) | `tools/` (27) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown
 
