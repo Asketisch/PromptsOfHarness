@@ -31,9 +31,11 @@ KIMI_EVIDENCE = {
     KIMI + '_base/utils/render-prompt.ts':
         'faacfccd4024d0f78963f866dcf5c5296570689e3e7c4d7579d0b966c5f4347a',
     KIMI_PROFILE + 'profile-shared.ts':
-        'e89316adb7ff578480520ea1527c1fb7026438957901904bbe651af6c9a345d4',
+        '5fe6f5814b82475ebb10fec31c20d14dbac2b8c5001c58157b44c4e5931b1c0b',
+    KIMI_PROFILE + 'organizationInstructions.ts':
+        'dd645de0a76782732b689fe76ffea8e96bc762b0e890cc85110df79a99388db5',
     KIMI + 'session/agentLifecycle/profile/profiles.ts':
-        'ca88c1c4034e2e06a5ba9cc2b99e20cba28d7bb29a135a98d60885caaa3c4ba3',
+        '7b0df7f11f9606866c3e49edf5b4e11915815b115645fa9e8f33ceb7339967e9',
 }
 
 
@@ -147,28 +149,38 @@ def kimi_assembled(read_blob):
     base = require_text(read_blob, source_path)
     shared_path = KIMI_PROFILE + 'profile-shared.ts'
     shared = require_text(read_blob, shared_path)
-    def constant(name):
-        match = re.search(rf'^(?:export )?const {name}\s*=\s*({JS_EXPRESSION});', shared, re.M)
+    org_path = KIMI_PROFILE + 'organizationInstructions.ts'
+    org = require_text(read_blob, org_path)
+    def constant(source, name):
+        match = re.search(rf'^(?:export )?const {name}\s*=\s*({JS_EXPRESSION});', source, re.M)
         if match is None:
             raise ValueError(f'Kimi default guidance changed: {name}')
         return _decode_js(match[1])
     def conditional(flag, text):
         return '{{#if ' + flag + '}}' + text + '{{/if}}'
+    org_hint = constant(org, 'ORGANIZATION_INSTRUCTIONS_HINT')
+    org_tag = constant(org, 'ORGANIZATION_INSTRUCTIONS_TAG')
     skills = ('\n\n# Skills\n\n' +
-              conditional('skill_tool_active', constant('SKILLS_SECTION_PROSE')) +
-              conditional('skill_tool_inactive', constant('SKILLS_SECTION_INACTIVE_PROSE')) +
+              conditional('skill_tool_active', constant(shared, 'SKILLS_SECTION_PROSE')) +
+              conditional('skill_tool_inactive', constant(shared, 'SKILLS_SECTION_INACTIVE_PROSE')) +
               '\n\n${skills}\n\n')
     slots = {
         'role_additional': '',
-        'product_name': constant('DEFAULT_PRODUCT_NAME'),
-        'reply_style_guide': constant('DEFAULT_REPLY_STYLE_GUIDE'),
-        'notify_user_guidance': conditional('notify_user_active', ' ' + constant('NOTIFY_USER_GUIDANCE')),
-        'plan_mode_guidance': conditional('plan_mode_available', constant('PLAN_MODE_GUIDANCE') + '\n\n'),
-        'todo_list_guidance': conditional('todo_list_active', constant('TODO_LIST_GUIDANCE') + '\n\n'),
-        'windows_notes': conditional('windows', '\n\n' + constant('WINDOWS_NOTES') + '\n\n'),
-        'additional_dirs_section': conditional('additional_dirs_present', '\n\n## Additional Directories\n\n' + constant('ADDITIONAL_DIRS_SECTION_PROSE') + '\n\n${additional_dirs_info}\n\n'),
+        'product_name': constant(shared, 'DEFAULT_PRODUCT_NAME'),
+        'reply_style_guide': constant(shared, 'DEFAULT_REPLY_STYLE_GUIDE'),
+        'notify_user_guidance': conditional('notify_user_active', ' ' + constant(shared, 'NOTIFY_USER_GUIDANCE')),
+        'plan_mode_guidance': conditional('plan_mode_available', constant(shared, 'PLAN_MODE_GUIDANCE') + '\n\n'),
+        'todo_list_guidance': conditional('todo_list_active', constant(shared, 'TODO_LIST_GUIDANCE') + '\n\n'),
+        'windows_notes': conditional('windows', '\n\n' + constant(shared, 'WINDOWS_NOTES') + '\n\n'),
+        'additional_dirs_section': conditional('additional_dirs_present', '\n\n## Additional Directories\n\n' + constant(shared, 'ADDITIONAL_DIRS_SECTION_PROSE') + '\n\n${additional_dirs_info}\n\n'),
+        'organization_section': conditional(
+            'organization_instructions_present',
+            f'# Organization Instructions\n\n{org_hint}\n\n<{org_tag}>\n'
+            '${organization_instructions}\n'
+            f'</{org_tag}>\n\n',
+        ),
         'skills_section': conditional('skills_present', skills),
-        'plugin_sections': conditional('plugin_sections_present', '\n\n# Plugin Instructions\n\n' + constant('PLUGIN_SECTIONS_PROSE') + '\n\n${plugin_sections}\n\n'),
+        'plugin_sections': conditional('plugin_sections_present', '\n\n# Plugin Instructions\n\n' + constant(shared, 'PLUGIN_SECTIONS_PROSE') + '\n\n${plugin_sections}\n\n'),
         'coding_section': require_text(read_blob, KIMI_PROFILE + 'coding.md') + '\n',
         'delivering_work_section': require_text(read_blob, KIMI_PROFILE + 'delivering-work.md') + '\n',
         'agents_section': require_text(read_blob, KIMI_PROFILE + 'project-information.md').replace(
@@ -184,7 +196,7 @@ def kimi_assembled(read_blob):
     return [assembled(
         'kimi-default-agent-template', text, source_path,
         '默认可写 agent 的 system 模板：按源码顺序嵌入编码、交付、项目说明及各工具条件指导，并使用默认产品名和回复风格。'
-        '花括号标注互斥或可选条件，环境、用户配置、项目文件、技能清单和插件内容由运行时提供。',
+        '花括号标注互斥或可选条件，环境、用户配置、项目文件、技能清单、插件内容和组织级指令由运行时提供。',
         [*KIMI_EVIDENCE, *[KIMI_PROFILE + name for name in (
             'coding.md', 'delivering-work.md', 'project-information.md',
         )]],

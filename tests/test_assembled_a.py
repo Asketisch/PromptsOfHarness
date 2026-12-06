@@ -46,7 +46,7 @@ class AssembledPromptTests(unittest.TestCase):
     def test_kimi_expands_verified_static_sections_in_place(self):
         p = assembled_a.KIMI_PROFILE
         blobs = {
-            p + 'system.md': b'${product_name} ${reply_style_guide}${role_additional}${coding_section}A\n${delivering_work_section}B\n${agents_section}${skills_section}',
+            p + 'system.md': b'${product_name} ${reply_style_guide}${role_additional}${coding_section}A\n${delivering_work_section}B\n${organization_section}${agents_section}${skills_section}',
             p + 'profile-shared.ts': b'\n'.join((
                 f"const {name} = 'VALUE_{name}';".encode() for name in (
                     'DEFAULT_PRODUCT_NAME', 'DEFAULT_REPLY_STYLE_GUIDE', 'NOTIFY_USER_GUIDANCE',
@@ -54,6 +54,10 @@ class AssembledPromptTests(unittest.TestCase):
                     'ADDITIONAL_DIRS_SECTION_PROSE', 'SKILLS_SECTION_PROSE',
                     'SKILLS_SECTION_INACTIVE_PROSE', 'PLUGIN_SECTIONS_PROSE',
                 )
+            )),
+            p + 'organizationInstructions.ts': b'\n'.join((
+                b'export const ORGANIZATION_INSTRUCTIONS_HINT =\n  "VALUE_HINT";',
+                b"export const ORGANIZATION_INSTRUCTIONS_TAG = 'organizationInstructions';",
             )),
             p + 'coding.md': b'coding',
             p + 'delivering-work.md': b'${plan_mode_guidance}delivery',
@@ -63,6 +67,7 @@ class AssembledPromptTests(unittest.TestCase):
             artifact, = assembled_a.extract('kimi-code', blobs.get, [])
             self.assertTrue(artifact['text'].startswith('VALUE_DEFAULT_PRODUCT_NAME VALUE_DEFAULT_REPLY_STYLE_GUIDEcoding\nA'))
             self.assertIn('{{#if plan_mode_available}}VALUE_PLAN_MODE_GUIDANCE', artifact['text'])
+            self.assertIn('{{#if organization_instructions_present}}# Organization Instructions\n\nVALUE_HINT\n\n<organizationInstructions>\n${organization_instructions}\n</organizationInstructions>', artifact['text'])
             self.assertIn('project. If you change anything an `AGENTS.md` documents', artifact['text'])
             self.assertIn('{{#if skills_present}}', artifact['text'])
             self.assertIn('VALUE_SKILLS_SECTION_PROSE', artifact['text'])
