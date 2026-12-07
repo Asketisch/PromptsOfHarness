@@ -3,7 +3,7 @@ harness: muse-web
 vendor: Meta
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: 4426e53a87465a4e96212f7c7d24b8825eac77c3
+commit: dc6d947062e54edc7f6859d51c61183ba31a0f85
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Meta / muse-web` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`4426e53a8746`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`dc6d947062e5`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot archive; see `system-prompts/` and upstream repository sources.
 

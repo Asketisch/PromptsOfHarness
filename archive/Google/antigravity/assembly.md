@@ -3,7 +3,7 @@ harness: antigravity
 vendor: Google
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: 4426e53a87465a4e96212f7c7d24b8825eac77c3
+commit: dc6d947062e54edc7f6859d51c61183ba31a0f85
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Google / antigravity` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`4426e53a8746`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`dc6d947062e5`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot: `# System Instruction` + Artifact/Scratch guidelines + `<serverName>` MCP sections + `# Tools` JSON declarations.
 
@@ -39,7 +39,7 @@ flowchart TD
 | 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (2) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (0) | Inline `Available subagents` documentation + `invoke_subagent` |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (2) | Per-server `# <server>` instruction sections |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (54) | Inline `<skills>` metadata table (name, path, description) |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (56) | Inline `<skills>` metadata table (name, path, description) |
 | 5 | `tools` | `genai-json-declarations` | eager core tools | `tools/` (22) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown

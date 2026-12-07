@@ -16,7 +16,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-Send a message to another agent, such as a subagent or a peer. Not a channel to the user.
+Send a message to another agent (parent, subagent, or peer). Not a channel to the user.
 
 ## 2. Input Schema（入参）
 

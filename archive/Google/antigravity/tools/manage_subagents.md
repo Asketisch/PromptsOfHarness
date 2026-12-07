@@ -16,7 +16,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-Manage the direct subagents of this conversation. 'list' reports each one's conversationId (the id used to kill or message it) and live state. Killing a subagent also kills its descendants and deletes their branched workspaces; logs and artifacts are preserved.
+Manage direct subagents ('list' reports each one's conversationId and live state). Killing a subagent also kills its descendants and deletes their shared/branched workspaces (integrate edits first); logs and artifacts are preserved.
 
 ## 2. Input Schema（入参）
 
