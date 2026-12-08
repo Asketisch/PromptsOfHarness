@@ -11,44 +11,55 @@ class AssembledCTests(unittest.TestCase):
         return assembled.extract(source, blobs.get, list(blobs))
 
     def minimax_sources(self):
-        blocks = {
-            "INSTRUCTIONS_CONTEXT_PREAMBLE": "Read additional instructions.",
-            "SYSTEM_REMINDER_DESCRIPTION": "The harness adds reminders.",
-            "FILE_OPERATION_RULES": "- Inspect files first.",
-            "LANGUAGE_RULES": "Match the user's language.",
-            "TOOL_CALL_PREAMBLE_REMINDER": "Give a preamble.",
-            "ENVIRONMENT_RULES": "Use the working directory.",
-        }
         sources = {
             assembled.MINIMAX_CATALOG: (
                 "canonical === PRIMARY_AGENT_NAME && usesV2Prompts(input)\n"
                 "input.surface !== 'task-child'\n"
                 "includeAllLayer: canonical !== PRIMARY_AGENT_NAME || parts.coreTemplate === undefined"
             ),
-            assembled.MINIMAX_PROFILE: "if (rendered.promptSnapshot) bundledBuiltinProfile(context, rendered)",
-            assembled.MINIMAX_BUILD: (
-                "staticIdentity = profile\n{ text: environmentContextBlock(scope) }\n"
-                "globalInstructions, kind:\nprojectInstructions, kind:\n"
-                "...layers.memoryBlocks.map\n{ text: layers.catalog.trim()"
+            assembled.MINIMAX_PROFILE: (
+                "if (!definition.promptSnapshot) return definition;\n"
+                "const snapshot = catalog.renderPromptSnapshot(input, definition.promptSnapshot);\n"
+                "return { ...definition, promptSnapshot: snapshot, systemPrompt: snapshot.systemPrompt };"
             ),
-            assembled.MINIMAX_RULES: '''if (process.platform === 'win32') {
-    harnessRules.push(
-      "- Preserve line endings.",
-    );
-}
-add('# Harness', harnessRules.join('\\n'));
-add('## Response Style');
-add('## Preamble messages');
+            assembled.MINIMAX_BUILD: (
+                "staticIdentity = profile\n"
+                "corePrompt: identityCorePrompt(profile?.corePrompt ?? agent.systemPrompt, identity)\n"
+                "instructionsPreamble: INSTRUCTIONS_CONTEXT_PREAMBLE\n"
+                "runtimeRules: desktopRuntimeRules(process.platform)\n"
+                "environment: scope.environment\nmemory: layers.memory\n"
+                "composeSystemPromptSections(facts)\n"
+                "coordinatorIdentity: isCoordinatorProfile(profile)"
+            ),
+            assembled.MINIMAX_RULES: '''export const INSTRUCTIONS_CONTEXT_PREAMBLE = "Read additional instructions.";
+export const SYSTEM_REMINDER_DESCRIPTION = "The harness adds reminders.";
+export const TOOL_CALL_PREAMBLE_REMINDER = "Give a preamble.";
+export const LANGUAGE_RULES = "Match the user's language.";
+export const ENVIRONMENT_RULES = "Use the working directory.";
+export const FILE_OPERATION_RULES = "- Inspect files first.";
+export const WINDOWS_HOST_RULES = "- Preserve line endings.";
 ''',
-            assembled.MINIMAX_BLOCKS: "\n".join(f'export const {key} = "{value}";' for key, value in blocks.items()),
-            assembled.MINIMAX_ENVIRONMENT: '''function environmentContextBlock() {
-  return [
-    "# Environment",
-    `- Primary working directory: ${workspaceDir}`,
-    "",
-    ENVIRONMENT_RULES,
-  ].join("\\n");
+            assembled.MINIMAX_ENV_FACTS: '''export async function collectPromptEnvironment() {
+  return {
+    entries: [
+      'Session environment details:',
+      `- Primary working directory: ${workspaceDir}`,
+    ],
+    rules: [ENVIRONMENT_RULES],
+  };
 }
+''',
+            assembled.MINIMAX_COMPOSE: (
+                "composeIdentityPrompt(facts, keep)\nenvironmentContextBlock(facts.environment)\n"
+                "instructionsPreamble(facts, globalInstructions || projectInstructions)\n"
+                "facts.skillsCatalog.trim()\nfacts.subagentCatalog?.trim()"
+            ),
+            assembled.MINIMAX_RUNTIME_RULES: (
+                "{ heading: '# Harness', guidance: rules.harness, rule: true }\n"
+                "heading: '## Response Style'\nheading: '## Preamble messages'\n"
+                "function insertUnderHeading(prompt, headingIndex, guidanceLines) {}"
+            ),
+            assembled.MINIMAX_ENV_BLOCK: '''return ['# Environment', ...facts.entries, ...rules].join('\\n');
 ''',
             assembled.MINIMAX_PTC: "# Tool calls in this turn\n{{#if tools.read}}Use read.{{/if}}\n",
         }

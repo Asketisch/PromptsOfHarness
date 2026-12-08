@@ -36,9 +36,12 @@
           "packages/local-runtime-v2/src/service/agent/builtin/catalog.ts",
           "packages/local-runtime-v2/src/service/agent/builtin/prompt-assets.ts",
           "packages/local-runtime-v2/src/service/agent/builtin/prompt-renderer.ts",
-          "packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/prompt-blocks.ts",
-          "packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/config/*prompt*.ts",
-          "packages/local-runtime-v2/src/service/turn-system/compaction/execution/checkpoint-prompt.ts"
+          "packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/*prompt*.ts",
+          "packages/harness/src/agent-host/preparation/system-prompt/prompt-blocks.ts",
+          "packages/harness/src/agent-host/preparation/system-prompt/runtime-rules.ts",
+          "packages/harness/src/agent-host/preparation/system-prompt/environment-block.ts",
+          "packages/harness/src/agent-host/preparation/system-prompt/compose-system-prompt.ts",
+          "packages/harness/src/compaction/execution/checkpoint-prompt.ts"
         ],
         "required": true,
         "description": "Built-in catalog, template renderer, managed asset list, and session prompt composition.",
@@ -51,7 +54,7 @@
           "packages/agent-modules/goal/src/tool-defs.ts",
           "packages/agent-modules/system-reminder/src/mcode-tools-master-reminder.ts",
           "packages/local-runtime-v2/src/service/mcp/tools/runtime-tools.ts",
-          "packages/local-runtime-v2/src/service/turn-system/agent-host/tools/*post-tool-response.ts"
+          "packages/harness/src/agent-host/tools/*post-tool-response.ts"
         ],
         "required": true,
         "description": "Programmatic tool instructions, goal tool definitions, MCP tool exposure, and tool response hooks.",
@@ -97,8 +100,8 @@
         "category": "models",
         "patterns": [
           "packages/local-runtime-v2/assets/agents/mavis/modes/*/online/*.md.hbs",
-          "packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/config/session-model-selection.ts",
-          "packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/config/model-selection-input.ts",
+          "packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/session-model-selection.ts",
+          "packages/harness/src/agent-host/preparation/config/model-selection-input.ts",
           "packages/local-runtime-v2/src/service/model-system/catalog/agent-model-selection.ts"
         ],
         "required": true,
@@ -133,6 +136,7 @@
     "candidate_roots": [
       "packages/local-runtime-v2/assets/agents",
       "packages/local-runtime-v2/src/service/turn-system/agent-host/preparation",
+      "packages/harness/src/agent-host/preparation",
       "packages/local-runtime-v2/src/service/model-system",
       "packages/local-runtime/assets",
       "packages/agent-modules",

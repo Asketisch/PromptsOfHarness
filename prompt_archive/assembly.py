@@ -166,17 +166,17 @@ HARNESS_SPECS: dict[str, HarnessAssemblySpec] = {
     ),
     'minimax-code': HarnessAssemblySpec(
         message_role='system',
-        cache_boundary='`local-agent-config-builder.ts` orders static persona identity (`_v2/*/SYSTEM.md.hbs`), `environmentContextBlock`, instructions, `memoryBlocks`, `catalog`.',
+        cache_boundary='`local-agent-config-builder.ts` builds `SystemPromptFacts`; `compose-system-prompt.ts` orders identity (`_v2/*/SYSTEM.md.hbs` with runtime rules inserted), instructions, environment, memory blocks, and `catalog`.',
         tools_injection='TypeBox / pi-mono tools + Programmatic Tool Calling (`PTC_TOOL_CALLS.md.hbs`) conditionally injected at `@root.ptc.section`.',
         mcp_injection='`runtime-tools.ts` classifies MCP tools as `builtin-matrix` (eager) vs `configured` (eligible for defer via `mcp_invoke`).',
-        skill_injection='Built-in `mavis/skills` & `local-runtime/assets/skills` indexed into `layers.catalog` and read via `read` / skill helpers.',
+        skill_injection='Built-in `mavis/skills` & `local-runtime/assets/skills` indexed into `facts.skillsCatalog` and read via `read` / skill helpers.',
         subagent_injection='`builtin-agents.json` registers `mavis`, `explore`, `worker`, `verifier`; each subagent owns `agent.md` allowlist + `system-prompt.md.hbs`.',
-        evidence_paths=('packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/config/local-agent-config-builder.ts', 'packages/local-runtime-v2/assets/agents/builtin-agents.json', 'packages/local-runtime-v2/src/service/mcp/tools/runtime-tools.ts'),
+        evidence_paths=('packages/local-runtime-v2/src/service/turn-system/agent-host/preparation/local-agent-config-builder.ts', 'packages/harness/src/agent-host/preparation/system-prompt/compose-system-prompt.ts', 'packages/local-runtime-v2/assets/agents/builtin-agents.json', 'packages/local-runtime-v2/src/service/mcp/tools/runtime-tools.ts'),
         slots=_std_slots(
             'system', 'api-tools + optional PTC inline block', 'eager builtin tools + deferred configured MCP (`mcp_invoke`)',
             '`builtin-matrix` eager vs `configured` deferred (`runtime-tools.ts`)',
             '`builtin-agents.json` loads per-agent `agent.md` tool filter & prompt',
-            'Skill catalog appended as final layer (`layers.catalog`)',
+            'Skill catalog composed as a late layer (`facts.skillsCatalog`)',
         ),
     ),
     'step-code': HarnessAssemblySpec(

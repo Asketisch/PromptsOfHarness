@@ -11,10 +11,13 @@ MINIMAX_SERVICE = f"{MINIMAX_RUNTIME}/src/service"
 MINIMAX_PREPARATION = f"{MINIMAX_SERVICE}/turn-system/agent-host/preparation"
 MINIMAX_CATALOG = f"{MINIMAX_SERVICE}/agent/builtin/catalog.ts"
 MINIMAX_PROFILE = f"{MINIMAX_SERVICE}/agent/application/agent-profile.ts"
-MINIMAX_BUILD = f"{MINIMAX_PREPARATION}/config/local-agent-config-builder.ts"
-MINIMAX_RULES = f"{MINIMAX_PREPARATION}/config/runtime-prompt-rules.ts"
-MINIMAX_BLOCKS = f"{MINIMAX_PREPARATION}/prompt-blocks.ts"
-MINIMAX_ENVIRONMENT = f"{MINIMAX_PREPARATION}/config/environment-prompt-composer.ts"
+MINIMAX_BUILD = f"{MINIMAX_PREPARATION}/local-agent-config-builder.ts"
+MINIMAX_RULES = f"{MINIMAX_PREPARATION}/desktop-prompt-rules.ts"
+MINIMAX_ENV_FACTS = f"{MINIMAX_PREPARATION}/environment-prompt-facts.ts"
+HARNESS_PREPARATION = "packages/harness/src/agent-host/preparation"
+MINIMAX_COMPOSE = f"{HARNESS_PREPARATION}/system-prompt/compose-system-prompt.ts"
+MINIMAX_RUNTIME_RULES = f"{HARNESS_PREPARATION}/system-prompt/runtime-rules.ts"
+MINIMAX_ENV_BLOCK = f"{HARNESS_PREPARATION}/system-prompt/environment-block.ts"
 MINIMAX_PTC = f"{MINIMAX_ASSETS}/PTC_TOOL_CALLS.md.hbs"
 STEP_CLI = "apps/cli/src/main.ts"
 STEP_CORE = "packages/coding-agent/src/core/system-prompt.ts"
@@ -89,36 +92,48 @@ def _minimax(read_blob, paths):
     if not set(mode_files.values()).intersection(paths):
         return []
     evidence = [
-        MINIMAX_CATALOG, MINIMAX_PROFILE, MINIMAX_BUILD, MINIMAX_RULES, MINIMAX_BLOCKS,
-        MINIMAX_ENVIRONMENT, MINIMAX_PTC,
+        MINIMAX_CATALOG, MINIMAX_PROFILE, MINIMAX_BUILD, MINIMAX_RULES, MINIMAX_ENV_FACTS,
+        MINIMAX_COMPOSE, MINIMAX_RUNTIME_RULES, MINIMAX_ENV_BLOCK, MINIMAX_PTC,
     ]
     inputs = {path: _read(read_blob, path) for path in evidence}
     anchors = {
         MINIMAX_CATALOG: ("canonical === PRIMARY_AGENT_NAME && usesV2Prompts(input)", "input.surface !== 'task-child'",
                          "includeAllLayer: canonical !== PRIMARY_AGENT_NAME || parts.coreTemplate === undefined"),
-        MINIMAX_PROFILE: ("if (rendered.promptSnapshot)", "bundledBuiltinProfile(context, rendered)"),
-        MINIMAX_BUILD: ("staticIdentity = profile", "{ text: environmentContextBlock(scope) }",
-                        "globalInstructions, kind:", "projectInstructions, kind:", "...layers.memoryBlocks.map",
-                        "{ text: layers.catalog.trim()"),
-        MINIMAX_RULES: ("'# Harness', harnessRules.join", "'## Response Style'", "'## Preamble messages'",
-                        "if (process.platform === 'win32')"),
+        MINIMAX_PROFILE: ("if (!definition.promptSnapshot) return definition;",
+                          "catalog.renderPromptSnapshot(input, definition.promptSnapshot)",
+                          "systemPrompt: snapshot.systemPrompt"),
+        MINIMAX_BUILD: ("staticIdentity = profile", "corePrompt: identityCorePrompt(",
+                        "instructionsPreamble: INSTRUCTIONS_CONTEXT_PREAMBLE",
+                        "runtimeRules: desktopRuntimeRules(process.platform)",
+                        "environment: scope.environment", "memory: layers.memory",
+                        "composeSystemPromptSections(", "coordinatorIdentity: isCoordinatorProfile(profile)"),
+        MINIMAX_RULES: ("export const INSTRUCTIONS_CONTEXT_PREAMBLE", "export const SYSTEM_REMINDER_DESCRIPTION",
+                        "export const TOOL_CALL_PREAMBLE_REMINDER", "export const LANGUAGE_RULES",
+                        "export const ENVIRONMENT_RULES", "export const FILE_OPERATION_RULES",
+                        "export const WINDOWS_HOST_RULES"),
+        MINIMAX_ENV_FACTS: ("export async function collectPromptEnvironment(", "entries: [",
+                            "rules: [ENVIRONMENT_RULES],"),
+        MINIMAX_COMPOSE: ("composeIdentityPrompt(facts, keep)", "environmentContextBlock(facts.environment)",
+                          "instructionsPreamble(facts, globalInstructions || projectInstructions)",
+                          "facts.skillsCatalog.trim()", "facts.subagentCatalog?.trim()"),
+        MINIMAX_RUNTIME_RULES: ("{ heading: '# Harness', guidance: rules.harness, rule: true }",
+                                "heading: '## Response Style'", "heading: '## Preamble messages'",
+                                "function insertUnderHeading("),
+        MINIMAX_ENV_BLOCK: ("return ['# Environment', ...facts.entries, ...rules].join('\\n');",),
         MINIMAX_PTC: ("# Tool calls in this turn",),
     }
     for path, expected in anchors.items():
         if not all(anchor in inputs[path] for anchor in expected):
             raise ValueError(f"Unreviewed MiniMax composition evidence: {path}")
-    blocks = inputs[MINIMAX_BLOCKS]
-    env_array = _matched(r"return \[\n([\s\S]*?)^  \]\.join\(", inputs[MINIMAX_ENVIRONMENT], "MiniMax environment", re.M)
-    env_text = _rendered_env(_literal_lines(env_array))
-    if "# Environment" not in env_text or "ENVIRONMENT_RULES" not in env_array:
-        raise ValueError("Unreviewed MiniMax environment projection")
-    env_text += "\n\n" + _constant(blocks, "ENVIRONMENT_RULES")
-    windows = _matched(r"harnessRules\.push\(\n([\s\S]*?)^    \);", inputs[MINIMAX_RULES], "MiniMax Windows rules", re.M)
-    windows_text = "\n".join(_literal_lines(windows))
+    entries_array = _matched(r"entries: \[\n([\s\S]*?)^\s*\],", inputs[MINIMAX_ENV_FACTS],
+                             "MiniMax environment entries", re.M)
+    env_text = "# Environment\n" + _rendered_env(_literal_lines(entries_array))
+    rules = inputs[MINIMAX_RULES]
+    env_text += "\n\n" + _constant(rules, "ENVIRONMENT_RULES")
     harness = "\n".join([
-        "- " + _constant(blocks, "SYSTEM_REMINDER_DESCRIPTION"),
-        _constant(blocks, "FILE_OPERATION_RULES"),
-        "{{#if windows}}", windows_text, "{{/if}}",
+        "- " + _constant(rules, "SYSTEM_REMINDER_DESCRIPTION"),
+        _constant(rules, "FILE_OPERATION_RULES"),
+        "{{#if windows}}", _constant(rules, "WINDOWS_HOST_RULES"), "{{/if}}",
     ])
     sources = []
     for mode, path in mode_files.items():
@@ -129,14 +144,14 @@ def _minimax(read_blob, paths):
         text = template.replace(placeholder, inputs[MINIMAX_PTC].strip())
         for heading, guidance in (
             ("# Harness", harness),
-            ("## Response Style", _constant(blocks, "LANGUAGE_RULES")),
-            ("## Preamble messages", _constant(blocks, "TOOL_CALL_PREAMBLE_REMINDER")),
+            ("## Response Style", _constant(rules, "LANGUAGE_RULES")),
+            ("## Preamble messages", _constant(rules, "TOOL_CALL_PREAMBLE_REMINDER")),
         ):
             text = _insert_guidance(text, heading, guidance)
         text = "\n\n".join([
             text.strip(),
             "{{#if additional-system-prompt}}\n{{additional-system-prompt}}\n{{/if}}",
-            "{{#if global-or-project-instructions}}\n" + _constant(blocks, "INSTRUCTIONS_CONTEXT_PREAMBLE")
+            "{{#if global-or-project-instructions}}\n" + _constant(rules, "INSTRUCTIONS_CONTEXT_PREAMBLE")
             + "\n\n{{global-instructions}}\n\n{{project-instructions}}\n{{/if}}",
             env_text,
             "{{memory-blocks}}",
@@ -144,7 +159,7 @@ def _minimax(read_blob, paths):
         ])
         sources.append(_record(
             f"minimax-v2-{mode}-interactive", text, path,
-            f"MiniMax Code V2 {mode} interactive built-in orchestrator template. Bundled prompt with PTC inserted at its conditional call site and runtime guidance in order. Unresolved placeholders represent runtime context. Custom system prompts, delegated child turns and remote asset overrides are outside this branch.",
+            f"MiniMax Code V2 {mode} interactive built-in orchestrator template. compose-system-prompt.ts layers this rendered identity with runtime rules, instruction, environment, memory and catalog layers in order; the bundled prompt is shown with PTC inserted at its conditional call site and guidance from desktop-prompt-rules.ts under its headings. Unresolved placeholders represent runtime context; persona/base identity layers, custom system prompts, delegated child turns and remote asset overrides are outside this branch.",
             evidence,
         ))
     return sources
