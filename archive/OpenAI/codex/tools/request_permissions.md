@@ -52,8 +52,8 @@ pub(crate) fn create_request_permissions_tool(per_environment_context: bool) -> 
         ("permissions".to_string(), permission_profile_schema()),
     ]);
 
-    ToolSpec::Function(ResponsesApiTool {
-        name: "request_permissions".to_string(),
+    let tool = ResponsesApiTool {
+        name: REQUEST_PERMISSIONS_TOOL_NAME.to_string(),
         description: format!(
             "Request additional filesystem or network permissions from the user and wait for the client to grant a subset of the requested permission profile. {targeting} Relative filesystem paths resolve against the selected environment cwd. Granted permissions apply automatically to later shell-like commands in the current turn, or for the rest of the session if the client approves them at session scope."
         ),

@@ -2,16 +2,16 @@
 
 各 Harness 按统一拆分组装规范存放（`assembly.md`、`system-prompts/`、`tools/`、`subagents/`、`mcp/`、`skills/`）。具体来源、提交 SHA 与文件哈希见 [INDEX.md](INDEX.md)。
 
-- [OpenAI / codex](OpenAI/codex/README.md) (official)：`cf8dc497b7cc`；121 个文件（system-prompts: 32 · tools: 23 · subagents: 8 · skills: 54 · other-prompts: 3），210 个待检查候选。
-- [Z.ai / zcode](Z.ai/zcode/README.md) (official)：`a4b4445141eb`；77 个文件（system-prompts: 3 · tools: 13 · subagents: 4 · mcp: 1 · skills: 55），135 个待检查候选。
-- [Google / gemini-cli](Google/gemini-cli/README.md) (official)：`8ba1fdb293b6`；43 个文件（system-prompts: 3 · tools: 23 · subagents: 10 · mcp: 1 · skills: 5），97 个待检查候选。
-- [MoonshotAI / kimi-code](MoonshotAI/kimi-code/README.md) (official)：`b7850abefd1b`；50 个文件（system-prompts: 6 · tools: 27 · subagents: 6 · skills: 10），50 个待检查候选。
-- [Qwen / qwen-code](Qwen/qwen-code/README.md) (official)：`3e0cbaa63144`；95 个文件（system-prompts: 6 · tools: 52 · subagents: 12 · skills: 24），251 个待检查候选。
+- [OpenAI / codex](OpenAI/codex/README.md) (official)：`de9e759d91a7`；122 个文件（system-prompts: 33 · tools: 23 · subagents: 8 · skills: 54 · other-prompts: 3），210 个待检查候选。
+- [Z.ai / zcode](Z.ai/zcode/README.md) (official)：`82a618d43999`；77 个文件（system-prompts: 3 · tools: 13 · subagents: 4 · mcp: 1 · skills: 55），135 个待检查候选。
+- [Google / gemini-cli](Google/gemini-cli/README.md) (official)：`47337ee168e8`；43 个文件（system-prompts: 3 · tools: 23 · subagents: 10 · mcp: 1 · skills: 5），97 个待检查候选。
+- [MoonshotAI / kimi-code](MoonshotAI/kimi-code/README.md) (official)：`720c78c1ffcb`；50 个文件（system-prompts: 6 · tools: 27 · subagents: 6 · skills: 10），50 个待检查候选。
+- [Qwen / qwen-code](Qwen/qwen-code/README.md) (official)：`4b2730ee8796`；95 个文件（system-prompts: 6 · tools: 52 · subagents: 12 · skills: 24），253 个待检查候选。
 - [DeepSeek / deepseek-harness](DeepSeek/deepseek-harness/README.md) (official)：`da0d9842537f`；163 个文件（system-prompts: 6 · tools: 102 · subagents: 2 · skills: 52），545 个待检查候选。
 - [xAI / grok-build](xAI/grok-build/README.md) (official)：`2bdd1d6a6369`；56 个文件（system-prompts: 17 · tools: 27 · subagents: 6 · other-prompts: 5），504 个待检查候选。
-- [Xiaomi MiMo / mimo-code](Xiaomi%20MiMo/mimo-code/README.md) (official)：`08a2313edb71`；394 个文件（system-prompts: 4 · tools: 21 · subagents: 16 · skills: 352），66 个待检查候选。
-- [MiniMax / minimax-code](MiniMax/minimax-code/README.md) (official)：`009354d72657`；648 个文件（system-prompts: 50 · tools: 10 · subagents: 8 · mcp: 1 · skills: 571 · other-prompts: 7），848 个待检查候选。
-- [StepFun / step-code](StepFun/step-code/README.md) (official)：`1de013604074`；45 个文件（system-prompts: 5 · tools: 10 · subagents: 16 · mcp: 1 · skills: 3 · other-prompts: 9），560 个待检查候选。
+- [Xiaomi MiMo / mimo-code](Xiaomi%20MiMo/mimo-code/README.md) (official)：`f53b01fd5761`；394 个文件（system-prompts: 4 · tools: 21 · subagents: 16 · skills: 352），66 个待检查候选。
+- [MiniMax / minimax-code](MiniMax/minimax-code/README.md) (official)：`8928e540d853`；666 个文件（system-prompts: 65 · tools: 10 · subagents: 10 · mcp: 1 · skills: 572 · other-prompts: 7），871 个待检查候选。
+- [StepFun / step-code](StepFun/step-code/README.md) (official)：`e1f1f19b2c71`；45 个文件（system-prompts: 5 · tools: 10 · subagents: 16 · mcp: 1 · skills: 3 · other-prompts: 9），560 个待检查候选。
 - [Anthropic / claude](Anthropic/claude/README.md) (third-party)：`dc6d947062e5`；240 个文件（system-prompts: 159 · tools: 8 · skills: 72），62 个待检查候选。
 - [Anthropic / claude-code](Anthropic/claude-code/README.md) (third-party)：`npm-2.1.337-`；1691 个文件（system-prompts: 841 · tools: 69 · subagents: 20 · mcp: 39 · skills: 508 · other-prompts: 213），0 个待检查候选。
 - [Anthropic / claude-design](Anthropic/claude-design/README.md) (third-party)：`dc6d947062e5`；85 个文件（system-prompts: 1 · tools: 62 · skills: 21），0 个待检查候选。

@@ -3,7 +3,7 @@ harness: zcode
 vendor: Z.ai
 kind: official
 source_repo: "https://github.com/zai-org/ZCode"
-commit: a4b4445141eb7d3b3e99eada9292775383bfc44e
+commit: 82a618d43999f50b22115cfba5d602ec2c6b9e8b
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Z.ai / zcode` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/zai-org/ZCode` (`a4b4445141eb`)
+- **Source Kind**: `official` · `https://github.com/zai-org/ZCode` (`82a618d43999`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: 3 `system` messages built by `ContextBuilder` (`cli-prefix`, cache-stable `identity+security+harness`, dynamic/reminders).
 

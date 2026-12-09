@@ -29,18 +29,13 @@ output_contract: unstructured-text
 <summary>Raw Input Schema / Source Contract</summary>
 
 ```rust
-use codex_protocol::config_types::ModeKind;
-use codex_protocol::request_user_input::RequestUserInputQuestion;
-use codex_tools::JsonSchema;
-use codex_tools::ResponsesApiNamespace;
-use codex_tools::ResponsesApiNamespaceTool;
-use codex_tools::ResponsesApiTool;
-use codex_tools::ToolSpec;
-use serde::Deserialize;
-use std::collections::BTreeMap;
-
-pub(crate) const MESSAGE_USER_NAMESPACE: &str = "message_user";
-pub const REQUEST_USER_INPUT_TOOL_NAME: &str = "request_user_input";
+fn message_user_spec(tool: ResponsesApiTool) -> ToolSpec {
+    ToolSpec::Namespace(ResponsesApiNamespace {
+        name: MESSAGE_USER_NAMESPACE.to_string(),
+        description: "Ask the user questions.".to_string(),
+        tools: vec![ResponsesApiNamespaceTool::Function(tool)],
+    })
+}
 
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
 pub(crate) struct RequestUserInputToolArgs {
@@ -108,21 +103,18 @@ pub fn create_request_user_input_tool(description: String) -> ToolSpec {
 
     let properties = BTreeMap::from([("questions".to_string(), questions_schema)]);
 
-    ToolSpec::Namespace(ResponsesApiNamespace {
-        name: MESSAGE_USER_NAMESPACE.to_string(),
-        description: "Ask the user questions.".to_string(),
-        tools: vec![ResponsesApiNamespaceTool::Function(ResponsesApiTool {
-            name: REQUEST_USER_INPUT_TOOL_NAME.to_string(),
-            description,
-            strict: false,
-            defer_loading: None,
-            parameters: JsonSchema::object(
-                properties,
-                Some(vec!["questions".to_string()]),
-                Some(false.into()),
-            ),
-            output_schema: None,
-        }
+    message_user_spec(ResponsesApiTool {
+        name: REQUEST_USER_INPUT_TOOL_NAME.to_string(),
+        description,
+        strict: false,
+        defer_loading: None,
+        parameters: JsonSchema::object(
+            properties,
+            Some(vec!["questions".to_string()]),
+            Some(false.into()),
+        ),
+        output_schema: None,
+    }
 ```
 
 </details>

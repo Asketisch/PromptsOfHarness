@@ -3,7 +3,7 @@ harness: kimi-code
 vendor: MoonshotAI
 kind: official
 source_repo: "https://github.com/MoonshotAI/kimi-code"
-commit: b7850abefd1b894a92674f4cb8dda44be4c1745d
+commit: 720c78c1ffcb763c0017bfc5ba8ec897d7ac4d5e
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `MoonshotAI / kimi-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/MoonshotAI/kimi-code` (`b7850abefd1b`)
+- **Source Kind**: `official` · `https://github.com/MoonshotAI/kimi-code` (`720c78c1ffcb`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `profile-shared.ts` interpolates `${role_additional}`, `${coding_section}`, `${delivering_work_section}`, `${agents_section}`, `# Skills`.
 

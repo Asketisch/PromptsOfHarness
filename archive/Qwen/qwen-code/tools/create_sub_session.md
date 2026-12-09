@@ -45,6 +45,16 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
         '
 
 ' +
+        '## Another daemon
+' +
+        'Set `daemon` to the name of a daemon the operator linked, and ' +
+        '`workspace` to a workspace on it, to run the sub-session there ' +
+        "under that daemon's own runtime. The same approval rules apply. " +
+        'An unknown name is refused with the linked names. Not combinable ' +
+        'with `sessionId`.' +
+        '
+
+' +
         '## Following up
 ' +
         'Set `sessionId` to send the prompt to an existing session instead ' +
@@ -62,6 +72,7 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
 | `model` | `string` | No | `-` | Optional model service id for the sub-session. Omit to use the |
 | `name` | `string` | No | `-` | Optional display name for the sub-session in the session list. |
 | `workspace` | `string` | No | `-` | Optional absolute path or id of another workspace registered |
+| `daemon` | `string` | No | `-` | Optional name of a linked daemon to run the sub-session on. |
 | `sessionId` | `string` | No | `-` | Optional id of an existing session to send this prompt to |
 
 <details>
@@ -104,6 +115,12 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
               'Optional absolute path or id of another workspace registered ' +
               'with this daemon to run the sub-session in. Omit to use the ' +
               'current workspace.',
+          },
+          daemon: {
+            type: 'string',
+            description:
+              'Optional name of a linked daemon to run the sub-session on. ' +
+              'Requires `workspace`, which then names a workspace on that daemon.',
           },
           sessionId: {
             type: 'string',

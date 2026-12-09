@@ -3,7 +3,7 @@ harness: codex
 vendor: OpenAI
 kind: official
 source_repo: "https://github.com/openai/codex"
-commit: cf8dc497b7ccf4fa6c78287ec471bebd935e51e6
+commit: de9e759d91a715791780695a54a4fcde26c6607a
 message_role: developer
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `OpenAI / codex` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/openai/codex` (`cf8dc497b7cc`)
+- **Source Kind**: `official` · `https://github.com/openai/codex` (`de9e759d91a7`)
 - **Primary Instruction Role**: `developer`
 - **Prefix / Cache Boundary**: Base `developer` instructions + tool schemas form cached prefix; turn-level environment/permissions appended separately.
 
@@ -36,7 +36,7 @@ flowchart TD
 
 | Order | Slot | Delivery Channel | Loading Strategy | Directory | Notes |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | `system_prompt` | `developer` | eager (session start / prefix cached) | `system-prompts/` (32) | Core instructions & persona/environment layers |
+| 1 | `system_prompt` | `developer` | eager (session start / prefix cached) | `system-prompts/` (33) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (8) | Built-in roles (`explorer`, `worker`, archived `awaiter`) advertised via spawn tool |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (0) | MCP tools merged into Responses API tool list + resource read tools |
 | 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (54) | Skill catalog rendered via `catalog_prompt.rs` |

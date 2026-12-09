@@ -27,22 +27,9 @@ IMPORTANT: This tool is for terminal operations like git, npm, docker, etc. DO N
 ${getShellQuotingGuidance(shellConfiguration.shell)}
 ${getShellCommandSequencingGuidance(shellConfiguration)}
 - Try to maintain your current working directory throughout the session by using absolute paths and avoiding usage of `cd`. You may use `cd` if the User explicitly requests it.
-  <good-example>
-  pytest /foo/bar/tests
-  </good-example>
-  <bad-example>
-  cd /foo/bar && pytest tests
-  </bad-example>
 
 **Background vs Foreground Execution:**
-- You should decide whether commands should run in background or foreground based on their nature:
-- Use background execution (is_background: true) for:
-  - Long-running development servers: `npm run start`, `npm run dev`, `yarn dev`, `bun run start`
-  - Build watchers: `npm run watch`, `webpack --watch`
-  - Database servers: `mongod`, `mysql`, `redis-server`
-  - Web servers: `python -m http.server`, `php -S localhost:8000`
-  - Any command expected to run indefinitely until manually stopped
-${processGroupNote}${processStopNote}
+- Run servers, watchers, and other persistent commands with `is_background: true`.${processGroupNote}${processStopNote}
 - Use foreground execution (the default) for commands that finish on their own, such as builds, installs, git operations, and test runs.
 
 ## 2. Input Schema（入参）

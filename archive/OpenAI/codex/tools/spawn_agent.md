@@ -25,6 +25,7 @@ Dynamically constructed: `spawn_agent_tool_description_v2(`
 
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| `environment_ids` | `array` | No | `-` | Limit the child and its descendants to these ready, inheritable environment IDs. Omit to inherit as usual. An empty list grants no execution environments. |
 | `task_name` | `string` | Yes | `-` | Task name for the new agent. Use lowercase letters, digits, and underscores. |
 
 <details>
@@ -64,8 +65,10 @@ pub struct SpawnAgentToolOptions {
     pub hide_agent_type_model_reasoning: bool,
     pub expose_spawn_agent_model_overrides: bool,
     pub expose_service_tier: bool,
+    pub expose_environment_ids: bool,
     pub multi_agent_version: MultiAgentVersion,
     pub model_catalog_in_context: bool,
+    pub hide_model_catalog_in_context: bool,
     pub usage_hint_text: Option<String>,
 }
 
@@ -78,8 +81,10 @@ impl Default for SpawnAgentToolOptions {
             hide_agent_type_model_reasoning: false,
             expose_spawn_agent_model_overrides: false,
             expose_service_tier: false,
+            expose_environment_ids: false,
             multi_agent_version: MultiAgentVersion::Disabled,
             model_catalog_in_context: false,
+            hide_model_catalog_in_context: false,
             usage_hint_text: None,
         }
     }
@@ -130,6 +135,9 @@ pub fn create_spawn_agent_tool_v1(options: SpawnAgentToolOptions) -> ToolSpec {
             description: spawn_agent_tool_description(
                 available_models_description.as_deref(),
                 options.model_catalog_in_context,
+                (!options.hide_agent_type_model_reasoning
+                    && !options.hide_model_catalog_in_context)
+                    .then_some(SPAWN_AGENT_MODEL_CATALOG_GUIDANCE),
                 inherited_model_guidance,
                 return_value_description,
                 options.usage_hint_text,

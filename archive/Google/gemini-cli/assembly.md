@@ -3,7 +3,7 @@ harness: gemini-cli
 vendor: Google
 kind: official
 source_repo: "https://github.com/google-gemini/gemini-cli"
-commit: 8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6
+commit: 47337ee168e88a99efc7a3f88fefcb539156d9e6
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Google / gemini-cli` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/google-gemini/gemini-cli` (`8ba1fdb293b6`)
+- **Source Kind**: `official` · `https://github.com/google-gemini/gemini-cli` (`47337ee168e8`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `client.ts` builds core system instruction via `getCoreSystemPrompt`, appended by dynamic user memory / IDE context.
 

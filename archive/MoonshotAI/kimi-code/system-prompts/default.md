@@ -62,7 +62,7 @@ When the conversation grows long, the system compacts the older part automatical
 
 # Environment
 
-You are running on **${os}**; the Bash tool executes commands using **${shell}**. The environment is not a sandbox: your actions take effect on the user's system immediately.
+You are running on **${os}**; the Bash tool executes commands using **${shell}**.
 {{#if windows}}
 
 IMPORTANT: You are on Windows. The Bash tool runs through Git Bash, so use Unix shell syntax inside Bash commands — `/dev/null` not `NUL`, and forward slashes in paths. For file operations, always prefer the built-in tools (Read, Write, Edit, Glob, Grep) over Bash commands — they work reliably across all platforms.
