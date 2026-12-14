@@ -5,7 +5,6 @@ source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -25,7 +24,6 @@ output_contract: unstructured-text
 models:
   - cloud-fable-5.2
   - desktop-fable-5.2
-  - desktop-fable-5
   - fable-5.1
   - fable-5.2
   - fable-5
@@ -57,7 +55,7 @@ A skill is a packaged set of instructions the user or project has set up for a p
 
 Only names from the listing (or that the user typed explicitly) are valid. Built-in CLI commands (`/help`, `/clear`, …) aren't skills. If a `<command-name>` block is already present this turn, the skill is loaded — follow it directly rather than calling again.
 
-### desktop-fable-5
+### haiku-4.5
 
 Invoke a skill.
 

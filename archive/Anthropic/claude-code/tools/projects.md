@@ -77,12 +77,14 @@ export type ProjectsOutput =
   | {
       method: "project_info";
       notice?: string;
+      dates_notice?: string;
       name: string;
       description: string;
       instructions: string;
       docs: {
         path: string;
         created_at: string | null;
+        updated_at?: string;
       }[];
       files?: {
         path: string;
@@ -108,6 +110,8 @@ export type ProjectsOutput =
       content?: string;
       local_file?: string;
       created_at: string | null;
+      updated_at?: string;
+      dates_notice?: string;
     }
   | {
       method: "project_search";
@@ -117,6 +121,7 @@ export type ProjectsOutput =
         name?: string;
         doc_uuid?: string;
         text?: string;
+        updated_at?: string;
         image_attached?: boolean;
         page?: number;
       }[];

@@ -5,7 +5,6 @@ source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-haiku-4.5.md
   - Anthropic/claude-code/claude-code-opus-4.6.md
   - Anthropic/claude-code/claude-code-opus-4.7.md
@@ -14,7 +13,6 @@ schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
-  - desktop-fable-5
   - haiku-4.5
   - opus-4.6
   - opus-4.7

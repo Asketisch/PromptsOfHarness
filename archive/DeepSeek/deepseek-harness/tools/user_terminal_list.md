@@ -10,7 +10,7 @@ output_contract: unstructured-text
 
 ## 1. Description（模型可见描述）
 
-List the terminals the user controls in the side panel beside this conversation, including terminals the user took over from you: id, title, start directory, and whether a command is running (yes | no | unknown). Runs nothing. You cannot type into these terminals; open your own with terminal_open.
+List the terminals the user controls in the side panel beside this conversation, including terminals the user took over from you: id, title, start directory, and whether a command is running (yes | no | unknown). A terminal the user hands back to you leaves this list. Runs nothing. You cannot type into these terminals; open your own with terminal_open.
 
 ## 2. Input Schema（入参）
 

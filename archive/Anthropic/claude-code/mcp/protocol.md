@@ -23,7 +23,6 @@ Here are the functions available in JSONSchema format:
 ## Observed Built-in / Connector MCP Servers
 
 - `12ea40f2-0de3-482b-a4be-f8e547b89e17` (`mcp/servers/12ea40f2-0de3-482b-a4be-f8e547b89e17.md`)
-- `1password` (`mcp/servers/1password.md`)
 - `92f4d9b7-b95c-4d39-9acc-8aa95edbf539` (`mcp/servers/92f4d9b7-b95c-4d39-9acc-8aa95edbf539.md`)
 - `Claude_Browser` (`mcp/servers/claude_browser.md`)
 - `Claude_Code_iOS_Simulator` (`mcp/servers/claude_code_ios_simulator.md`)

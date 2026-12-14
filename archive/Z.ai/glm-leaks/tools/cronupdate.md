@@ -1,7 +1,7 @@
 ---
 tool: CronUpdate
 harness: glm-leaks
-source_path: GLM/zcode-desktop.md
+source_path: GLM/zcode-desktop/zcode-desktop.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:

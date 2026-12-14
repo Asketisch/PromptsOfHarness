@@ -2,30 +2,15 @@
 tool: WebFetch
 harness: claude-code
 source_path: package/sdk-tools.d.ts
-evidence_paths:
-  - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
 schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
-models:
-  - desktop-fable-5
 ---
 
 # `WebFetch`
 
 ## 1. Description（模型可见描述）
 
-### sdk-tools.d.ts
-
 Official `@anthropic-ai/claude-code` schema `WebFetchInput` / `WebFetchOutput`.
-
-### desktop-fable-5
-
-Fetches a URL, converts the page to markdown, and answers `prompt` against it using a small fast model.
-
-- Fails on authenticated/private URLs — use an authenticated MCP tool or `gh` for those instead. Exception: claude.ai/code/artifact/{uuid} URLs ARE fetchable via your claude.ai login — use WebFetch, not curl (curl gets the SPA shell or a Cloudflare 403).
-- HTTP is upgraded to HTTPS. Cross-host redirects are returned to you rather than followed; call again with the redirect URL.
-- Responses are cached for 15 minutes per URL.
 
 ## 2. Input Schema（入参）
 
@@ -61,7 +46,6 @@ export interface WebFetchInput {
 
 - Typed contract `WebFetchOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
 - Output fields: `bytes` (`number`), `code` (`number`), `codeText` (`string`), `result` (`string`), `durationMs` (`number`), `url` (`string`), `artifactRead` (`{ slug: string; ver?: string; seeded?: false; }`)
-- Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
 <summary>Raw Output Schema / Return Definition</summary>

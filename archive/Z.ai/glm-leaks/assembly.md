@@ -3,7 +3,7 @@ harness: glm-leaks
 vendor: Z.ai
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: dc6d947062e54edc7f6859d51c61183ba31a0f85
+commit: a0abff29b629311822fc2b2cfd47cb3434ed2096
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Z.ai / glm-leaks` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`dc6d947062e5`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`a0abff29b629`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot: `# System prompt` followed by `# Tools`, `# Skills`, `# Agents` blocks.
 
@@ -36,10 +36,10 @@ flowchart TD
 
 | Order | Slot | Delivery Channel | Loading Strategy | Directory | Notes |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (1) | Core instructions & persona/environment layers |
-| 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (6) | `GLM/agents/*.md` + `# Agents` catalog |
+| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (2) | Core instructions & persona/environment layers |
+| 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (0) | `GLM/agents/*.md` + `# Agents` catalog |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (1) | MCP tools via `mcp__*` |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (86) | `# Skills` section + `GLM/skills/*/SKILL.md` |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (180) | `# Skills` section + `GLM/skills/*/SKILL.md` |
 | 5 | `tools` | `inline-# Tools-JSONSchema` | eager core tools + ToolSearch | `tools/` (35) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown
@@ -51,7 +51,7 @@ flowchart TD
 
 ## 3. Source Evidence Paths
 
-- `GLM/zcode-desktop.md`
+- `GLM/glm-5.4.md`
 
 ## 4. Local Preview Command
 

@@ -6,7 +6,6 @@ evidence_paths:
   - package/sdk-tools.d.ts
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -26,7 +25,6 @@ output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
   - desktop-fable-5.2
-  - desktop-fable-5
   - fable-5.1
   - fable-5.2
   - fable-5
@@ -56,15 +54,6 @@ Official `@anthropic-ai/claude-code` schema `TaskStopInput` / `TaskStopOutput`.
 - Stops a running background task by its ID
 - Takes a task_id parameter identifying the task to stop
 - To stop an agent-team teammate, pass its agent ID or bare teammate name as task_id
-- To stop a background agent spawned with a name, pass that name as task_id
-- Returns a success or failure status
-- Use this tool when you need to terminate a long-running task
-
-### desktop-fable-5
-
-- Stops a running background task by its ID
-- Takes a task_id parameter identifying the task to stop
-- To stop an agent-team teammate, pass its agent ID ("name@team") or bare teammate name as task_id
 - To stop a background agent spawned with a name, pass that name as task_id
 - Returns a success or failure status
 - Use this tool when you need to terminate a long-running task

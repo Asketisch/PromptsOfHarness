@@ -29,6 +29,7 @@ Dynamically built via `[
 | `watch` | `boolean` | No | `-` | --watch (prepare, with --in-place): record consent for scheduled in-place rounds. |
 | `task` | `string` | No | `-` | The round's task id (snapshot, ci-log, push, sync, reply, rerun): --task. |
 | `run_id` | `string` | No | `-` | The workflow run id (ci-log, rerun). |
+| `job_ids` | `array` | No | `-` | Failed Actions job ids from `ci_failed.jobId` (ci-log --job-ids) to fetch directly without listing every job of the run. |
 | `lines` | `integer` | No | `-` | ci-log --lines. |
 | `plan` | `string` | No | `-` | Path of the reply plan (reply). |
 | `no_post` | `boolean` | No | `-` | reply --no-post. |
@@ -87,6 +88,12 @@ Dynamically built via `[
           run_id: {
             type: 'string',
             description: 'The workflow run id (ci-log, rerun).',
+          },
+          job_ids: {
+            type: 'array',
+            items: { type: 'integer' },
+            description:
+              'Failed Actions job ids from `ci_failed.jobId` (ci-log --job-ids) to fetch directly without listing every job of the run.',
           },
           lines: {
             type: 'integer',

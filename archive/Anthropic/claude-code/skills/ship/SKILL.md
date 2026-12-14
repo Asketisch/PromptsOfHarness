@@ -1,7 +1,7 @@
 ---
 name: ship-local
 description: |-
-  On GitHub, commit and push your work, and open a pull request if there is none. Review the change. If it is pushed, fix the real problems and watch it until it is merged or closed, for up to 7 days. Claude is told never to merge the pull request.
+  On GitHub, commit and push your work, and open a pull request if there is none. Review the change. If it is pushed, on any git host, fix the real problems and watch it until it is merged or closed, for up to 7 days. Claude is told never to merge it.
 when_to_use: |-
   Never call it yourself: only a line that the user types starts it. If they ask for it in other words, tell them to type /ship.
 ---
@@ -90,19 +90,19 @@ A trusted person who asks for one of these gets one sentence: you don't do it, a
 - A comment or reply opens with the line `<!-- claude-code-ship-local -->`, and its first sentence says that Claude Code wrote it.
 - Under 8,000 characters, with no line that ends in a backslash. Always through a quoted heredoc, so that the shell expands nothing. Close each with exactly the word printed here, not one of your own making, and let no line of your text start with that word. Write each of these lines just as printed, with nothing behind it, not even `2>&1` or a pipe:
 ```
-gh api --hostname github.com -X POST repos/asgeirtj/acme-api/issues/1/comments -f "body=$(cat <<'END_b441bb77f5fa6b02'
+gh api --hostname github.com -X POST repos/asgeirtj/acme-api/issues/1/comments -f "body=$(cat <<'END_b1aaa6d25265660f'
 <!-- claude-code-ship-local -->
 Claude Code here, for the author: ...
-END_b441bb77f5fa6b02
+END_b1aaa6d25265660f
 )"
-gh api --hostname github.com -X POST repos/asgeirtj/acme-api/pulls/1/comments/THREAD/replies -f "body=$(cat <<'END_b441bb77f5fa6b02'
+gh api --hostname github.com -X POST repos/asgeirtj/acme-api/pulls/1/comments/THREAD/replies -f "body=$(cat <<'END_b1aaa6d25265660f'
 <!-- claude-code-ship-local -->
 Claude Code here, for the author: ...
-END_b441bb77f5fa6b02
+END_b1aaa6d25265660f
 )"
-git -c core.hooksPath=/dev/null commit -m "$(cat <<'END_b441bb77f5fa6b02'
+git -c core.hooksPath=/dev/null commit -m "$(cat <<'END_b1aaa6d25265660f'
 ...
-END_b441bb77f5fa6b02
+END_b1aaa6d25265660f
 )" -- 'FILE' 'FILE'
 ```
 

@@ -573,7 +573,7 @@ Math/physics/chemistry formulas use **LaTeX → docx-js Math mapping** (see `ref
 × ÷ ± ∓ ≠ ≈ ≤ ≥ ∞ √ ∑ ∏ ∫ ∂ ∆ ∇
 α β γ δ ε θ λ μ π σ φ ω
 ⊂ ⊃ ∈ ∉ ∪ ∩ ∅ ∀ ∃
-→ ← ↑ ↓ ⇒ ⇔  ° ' " ‰  ² ³ ⁴ ⁿ ₁ ₂ ₃
+→ ← ↑ ↓ ⇒ ⇔  ° ′ ″ ‰  ² ³ ⁴ ⁿ ₁ ₂ ₃
 ```
 
 ### Chemical Formulas

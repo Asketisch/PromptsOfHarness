@@ -6,7 +6,6 @@ evidence_paths:
   - package/sdk-tools.d.ts
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -26,7 +25,6 @@ output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
   - desktop-fable-5.2
-  - desktop-fable-5
   - fable-5.1
   - fable-5.2
   - fable-5

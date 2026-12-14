@@ -23,7 +23,6 @@ Dynamically constructed: `if options.include_windows_shell_guidance {`
 | `workdir` | `string` | No | `-` | Working directory for the command. Defaults to the turn cwd. |
 | `tty` | `boolean` | No | `-` | True allocates a PTY for the command; false or omitted uses plain pipes. |
 | `yield_time_ms` | `number` | No | `-` |  |
-| `max_output_tokens` | `number` | No | `-` | Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy. |
 | `shell` | `string` | No | `-` | Shell binary to launch. Defaults to the user's default shell. |
 | `login` | `boolean` | No | `-` | Login-shell startup. In PowerShell, false skips profiles. Keep them enabled for profile-defined commands, even unattended. Omit to inherit. |
 | `environment_id` | `string` | No | `-` |  |
@@ -32,7 +31,41 @@ Dynamically constructed: `if options.include_windows_shell_guidance {`
 <summary>Raw Input Schema / Source Contract</summary>
 
 ```rust
-pub(crate) fn create_exec_command_tool(options: ExecCommandHandlerOptions) -> ToolSpec {
+use super::ENVIRONMENT_ID_DESCRIPTION;
+use super::LEGACY_ENVIRONMENT_ID_DESCRIPTION;
+use super::unified_exec::ExecCommandHandlerOptions;
+use codex_tools::JsonSchema;
+use codex_tools::ResponsesApiNamespace;
+use codex_tools::ResponsesApiNamespaceTool;
+use codex_tools::ResponsesApiTool;
+use codex_tools::ToolSpec;
+use serde_json::Value;
+use serde_json::json;
+use std::collections::BTreeMap;
+
+pub(super) enum ShellToolContext {
+    Direct,
+    CodeMode,
+}
+
+impl ShellToolContext {
+    fn max_output_tokens(self) -> JsonSchema {
+        let description = match self {
+            Self::Direct => {
+                "Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy."
+            }
+            Self::CodeMode => {
+                "Output token budget. If omitted, return all captured output up to policy limits."
+            }
+        };
+        JsonSchema::number(Some(description.to_string()))
+    }
+}
+
+pub(super) fn create_exec_command_tool(
+    options: ExecCommandHandlerOptions,
+    context: ShellToolContext,
+) -> ToolSpec {
     let yield_time_ms_description = if cfg!(windows) {
         "Maximum time to wait before returning a session ID for a still-running command. Commands that finish sooner return immediately. For ordinary commands, omit this parameter to use the 10000 ms default. Effective range on Windows is 10000-30000 ms."
     } else {
@@ -46,8 +79,7 @@ pub(crate) fn create_exec_command_tool(options: ExecCommandHandlerOptions) -> To
         (
             "workdir".to_string(),
             JsonSchema::string(Some(
-                "Working directory for the command. Defaults to the turn cwd."
-                    .to_string(),
+                "Working directory for the command. Defaults to the turn cwd.".to_string(),
             )),
         ),
         (
@@ -61,12 +93,7 @@ pub(crate) fn create_exec_command_tool(options: ExecCommandHandlerOptions) -> To
             "yield_time_ms".to_string(),
             JsonSchema::number(Some(yield_time_ms_description.to_string())),
         ),
-        (
-            "max_output_tokens".to_string(),
-            JsonSchema::number(Some(
-                "Output token budget. Defaults to 10000 tokens; larger requests may be capped by policy.".to_string(),
-            )),
-        ),
+        ("max_output_tokens".to_string(), context.max_output_tokens()),
     ]);
     properties.insert(
         "shell".to_string(),

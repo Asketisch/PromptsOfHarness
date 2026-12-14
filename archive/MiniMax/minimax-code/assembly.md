@@ -3,7 +3,7 @@ harness: minimax-code
 vendor: MiniMax
 kind: official
 source_repo: "https://github.com/MiniMax-AI/minimax-code"
-commit: 8928e540d8533886f13cb78687616591cc50fe4c
+commit: 787f87af8420e55fb7f3c51e254db696e6eb3ab2
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `MiniMax / minimax-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/MiniMax-AI/minimax-code` (`8928e540d853`)
+- **Source Kind**: `official` · `https://github.com/MiniMax-AI/minimax-code` (`787f87af8420`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `local-agent-config-builder.ts` builds `SystemPromptFacts`; `compose-system-prompt.ts` orders identity (`_v2/*/SYSTEM.md.hbs` with runtime rules inserted), instructions, environment, memory blocks, and `catalog`.
 

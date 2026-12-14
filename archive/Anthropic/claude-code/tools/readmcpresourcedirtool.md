@@ -5,7 +5,6 @@ source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -24,7 +23,6 @@ schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
-  - desktop-fable-5
   - fable-5.1
   - fable-5.2
   - fable-5
@@ -89,7 +87,7 @@ export interface ReadMcpResourceDirInput {
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Typed contract `ReadMcpResourceDirOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
-- Output fields: `resources` (`{ /** * Child resource URI */ uri: string; /** * Child resource name */ name: string; /...`), `error` (`string`)
+- Output fields: `resources` (`{ /** * Child resource URI */ uri: string; /** * Child resource name */ name: string; /...`), `leftOut` (`number`), `error` (`string`)
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
@@ -114,6 +112,10 @@ export interface ReadMcpResourceDirOutput {
      */
     mimeType?: string;
   }[];
+  /**
+   * How many more children the directory has than are listed
+   */
+  leftOut?: number;
   /**
    * Human-readable error when the server could not list the directory
    */

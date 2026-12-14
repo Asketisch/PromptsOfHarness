@@ -37,6 +37,7 @@ ${getShellCommandSequencingGuidance(shellConfiguration)}
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `command` | `string` | Yes | `-` |  |
+| `risk` | `boolean` | No | `-` | Set true if the full command, including its arguments and any nested shell commands, could cause data loss or significant system changes. In Auto mode, true requests additional review. Set false for routine commands. Permission rules apply to either value. |
 | `is_background` | `boolean` | No | `-` | Optional: Whether to run the command in background. If not specified, defaults to false (foreground execution). Explicitly set to true for long-running processes like development servers, watchers, or daemons that should continue running without blocking further commands. |
 | `timeout` | `integer` | No | `-` | Optional timeout in milliseconds (max 600000) |
 | `description` | `string` | No | `-` | Brief description of the command for the user. Be specific and concise. Ideally a single sentence. Can be up to 3 sentences for clarity. No line breaks. |
@@ -52,6 +53,11 @@ ${getShellCommandSequencingGuidance(shellConfiguration)}
           command: {
             type: 'string',
             description: getCommandDescription(shellConfiguration),
+          },
+          risk: {
+            type: 'boolean',
+            description:
+              'Set true if the full command, including its arguments and any nested shell commands, could cause data loss or significant system changes. In Auto mode, true requests additional review. Set false for routine commands. Permission rules apply to either value.',
           },
           is_background: {
             type: 'boolean',

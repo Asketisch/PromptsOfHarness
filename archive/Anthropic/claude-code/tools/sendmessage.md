@@ -5,7 +5,6 @@ source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -25,7 +24,6 @@ output_contract: unstructured-text
 models:
   - cloud-fable-5.2
   - desktop-fable-5.2
-  - desktop-fable-5
   - fable-5.1
   - fable-5.2
   - fable-5
@@ -46,13 +44,7 @@ models:
 
 ## 1. Description（模型可见描述）
 
-### cloud-fable-5.2
-
 ### SendMessage
-
-Send a message to another agent.
-
-### desktop-fable-5
 
 Send a message to another agent.
 

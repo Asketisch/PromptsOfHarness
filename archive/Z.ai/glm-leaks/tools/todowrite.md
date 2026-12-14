@@ -1,10 +1,14 @@
 ---
 tool: TodoWrite
 harness: glm-leaks
-source_path: GLM/zcode-desktop.md
+source_path: GLM/glm-5.4.md
+evidence_paths:
+  - GLM/glm-5.4.md
+  - GLM/zcode-desktop/zcode-desktop.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
+  - glm-5.4
   - zcode-desktop
 ---
 
@@ -29,35 +33,37 @@ Create and update a task list for the current session. The list is rendered to t
 
 ```json
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "todos": {
+      "description": "The complete updated todo list. At most one item may be in_progress at a time.",
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
           "content": {
+            "description": "Brief description of the task",
             "type": "string",
-            "minLength": 1,
-            "description": "Brief description of the task"
+            "minLength": 1
           },
           "status": {
+            "description": "Current status of the task",
             "type": "string",
             "enum": [
               "pending",
               "in_progress",
               "completed"
-            ],
-            "description": "Current status of the task"
+            ]
           },
           "priority": {
+            "description": "Priority level of the task",
             "type": "string",
             "enum": [
               "high",
               "medium",
               "low"
-            ],
-            "description": "Priority level of the task"
+            ]
           }
         },
         "required": [
@@ -66,15 +72,13 @@ Create and update a task list for the current session. The list is rendered to t
           "priority"
         ],
         "additionalProperties": false
-      },
-      "description": "The complete updated todo list. At most one item may be in_progress at a time."
+      }
     }
   },
   "required": [
     "todos"
   ],
-  "additionalProperties": false,
-  "$schema": "https://json-schema.org/draft/2020-12/schema"
+  "additionalProperties": false
 }
 ```
 

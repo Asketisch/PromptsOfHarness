@@ -6,7 +6,6 @@ evidence_paths:
   - package/sdk-tools.d.ts
   - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
-  - Anthropic/claude-code/claude-code-desktop-fable-5.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -26,7 +25,6 @@ output_contract: structured-output-schema
 models:
   - cloud-fable-5.2
   - desktop-fable-5.2
-  - desktop-fable-5
   - fable-5.1
   - fable-5.2
   - fable-5
@@ -56,14 +54,6 @@ Official `@anthropic-ai/claude-code` schema `WebSearchInput` / `WebSearchOutput`
 Search the web. Returns result blocks with titles and URLs. US-only.
 
 - The current month is (provided in the conversation below) — use this when searching for recent information.
-- `allowed_domains` / `blocked_domains` filter results.
-- After answering from results, end with a "Sources:" list of the URLs you used as markdown links.
-
-### desktop-fable-5
-
-Search the web. Returns result blocks with titles and URLs. US-only.
-
-- The current month is July 2026 — use this when searching for recent information.
 - `allowed_domains` / `blocked_domains` filter results.
 - After answering from results, end with a "Sources:" list of the URLs you used as markdown links.
 

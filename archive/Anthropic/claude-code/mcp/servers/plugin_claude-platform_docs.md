@@ -37,6 +37,14 @@ Get detailed information about a specific API endpoint including parameters, req
         "csharp",
         "php"
       ]
+    },
+    "platform": {
+      "description": "Cloud platform whose version of the endpoint to get. Default: claude_api, Claude Platform's own version.",
+      "type": "string",
+      "enum": [
+        "claude_api",
+        "aws_bedrock"
+      ]
     }
   },
   "required": [
@@ -57,6 +65,7 @@ Get the full content of a documentation page. Returns the page title, descriptio
   "properties": {
     "path": {
       "type": "string",
+      "maxLength": 2048,
       "description": "Documentation path (e.g., /docs/en/home or home) or a result URL from search_docs (e.g., https://platform.claude.com/docs/en/home). For fuzzy lookup, use search_docs."
     },
     "sdk_languages": {

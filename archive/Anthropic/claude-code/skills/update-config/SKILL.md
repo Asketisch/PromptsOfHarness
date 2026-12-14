@@ -440,6 +440,10 @@ If a hook isn't running:
       "description": "Path to a script that outputs authentication values",
       "type": "string"
     },
+    "customHeadersHelper": {
+      "description": "Command that outputs a JSON object of HTTP headers to add to model requests. Set in MDM or the managed settings file, it also adds them to sign-in, token refresh and settings requests to a Claude apps gateway. Requests that carry them follow no redirect. It runs again in the background after 5 minutes (or CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS). Requests wait for a new run shortly before a JWT it printed expires, and after a 401 or 403 response. Its headers override ANTHROPIC_CUSTOM_HEADERS. A run that outputs an Authorization, Host, x-api-key, If-* or anthropic-* header fails. A failed background run keeps the previous headers. After any other failed run, requests are sent without its headers. Honored from managed settings and user settings only. An empty string in --settings turns off one from user settings. If managed settings set ANTHROPIC_CUSTOM_HEADERS, only a managed helper runs. Set next to forceLoginGatewayUrl in MDM or the managed settings file, it takes precedence over server-managed settings.",
+      "type": "string"
+    },
     "proxyAuthHelper": {
       "description": "Shell command that outputs a Proxy-Authorization header value (EAP)",
       "type": "string"
@@ -578,7 +582,7 @@ If a hook isn't running:
       "additionalProperties": {}
     },
     "attributionProject": {
-      "description": "The claude.ai Project this session names for your organization's usage reports: the Project's ID, starting with "claude_proj_" or "chan_", or the UUID of a "claude_proj_" Project. An empty string names none and stops lower-precedence files from naming one; the organization default still applies. A Project is sent only when Claude Code uses your claude.ai login, connects directly to the Anthropic API, is not in a cloud session, and CLAUDE_CODE_ATTRIBUTION_HEADER is not 0. CLAUDE_CODE_ATTRIBUTION_PROJECT takes precedence over it. Set in managed settings, it overrides people's own settings files. A project's .claude/settings.json and settings.local.json count only once the folder is trusted; for runs in a folder nobody has trusted, such as CI, use CLAUDE_CODE_ATTRIBUTION_PROJECT. Behind a Claude apps gateway that reports usage by group, name one of your groups instead, such as "payments"; CLAUDE_CODE_ATTRIBUTION_HEADER does not affect that.",
+      "description": "The claude.ai Project this session names for your organization's usage reports: the Project's ID, starting with "claude_proj_" or "chan_", or the UUID of a "claude_proj_" Project. An empty string names none and stops lower-precedence files from naming one; the organization default still applies. A Project is sent only when Claude Code uses your claude.ai login, connects directly to the Anthropic API, is not in a cloud session, and CLAUDE_CODE_ATTRIBUTION_HEADER is not 0. CLAUDE_CODE_ATTRIBUTION_PROJECT takes precedence over it. Set in managed settings, it overrides people's own settings files. A project's .claude/settings.json and settings.local.json count only once the folder is trusted; for runs in a folder nobody has trusted, such as CI, use CLAUDE_CODE_ATTRIBUTION_PROJECT. In a git repository, files in folders above the starting folder, up to the root, can count too, nearest first, unless Claude Code can't confirm that they are safe to read. Behind a Claude apps gateway that reports usage by group, name one of your groups instead, such as "payments"; CLAUDE_CODE_ATTRIBUTION_HEADER does not affect that.",
       "type": "string"
     },
     "attributionProjectPolicy": {
@@ -644,7 +648,7 @@ If a hook isn't running:
           ]
         },
         "blockReadsOutsideWorkingDirectories": {
-          "description": "Refuse file-tool reads (Read, Grep, Glob, LSP) outside the working directories in every permission mode; true in any settings source wins. No allow rule lifts it. Also binds shell commands: one that names a path outside them is asked about in every mode, and the sandbox, where it is on, denies such reads. Also set when the user picks "block" on the one-time auto-mode prompt for a read outside the working directories.",
+          "description": "Refuse file-tool reads (Read, Grep, Glob, LSP) outside the working directories in every permission mode; true in any settings source wins. No allow rule lifts it. Also binds shell commands: one that names a path outside them is asked about in every mode, and the sandbox, where it is on, denies such reads.",
           "type": "boolean"
         },
         "blockWritesOutsideWorkingDirectories": {
@@ -684,6 +688,10 @@ If a hook isn't running:
         },
         "denyInsteadOfPrompting": {
           "description": "Never wait for a person to answer a tool permission prompt: a call that would prompt is denied at once, the model is told, and the turn carries on. This is what --permission-prompts none does for -p, in every kind of session, subagents and agent teams included. Allow rules, the permission mode, auto mode's classifier and PermissionRequest hooks decide first, as they do without it; it only ever denies, and allows nothing. Claude's questions and plan mode's tools are not offered to the model, and an MCP server's request for input is cancelled unless an Elicitation hook answers it. An app or script that answers prompts through canUseTool or --permission-prompt-tool is not asked either: answer from a PermissionRequest hook instead. Read from user settings, --settings and managed settings; project and local settings are ignored, and true in any of those sources wins.",
+          "type": "boolean"
+        },
+        "webFetchAllowRulesSkipAsk": {
+          "description": "Managed settings only. With "WebFetch" in the managed permissions.ask rules, a site in the managed permissions.allow rules, such as "WebFetch(domain:example.com)", is fetched without asking. Every other site still asks.",
           "type": "boolean"
         },
         "additionalDirectories": {
@@ -930,6 +938,10 @@ If a hook isn't running:
       "description": "When true in managed settings, Claude Code lists and loads no skill of an MCP server that it connects to directly, reads no listed file of a loaded one, and lists no directory of the server. On the Team and Enterprise plans these skills are off unless an administrator sets it to false. Connectors that Claude Code reaches through Anthropic keep their skills, and each server keeps its tools. In a user, project or local settings file it has no effect.",
       "type": "boolean"
     },
+    "disableMcpEvents": {
+      "description": "When true in managed settings, Claude Code subscribes to no MCP events, and a running subscription ends. On the Team and Enterprise plans MCP events are off unless an administrator sets it to false. In a user, project or local settings file it has no effect.",
+      "type": "boolean"
+    },
     "managedMcpServers": {
       "description": "MCP servers the organization provides to every user, keyed by server name, each with the .mcp.json entry shape; only "http" and "sse" servers are accepted (nothing that names a program to run, no ${VAR} references). Honored from managed settings only; users cannot remove them, deniedMcpServers still applies, and they need no allowedMcpServers entry. Not read in Claude Desktop's Code tab on a third-party deployment or in Cowork sessions, where Claude Desktop supplies and locks the session's MCP servers itself.",
       "type": "object",
@@ -1077,7 +1089,7 @@ If a hook isn't running:
                         "type": "string"
                       },
                       "shell": {
-                        "description": "Shell interpreter. 'bash' uses your $SHELL (bash/zsh/sh); 'powershell' uses pwsh. Defaults to bash (powershell on Windows without Git Bash).",
+                        "description": "Shell interpreter. 'bash' uses Git Bash on Windows and /bin/sh, which may not be bash, elsewhere; 'powershell' uses pwsh. Defaults to bash (powershell on Windows without Git Bash).",
                         "type": "string",
                         "enum": [
                           "bash",
@@ -1090,7 +1102,7 @@ If a hook isn't running:
                         "exclusiveMinimum": 0
                       },
                       "onFailure": {
-                        "description": "What a failure of this hook does: it could not start (a missing script or plugin directory), timed out, exited with a code other than 0 or 2, or printed JSON that is invalid or fails validation. 'continue' (default): the failure is reported and the action goes ahead. 'block': the failure counts as exit code 2, so the action the event guards (a tool call, a permission request, a prompt) is blocked. Ignored for async hooks and on Stop, SubagentStop, TaskCompleted and TeammateIdle.",
+                        "description": "What a failure of this hook does: it could not start (a missing script or plugin directory), timed out, exited with a code other than 0 or 2, or printed JSON that is invalid or fails validation. 'continue' (default): the failure is reported and the action goes ahead. 'block': the failure counts as exit code 2, so the action the event guards (a tool call, a permission request, a prompt) is blocked. Left unset, an HTTP hook whose request fails with the Bash sandbox on also blocks a tool call, a skill's inline command, a permission request, a prompt, a model switch, a settings change or an elicitation, where the session's host withdrew trust from a folder whose settings it reads and that were the only settings to allow the hook's host, turned the sandbox off or named their own HTTP proxy port, all now ignored, where other settings did not already override them. There, 'continue' blocks too if only the folder's settings allow the hook's host. Ignored for async hooks and on Stop, SubagentStop, TaskCompleted and TeammateIdle.",
                         "type": "string",
                         "enum": [
                           "continue",
@@ -1224,7 +1236,7 @@ If a hook isn't running:
                         "exclusiveMinimum": 0
                       },
                       "onFailure": {
-                        "description": "What a failure of this hook does: it could not start (a missing script or plugin directory), timed out, exited with a code other than 0 or 2, or printed JSON that is invalid or fails validation. 'continue' (default): the failure is reported and the action goes ahead. 'block': the failure counts as exit code 2, so the action the event guards (a tool call, a permission request, a prompt) is blocked. Ignored for async hooks and on Stop, SubagentStop, TaskCompleted and TeammateIdle.",
+                        "description": "What a failure of this hook does: it could not start (a missing script or plugin directory), timed out, exited with a code other than 0 or 2, or printed JSON that is invalid or fails validation. 'continue' (default): the failure is reported and the action goes ahead. 'block': the failure counts as exit code 2, so the action the event guards (a tool call, a permission request, a prompt) is blocked. Left unset, an HTTP hook whose request fails with the Bash sandbox on also blocks a tool call, a skill's inline command, a permission request, a prompt, a model switch, a settings change or an elicitation, where the session's host withdrew trust from a folder whose settings it reads and that were the only settings to allow the hook's host, turned the sandbox off or named their own HTTP proxy port, all now ignored, where other settings did not already override them. There, 'continue' blocks too if only the folder's settings allow the hook's host. Ignored for async hooks and on Stop, SubagentStop, TaskCompleted and TeammateIdle.",
                         "type": "string",
                         "enum": [
                           "continue",
@@ -1870,7 +1882,7 @@ If a hook isn't running:
                     "const": "pathPattern"
                   },
                   "pathPattern": {
-                    "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories.",
+                    "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories. In strictKnownMarketplaces, a path with a .. segment or a folder named ~ never matches, so use an exact entry for such a path. In blockedMarketplaces, it is also tried against the path with ~/ expanded and dot segments resolved, and a relative path as read from the launch folder and the project config root.",
                     "type": "string"
                   }
                 },
@@ -2432,7 +2444,7 @@ If a hook isn't running:
                     "const": "pathPattern"
                   },
                   "pathPattern": {
-                    "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories.",
+                    "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories. In strictKnownMarketplaces, a path with a .. segment or a folder named ~ never matches, so use an exact entry for such a path. In blockedMarketplaces, it is also tried against the path with ~/ expanded and dot segments resolved, and a relative path as read from the launch folder and the project config root.",
                     "type": "string"
                   }
                 },
@@ -2987,7 +2999,7 @@ If a hook isn't running:
                 "const": "pathPattern"
               },
               "pathPattern": {
-                "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories.",
+                "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories. In strictKnownMarketplaces, a path with a .. segment or a folder named ~ never matches, so use an exact entry for such a path. In blockedMarketplaces, it is also tried against the path with ~/ expanded and dot segments resolved, and a relative path as read from the launch folder and the project config root.",
                 "type": "string"
               }
             },
@@ -3515,7 +3527,7 @@ If a hook isn't running:
                 "const": "pathPattern"
               },
               "pathPattern": {
-                "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories.",
+                "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories. In strictKnownMarketplaces, a path with a .. segment or a folder named ~ never matches, so use an exact entry for such a path. In blockedMarketplaces, it is also tried against the path with ~/ expanded and dot segments resolved, and a relative path as read from the launch folder and the project config root.",
                 "type": "string"
               }
             },
@@ -3828,7 +3840,7 @@ If a hook isn't running:
       }
     },
     "blockedMarketplaces": {
-      "description": "Enterprise blocklist of marketplace sources. When set in managed settings, these sources are blocked from being added as marketplaces. Entries match exactly, except that a github entry may use the owner-wildcard form {"source":"github","repo":"owner/*"} to block every repository under that owner, and an entry naming a branch or tag in `ref` also blocks every full commit id in that repository. The check happens BEFORE downloading, so blocked sources never touch the filesystem.",
+      "description": "Enterprise blocklist of marketplace sources. When set in managed settings, these sources are blocked from being added as marketplaces. Entries match exactly, with these exceptions. A file or directory entry with a full or ~/ path also matches the same path written with ~/, a trailing slash, dot segments or another letter case, and it ignores trailing dots and spaces in a folder name, some invisible characters and a few other spellings. So on Linux it can block a different folder whose name differs only in those ways. It also matches a relative source that resolves to that path from the launch folder or the project config root. It doesn't follow links, and a relative entry isn't resolved against a folder, though it still ignores those name differences. While any file, directory or path pattern entry is set, a marketplace whose recorded path, after ~/ is expanded, has a folder named exactly ~ is blocked too, even if no entry names it. Older versions could store a ~/ path as a folder named ~ inside the project. To use a marketplace under a real folder named ~, move it. A github entry may use the owner-wildcard form {"source":"github","repo":"owner/*"} to block every repository under that owner. An entry naming a branch or tag in `ref` also blocks every full commit id in that repository. The check happens BEFORE downloading, so blocked sources never touch the filesystem.",
       "type": "array",
       "items": {
         "anyOf": [
@@ -4043,7 +4055,7 @@ If a hook isn't running:
                 "const": "pathPattern"
               },
               "pathPattern": {
-                "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories.",
+                "description": "Regex pattern matched against the .path field of file and directory sources. Use in strictKnownMarketplaces to allow filesystem-based marketplaces alongside hostPattern restrictions for network sources. Use ".*" to allow all filesystem paths, or a narrower pattern (e.g., "^/opt/approved/") to restrict to specific directories. In strictKnownMarketplaces, a path with a .. segment or a folder named ~ never matches, so use an exact entry for such a path. In blockedMarketplaces, it is also tried against the path with ~/ expanded and dot segments resolved, and a relative path as read from the launch folder and the project config root.",
                 "type": "string"
               }
             },
@@ -4475,7 +4487,7 @@ If a hook isn't running:
       "type": "object",
       "properties": {
         "enabled": {
-          "description": "Run Bash commands inside the sandbox. Default: false. When managed settings or a --settings file set allowUnsandboxedCommands: false, or managed settings set network.allowManagedDomainsOnly: true, and managed, --settings or user settings set true, false from project settings (.claude/settings.json and .claude/settings.local.json) is ignored (true there still applies).",
+          "description": "Run Bash commands inside the sandbox. Default: false. When managed settings or a --settings file set allowUnsandboxedCommands: false, or managed settings set network.allowManagedDomainsOnly: true, and managed, --settings or user settings set true, false from project settings (.claude/settings.json and .claude/settings.local.json) is ignored (true there still applies). In a non-interactive session whose host does not trust the folder, project settings cannot turn it off or loosen any other sandbox setting, and a sandbox that only they turn on lets no command skip a prompt.",
           "type": "boolean"
         },
         "failIfUnavailable": {
@@ -4483,7 +4495,7 @@ If a hook isn't running:
           "type": "boolean"
         },
         "autoAllowBashIfSandboxed": {
-          "description": "macOS and Linux/WSL only: approve a Bash command that will run inside the sandbox without a permission prompt, unless a deny rule, a command-specific ask rule or a safety check stops it. Default: false, so sandboxed commands go through the same permission flow as any other command. Has no effect on native Windows.",
+          "description": "macOS and Linux/WSL only: approve a Bash command that will run inside the sandbox without a permission prompt, unless a deny rule, a command-specific ask rule or a safety check stops it. Default: false, so sandboxed commands go through the same permission flow as any other command. Approves nothing in auto mode, and has no effect on native Windows.",
           "type": "boolean"
         },
         "allowUnsandboxedCommands": {
@@ -4597,7 +4609,7 @@ If a hook isn't running:
               "type": "boolean"
             },
             "disabled": {
-              "description": "macOS and Linux/WSL only: skip filesystem isolation entirely while keeping network and seccomp isolation. Ignored on native Windows, where the sandboxed process runs as a separate user with no inherent rights, so skipping the filesystem rules would withhold every access grant rather than loosen them — filesystem isolation stays on there. Sandboxed commands get unrestricted read/write access to the host filesystem; network egress is still confined to network.allowedDomains. Intended for deployments whose goal is egress control rather than filesystem containment. Does not change Bash prompting: sandbox.autoAllowBashIfSandboxed is independent and still defaults to false, so sandboxed commands keep going through the permission flow unless it is set to true. Drops the read protection from filesystem.denyRead and credentials.files deny entries for sandboxed commands, since both are enforced by the filesystem layer this turns off; credentials.files mask entries (sentinel binds) and credentials.envVars deny/mask are unaffected. Only honored from user, managed/policy, or CLI (`--settings`) settings — project settings (.claude/settings.json and .claude/settings.local.json) are ignored. If managed settings configure sandbox.filesystem at all, or list any sandbox.credentials.files deny entry, only managed settings can set this: an admin who deployed filesystem restrictions must not have them switched off by a user-writable file. (sandbox.credentials.envVars and credentials.files mask entries do not pin it — env scrubbing and sentinel binds are independent of the filesystem layer and survive this setting.) When unset, filesystem isolation stays on.",
+              "description": "macOS and Linux/WSL only: skip filesystem isolation entirely while keeping network and seccomp isolation. Ignored on native Windows, where the sandboxed process runs as a separate user with no inherent rights, so skipping the filesystem rules would withhold every access grant rather than loosen them — filesystem isolation stays on there. Sandboxed commands get unrestricted read/write access to the host filesystem; network egress is still confined to network.allowedDomains. Intended for deployments whose goal is egress control rather than filesystem containment. Does not change Bash prompting: sandbox.autoAllowBashIfSandboxed is independent and still defaults to false, so sandboxed commands keep going through the permission flow unless it is set to true. Drops the read protection from filesystem.denyRead and credentials.files deny entries for sandboxed commands, since both are enforced by the filesystem layer this turns off; credentials.files mask entries (sentinel binds) and credentials.envVars deny/mask are unaffected. Only honored from user, managed/policy, or CLI (`--settings`) settings — project settings (.claude/settings.json and .claude/settings.local.json) are ignored. If managed settings configure sandbox.filesystem at all, list any sandbox.credentials.files deny entry, or set sandbox.credentials.preset to "standard", only managed settings can set this: an admin who deployed filesystem restrictions must not have them switched off by a user-writable file. (sandbox.credentials.envVars and credentials.files mask entries do not pin it — env scrubbing and sentinel binds are independent of the filesystem layer and survive this setting.) When unset, filesystem isolation stays on.",
               "type": "boolean"
             }
           }
@@ -4605,6 +4617,14 @@ If a hook isn't running:
         "credentials": {
           "type": "object",
           "properties": {
+            "preset": {
+              "description": "Whether sandboxed commands are kept from reading the known credential stores: SSH, AWS, Google Cloud, Azure, Okta, Vault, Terraform, GnuPG and Claude Code's sign-in tokens, in their default places in the home folder and, on Windows, %APPDATA% (in ~/.ssh, known_hosts, allowed_signers and up to 100 *.pub files stay readable). "standard", the default, denies them as filesystem.denyRead would, so filesystem.allowRead can open one store again. "none" turns the list off. In Claude Desktop's Code tab, the list holds only Claude Code's sign-in tokens where only the limits that Desktop sets turn the sandbox on. On Linux and WSL, a credentials.files mask on a file in a store leaves the rest of that store to your own entries, and a command that is already running can read a store that is created or replaced after it started. Environment variables, the macOS Keychain, Windows Credential Manager, an API key that Claude Code saved in ~/.claude.json and, on WSL, the Windows profile are not covered. On native Windows this applies to the "mxc" backend only: the sandbox account of "sandboxuser" has a list of its own. On Linux and WSL it does not apply with CLAUDE_CODE_SUBPROCESS_ENV_SCRUB. In managed settings, "standard" also keeps users from setting filesystem.disabled. Only honored from user, managed/policy, or CLI (`--settings`) settings — project settings (.claude/settings.json and .claude/settings.local.json) are ignored, and so is a filesystem.allowRead there that names a store on the list.",
+              "type": "string",
+              "enum": [
+                "standard",
+                "none"
+              ]
+            },
             "files": {
               "description": "Credential files or directories to protect. `deny` blocks reads inside the sandbox; `mask` substitutes a sentinel inside the sandbox (whole-file, or per-`extract` capture) and injects the real value at the proxy. On macOS and Windows `mask` degrades to `deny`.",
               "type": "array",
@@ -4814,6 +4834,10 @@ If a hook isn't running:
           "description": "Linux/WSL only: Let sandboxed commands create user namespaces of their own, which the sandbox refuses by default. Needed by tools that sandbox themselves that way, such as Chromium's and Electron's sandbox, a nested bubblewrap, and `unshare`. **Removes code-execution isolation** — in any folder a hostile command may write, it can then bypass filesystem.denyWrite, filesystem.denyRead, credentials.files entries and the paths the sandbox always write-protects (such as .claude/settings.json, git hooks and git config), and so plant code that later runs outside the sandbox; while autoAllowBashIfSandboxed is on, the command that plants it needs no approval. Default: false. Only honored from user, managed/policy, or CLI (--settings) settings — true from project settings (.claude/settings.json and .claude/settings.local.json) is ignored (false there still applies).",
           "type": "boolean"
         },
+        "allowNewRepositories": {
+          "description": "macOS only: Let sandboxed commands clone or create a git repository in a new folder, in the working directory or one folder down. Folders whose name begins with a dot are not covered. The sandbox otherwise stops them, because it keeps git hooks and git config there read-only. Linux and WSL do not need this. Repositories that are already there, at most two folders down, stay protected, and sandboxed commands cannot move them, or folders in .claude. **Reduces security**: git hooks and config in deeper folders, and files such as .mcp.json and .vscode in folders with no repository, are protected less well. Default: false. Only honored from user, managed/policy, or CLI (--settings) settings. Project settings (.claude/settings.json and .claude/settings.local.json) are ignored.",
+          "type": "boolean"
+        },
         "enableWeakerNetworkIsolation": {
           "description": "macOS only: Allow access to com.apple.trustd.agent in the sandbox. Needed for Go-based CLI tools (gh, gcloud, terraform, etc.) to verify TLS certificates when using httpProxyPort with a MITM proxy and custom CA. **Reduces security** — opens a potential data exfiltration vector through the trustd service. Default: false. When managed settings or a --settings file set allowUnsandboxedCommands: false, or managed settings set network.allowManagedDomainsOnly: true, true from project settings (.claude/settings.json and .claude/settings.local.json) is ignored (false there still applies).",
           "type": "boolean"
@@ -4823,11 +4847,15 @@ If a hook isn't running:
           "type": "boolean"
         },
         "excludedCommands": {
-          "description": "Command patterns (Bash permission-rule syntax) for commands to run outside the sandbox. An entry takes a call out of the sandbox only when every command in the call matches an entry: in a Bash pipe or a chain such as `a && b`, each part needs its own match. Some calls stay sandboxed whatever the entries, such as one with a `cd`, a command substitution, or a redirect other than a file-descriptor duplication like `2>&1`, a heredoc included. A convenience, not a security boundary: excluded commands still go through the permission flow. Merged across settings sources. When managed settings or a --settings file set allowUnsandboxedCommands: false, or managed settings set network.allowManagedDomainsOnly: true, values from project settings (.claude/settings.json and .claude/settings.local.json) are ignored.",
+          "description": "Command patterns (Bash permission-rule syntax) for commands to run outside the sandbox. An entry takes a call out of the sandbox only when every command in the call matches an entry: in a Bash pipe or a chain such as `a && b`, each part needs its own match. Some calls stay sandboxed whatever the entries, such as one with a `cd`, a command substitution, or a redirect other than a file-descriptor duplication like `2>&1`, a heredoc included. A convenience, not a security boundary: excluded commands still go through the permission flow. Merged across settings sources. When managed settings or a --settings file set allowUnsandboxedCommands: false, or managed settings set network.allowManagedDomainsOnly: true, values from project settings (.claude/settings.json and .claude/settings.local.json) are ignored. With allowManagedExcludedCommandsOnly, only managed settings supply it.",
           "type": "array",
           "items": {
             "type": "string"
           }
+        },
+        "allowManagedExcludedCommandsOnly": {
+          "description": "When true (and set in managed settings), only excludedCommands entries from managed settings count. Entries in user, project, local and --settings sources are ignored, and /sandbox exclude is refused. It neither turns the sandbox on nor closes dangerouslyDisableSandbox. To require the sandbox, set enabled and failIfUnavailable to true and allowUnsandboxedCommands to false beside this setting.",
+          "type": "boolean"
         },
         "ripgrep": {
           "description": "Custom ripgrep configuration for bundled ripgrep support. Only honored from user, managed/policy, or CLI (--settings) settings — project settings (.claude/settings.json and .claude/settings.local.json) are ignored.",
@@ -5001,6 +5029,16 @@ If a hook isn't running:
         "xhigh"
       ]
     },
+    "lockedEffortLevel": {
+      "description": "Effort level that people cannot change: it applies instead of /effort, --effort, CLAUDE_CODE_EFFORT_LEVEL, effortLevel, and the effort of skills and agents. A lower maxEffortLevel in managed settings or --settings still applies, and a model without the level runs at the nearest one it has. CLAUDE_CODE_EXTRA_BODY is not covered. Use effortLevel for a starting value that people can change. Read from managed settings only.",
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
     "maxEffortLevel": {
       "description": "Maximum effort level. Anything above it (an /effort or /model pick, --effort, CLAUDE_CODE_EFFORT_LEVEL, a model default) is clamped to it, on every provider including Bedrock, Vertex and Foundry. Combines with an organization's per-model effort cap by taking the lower of the two; across settings files the lowest value wins, and modelSettings.<model>.maxEffortLevel replaces it per model. Enforced client-side: an effort supplied through CLAUDE_CODE_EXTRA_BODY is not clamped.",
       "type": "string",
@@ -5105,7 +5143,7 @@ If a hook isn't running:
       ]
     },
     "dialogExpiry": {
-      "description": "Max time a permission/user dialog forwarded to a remote client stays parked awaiting an answer, and how long a HELD cross-session message awaits approval, before either resolves to its safe no-action default (cancelled / dropped-with-denial). Defaults to 5m to match the long-standing remote-dialog deadline; "never" disables the deadline. Local-only permission prompts (no remote client) are unaffected. The CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS env var, when set, overrides this. Read from trusted sources only (never a checked-in repo settings file).",
+      "description": "Max time a permission/user dialog forwarded to a remote client stays parked awaiting an answer, and how long a HELD cross-session message awaits approval, before either resolves to its safe no-action default (cancelled / dropped-with-denial). Most dialogs default to 5m; "never" disables the deadline. Local-only permission prompts (no remote client) are unaffected. The CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS env var, when set, overrides this. Read from trusted sources only (never a checked-in repo settings file).",
       "type": "string",
       "enum": [
         "60s",
@@ -5386,7 +5424,7 @@ If a hook isn't running:
       }
     },
     "sshHostCommands": {
-      "description": "SSH connections in Claude Desktop whose host comes from a command. A list of entries, each with `id`, `name` and `command`, and optionally `sshIdentityFile` and `startDirectory`. Desktop runs `command` on this computer when you create the connection or another host for it, not each time you connect. `command` is a program name or absolute path (single-quote a path with spaces), then plain arguments. Nothing else can be quoted. For pipes, variables or a leading `~`, use a script. On Windows, the program must be a full path from a drive letter, such as `C:/tools/acme.exe`, ending in `.exe`, `.cmd` or `.bat`. Quoted paths and Windows need Claude Desktop v4.16336.0 or later. The command must print only the host on standard output: `host` or `user@host` on one line, or a JSON object with `sshHost` and, optionally, `sshPort` and `startDirectory`. Desktop reads this key only from user settings and from this computer's managed settings. Claude Code itself does not use it.",
+      "description": "SSH connections in Claude Desktop whose host comes from a command. A list of entries, each with `id`, `name` and `command`, and optionally `sshIdentityFile` and `startDirectory`. Desktop runs `command` on this computer when you create the connection or another host for it, not each time you connect. `command` is a program name or absolute path (single-quote a path with spaces), then plain arguments. Nothing else can be quoted. For pipes, variables or a leading `~`, use a script. On Windows, a program that is not a name on PATH must be a full path from a drive letter, such as `C:/tools/acme.exe`, ending in `.exe`, `.cmd` or `.bat`. Quoted paths and Windows need Claude Desktop v4.16336.0 or later. The command must print only the host on standard output: `host` or `user@host` on one line, or a JSON object with `sshHost` and, optionally, `sshPort` and `startDirectory`. Desktop reads this key only from user settings and from this computer's managed settings. Claude Code itself does not use it.",
       "type": "array"
     },
     "claudeMd": {
@@ -5401,7 +5439,7 @@ If a hook isn't running:
       }
     },
     "pluginTrustMessage": {
-      "description": "Custom message to append to the plugin trust warning shown before installation. Only read from policy settings (managed-settings.json / MDM). Useful for enterprise administrators to add organization-specific context (e.g., "All plugins from our internal marketplace are vetted and approved.").",
+      "description": "Custom message to append to the plugin trust warning. Only read from policy settings (managed-settings.json / MDM). Useful for enterprise administrators to add organization-specific context (e.g., "All plugins from our internal marketplace are vetted and approved.").",
       "type": "string"
     },
     "theme": {
@@ -5471,7 +5509,7 @@ If a hook isn't running:
       "type": "boolean"
     },
     "precomputeCompactionEnabled": {
-      "description": "Precompute the compaction summary in the background before it is needed. Only applies when auto-compact is on.",
+      "description": "Precompute the compaction summary in the background before it is needed. Only applies when auto-compact is on. Defaults to true, or to false on an Enterprise plan.",
       "type": "boolean"
     },
     "idleCompaction": {

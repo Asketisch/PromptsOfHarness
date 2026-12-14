@@ -1,10 +1,14 @@
 ---
 tool: Edit
 harness: glm-leaks
-source_path: GLM/zcode-desktop.md
+source_path: GLM/glm-5.4.md
+evidence_paths:
+  - GLM/glm-5.4.md
+  - GLM/zcode-desktop/zcode-desktop.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
+  - glm-5.4
   - zcode-desktop
 ---
 
@@ -32,24 +36,25 @@ Performs exact string replacement in a file.
 
 ```json
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "file_path": {
-      "type": "string",
-      "description": "The absolute path to the file to modify"
+      "description": "The absolute path to the file to modify",
+      "type": "string"
     },
     "old_string": {
-      "type": "string",
-      "description": "The text to replace"
+      "description": "The text to replace",
+      "type": "string"
     },
     "new_string": {
-      "type": "string",
-      "description": "The text to replace it with (must be different from old_string)"
+      "description": "The text to replace it with (must be different from old_string)",
+      "type": "string"
     },
     "replace_all": {
-      "type": "boolean",
+      "description": "Replace all occurrences of old_string (default false)",
       "default": false,
-      "description": "Replace all occurrences of old_string (default false)"
+      "type": "boolean"
     }
   },
   "required": [
@@ -57,8 +62,7 @@ Performs exact string replacement in a file.
     "old_string",
     "new_string"
   ],
-  "additionalProperties": false,
-  "$schema": "https://json-schema.org/draft/2020-12/schema"
+  "additionalProperties": false
 }
 ```
 

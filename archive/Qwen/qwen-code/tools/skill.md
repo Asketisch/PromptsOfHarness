@@ -25,6 +25,7 @@ How to invoke:
 
 Important:
 - Available skills are listed in <system-reminder> messages in the conversation; only use skills listed there.
+- Names-only listing: use `query` (`select:<name>` or keywords) to read a description; otherwise invoke by name.
 - A skill provided by an extension is registered as `<extensionName>:<skillName>` (e.g. `ms-office-suite:pdf`), so two extensions offering the same authored name are two different skills. Personal, project, and bundled skills keep the single name their author wrote and are never prefixed.
 - When a listed skill is relevant, invoke it as your first action, before replying.
 - Do not invoke a skill that is already running

@@ -139,7 +139,6 @@ A container where text flows around a non-rectangular shape. The empty space cre
 - **Parameters**:
   - `shape_keyword` (string): One of `"circle"`, `"wave"`, `"diagonal_slash"`, `"diamond"`, `"wedge_right"`.
   - `markdown_content` (string): The text that will flow around the shape. Supports standard Markdown.
-
 - **Shape Selection Guide**:
   | shape_keyword | Visual Effect | Thematic Fit |
   |---------------|---------------|--------------|
@@ -148,18 +147,15 @@ A container where text flows around a non-rectangular shape. The empty space cre
   | `"diagonal_slash"` | Diagonal cut across the page | Disruption, change, transformation |
   | `"diamond"` | Diamond-shaped negative space | Luxury, precision, crystalline |
   | `"wedge_right"` | Arrow/wedge pointing right | Direction, progress, forward motion |
-
 - **When to use**:
   - Artistic/editorial pages that need visual drama without images
   - Cover or section opener pages where you want a "wow" moment
   - When the content thematically maps to a recognizable shape
   - Only on pages with moderate text (100-200 words) - shape eats 30-40% of space
-
 - **When NOT to use**:
   - On data-heavy or dense content pages
   - Together with `Glass_Canvas` on the same page (visual conflict)
   - More than one `Shaped_Canvas` per page
-
 - **Archetype requirement**: Pages using `Shaped_Canvas` MUST use archetype `"shaped_editorial"` (relaxed safe-zone: 5% 6% inset).
 
 ### Chart & Data Visualization Styling

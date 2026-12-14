@@ -1,13 +1,13 @@
 # Fill Engine — Adaptive Anti-Void Layout Engine V2.0
 
 > Solves the **"text too small to read"** and **"large page voids"** problems caused by varying input content length in automated PDF generation.  
-> Before rendering any page, it must pass through the following **four elastic filtering calculations**.  
->  
-> **Positioning**: This is the mirror counterpart of `overflow.md` (anti-overflow) — overflow handles "too much content", fill-engine handles "too little content".  
->  
-> Related:  
-> - `overflow.md` — Anti-overflow layout system (degradation strategy for excessive content)  
-> - `pagination.md` — Pagination & cross-page integrity control  
+> Before rendering any page, it must pass through the following **four elastic filtering calculations**.
+>
+> **Positioning**: This is the mirror counterpart of `overflow.md` (anti-overflow) — overflow handles "too much content", fill-engine handles "too little content".
+>
+> Related:
+> - `overflow.md` — Anti-overflow layout system (degradation strategy for excessive content)
+> - `pagination.md` — Pagination & cross-page integrity control
 > - `cover.md` — Cover layout engine (covers not affected by Fill Engine; they have their own layout system)
 
 ---
@@ -87,7 +87,7 @@ def calculate_fill_ratio(content_blocks, available_height, default_styles):
 | **≥ 80%** | ✅ Full | No adjustment, render normally |
 | **65%–80%** | ⚠️ Slightly empty | Light inflation (line-height + paragraph spacing only) |
 | **40%–65%** | 🔶 Noticeably empty | Full inflation (line-height + spacing + slight font increase + component inflation) |
-| **< 40%** | 🔴 Extremely empty | Full inflation + Y-axis golden ratio anchoring (Safety Net 4) |
+| **< 40%** |  Extremely empty | Full inflation + Y-axis golden ratio anchoring (Safety Net 4) |
 
 ### Inflation Parameters (Triggered when fill ratio < 65%)
 

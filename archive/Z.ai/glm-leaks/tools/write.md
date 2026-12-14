@@ -1,10 +1,14 @@
 ---
 tool: Write
 harness: glm-leaks
-source_path: GLM/zcode-desktop.md
+source_path: GLM/glm-5.4.md
+evidence_paths:
+  - GLM/glm-5.4.md
+  - GLM/zcode-desktop/zcode-desktop.md
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
+  - glm-5.4
   - zcode-desktop
 ---
 
@@ -28,23 +32,23 @@ When to use: creating a new file, or fully replacing one you've already Read. Ov
 
 ```json
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "file_path": {
-      "type": "string",
-      "description": "The absolute path to the file to write (must be absolute, not relative)"
+      "description": "The absolute path to the file to write (must be absolute, not relative)",
+      "type": "string"
     },
     "content": {
-      "type": "string",
-      "description": "The content to write to the file"
+      "description": "The content to write to the file",
+      "type": "string"
     }
   },
   "required": [
     "file_path",
     "content"
   ],
-  "additionalProperties": false,
-  "$schema": "https://json-schema.org/draft/2020-12/schema"
+  "additionalProperties": false
 }
 ```
 

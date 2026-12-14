@@ -394,136 +394,136 @@ function infoCard(title, items, accentColor) {
 // ⚠️ Title uses calcTitleLayout() with maxPt=36 (not 40 — R7 uses lighter visual weight)
 
 function buildCoverR7(config) {
-  ```js
-  const P = palettes[config.palette || "ST-1"];
-  const C = P.cover;
-  const padL = 600;
+```js
+const P = palettes[config.palette || "ST-1"];
+const C = P.cover;
+const padL = 600;
 
-  // Title layout — R7 uses 36pt max (lighter than R1-R4's 40pt)
-  const availW = 11906 - padL - 600;
-  const { titlePt, titleLines } = calcTitleLayout(config.title, availW, 36, 24);
-  const titleSize = titlePt * 2;
-  const lineH = Math.ceil(titlePt * 23);
+// Title layout — R7 uses 36pt max (lighter than R1-R4's 40pt)
+const availW = 11906 - padL - 600;
+const { titlePt, titleLines } = calcTitleLayout(config.title, availW, 36, 24);
+const titleSize = titlePt * 2;
+const lineH = Math.ceil(titlePt * 23);
 
-  // Dynamic spacing based on title lines
-  const topSpacer = titleLines.length <= 2 ? 1200 : 800;
-  const subtitleSpacer = titleLines.length <= 2 ? 1400 : 800;
-  const infoSpacer = titleLines.length <= 2 ? 2200 : 1200;
+// Dynamic spacing based on title lines
+const topSpacer = titleLines.length <= 2 ? 1200 : 800;
+const subtitleSpacer = titleLines.length <= 2 ? 1400 : 800;
+const infoSpacer = titleLines.length <= 2 ? 2200 : 1200;
 
-  const children = [];
+const children = [];
 
-  // 1. Swiss cross anchor — top-left decorative element
-  children.push(new Paragraph({
-    spacing: { before: 600 },
-    indent: { left: padL },
-    children: [new TextRun({
-      text: "\uFF0B",  // ＋ fullwidth plus
-      size: 40, bold: true, color: C.titleColor,
-      font: { ascii: "Arial", eastAsia: "SimHei" },
-    })],
-  }));
+// 1. Swiss cross anchor — top-left decorative element
+children.push(new Paragraph({
+  spacing: { before: 600 },
+  indent: { left: padL },
+  children: [new TextRun({
+    text: "\uFF0B",  // ＋ fullwidth plus
+    size: 40, bold: true, color: C.titleColor,
+    font: { ascii: "Arial", eastAsia: "SimHei" },
+  })],
+}));
 
-  // 2. Top spacer
-  children.push(new Paragraph({ spacing: { before: topSpacer } }));
+// 2. Top spacer
+children.push(new Paragraph({ spacing: { before: topSpacer } }));
 
-  // 3. Title lines — left-aligned, last line has accent ■
-  titleLines.forEach((line, i) => {
-    const isLast = i === titleLines.length - 1;
-    const runs = [new TextRun({
-      text: line, size: titleSize, color: C.titleColor,
-      font: { ascii: "Arial", eastAsia: "Noto Sans SC" },
-    })];
-    if (isLast) {
-      runs.push(new TextRun({
-        text: " \u25A0",  // ■ black square
-        size: 24, color: P.accent,
-        font: { ascii: "Arial" },
-      }));
-    }
-    children.push(new Paragraph({
-      indent: { left: padL },
-      spacing: { after: isLast ? 200 : 80, line: lineH, lineRule: "atLeast" },
-      children: runs,
-    }));
-  });
-
-  // 4. Subtitle spacer
-  children.push(new Paragraph({ spacing: { before: subtitleSpacer } }));
-
-  // 5. Subtitle — right-shifted, top border rule, wide character spacing
-  if (config.subtitle) {
-    children.push(new Paragraph({
-      indent: { left: 3800, right: 600 },
-      border: { top: { style: BorderStyle.SINGLE, size: 2, color: C.titleColor, space: 14 } },
-      spacing: { after: 200 },
-      children: [new TextRun({
-        text: config.subtitle, size: 26, color: C.subtitleColor,
-        font: { ascii: "Arial", eastAsia: "Noto Sans SC" },
-        characterSpacing: 40,
-      })],
-    }));
-  }
-
-  // 6. Decorative horizontal line
-  children.push(new Paragraph({
-    spacing: { before: 600 },
-    border: { bottom: { style: BorderStyle.SINGLE, size: 1, color: "C8D0DC", space: 0 } },
-  }));
-
-  // 7. Info spacer
-  children.push(new Paragraph({ spacing: { before: infoSpacer } }));
-
-  // 8. Info footer — right-aligned, 4 label+value pairs, accent right border
-  // Standard fields: ORGANIZATION, RESPONSIBILITY, REPORT NUMBER, DATE & EDITION
-  const metaEntries = config.metaEntries || [
-    { label: "ORGANIZATION", value: config.organization || "" },
-    { label: "RESPONSIBILITY", value: config.responsibility || "" },
-    { label: "REPORT NUMBER", value: config.reportNumber || "" },
-    { label: "DATE & EDITION", value: config.dateEdition || "" },
-  ];
-
-  for (const entry of metaEntries) {
-    // Label — 7pt uppercase English
-    children.push(new Paragraph({
-      alignment: AlignmentType.RIGHT,
-      indent: { right: 800 },
-      border: { right: { style: BorderStyle.SINGLE, size: 12, color: P.accent, space: 16 } },
-      spacing: { after: 20 },
-      children: [new TextRun({
-        text: entry.label, size: 14, color: C.metaColor,
-        font: { ascii: "Arial" },
-        characterSpacing: 20,
-      })],
-    }));
-    // Value — 11pt bold
-    children.push(new Paragraph({
-      alignment: AlignmentType.RIGHT,
-      indent: { right: 800 },
-      border: { right: { style: BorderStyle.SINGLE, size: 12, color: P.accent, space: 16 } },
-      spacing: { after: 280 },
-      children: [new TextRun({
-        text: entry.value, size: 22, bold: true, color: C.titleColor,
-        font: { ascii: "Arial", eastAsia: "Noto Sans SC" },
-      })],
-    }));
-  }
-
-  // Wrap in 16838 exact wrapper table
-  return [new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE },
-    layout: TableLayoutType.FIXED,
-    borders: allNoBorders,
-    rows: [new TableRow({
-      height: { value: 16838, rule: "exact" },
-      children: [new TableCell({
-        shading: { type: ShadingType.CLEAR, fill: P.bg },
-        borders: noBorders,
-        verticalAlign: VerticalAlign.TOP,
-        children,
-      })],
-    })],
+// 3. Title lines — left-aligned, last line has accent ■
+titleLines.forEach((line, i) => {
+  const isLast = i === titleLines.length - 1;
+  const runs = [new TextRun({
+    text: line, size: titleSize, color: C.titleColor,
+    font: { ascii: "Arial", eastAsia: "Noto Sans SC" },
   })];
-  ```
+  if (isLast) {
+    runs.push(new TextRun({
+      text: " \u25A0",  // ■ black square
+      size: 24, color: P.accent,
+      font: { ascii: "Arial" },
+    }));
+  }
+  children.push(new Paragraph({
+    indent: { left: padL },
+    spacing: { after: isLast ? 200 : 80, line: lineH, lineRule: "atLeast" },
+    children: runs,
+  }));
+});
+
+// 4. Subtitle spacer
+children.push(new Paragraph({ spacing: { before: subtitleSpacer } }));
+
+// 5. Subtitle — right-shifted, top border rule, wide character spacing
+if (config.subtitle) {
+  children.push(new Paragraph({
+    indent: { left: 3800, right: 600 },
+    border: { top: { style: BorderStyle.SINGLE, size: 2, color: C.titleColor, space: 14 } },
+    spacing: { after: 200 },
+    children: [new TextRun({
+      text: config.subtitle, size: 26, color: C.subtitleColor,
+      font: { ascii: "Arial", eastAsia: "Noto Sans SC" },
+      characterSpacing: 40,
+    })],
+  }));
+}
+
+// 6. Decorative horizontal line
+children.push(new Paragraph({
+  spacing: { before: 600 },
+  border: { bottom: { style: BorderStyle.SINGLE, size: 1, color: "C8D0DC", space: 0 } },
+}));
+
+// 7. Info spacer
+children.push(new Paragraph({ spacing: { before: infoSpacer } }));
+
+// 8. Info footer — right-aligned, 4 label+value pairs, accent right border
+// Standard fields: ORGANIZATION, RESPONSIBILITY, REPORT NUMBER, DATE & EDITION
+const metaEntries = config.metaEntries || [
+  { label: "ORGANIZATION", value: config.organization || "" },
+  { label: "RESPONSIBILITY", value: config.responsibility || "" },
+  { label: "REPORT NUMBER", value: config.reportNumber || "" },
+  { label: "DATE & EDITION", value: config.dateEdition || "" },
+];
+
+for (const entry of metaEntries) {
+  // Label — 7pt uppercase English
+  children.push(new Paragraph({
+    alignment: AlignmentType.RIGHT,
+    indent: { right: 800 },
+    border: { right: { style: BorderStyle.SINGLE, size: 12, color: P.accent, space: 16 } },
+    spacing: { after: 20 },
+    children: [new TextRun({
+      text: entry.label, size: 14, color: C.metaColor,
+      font: { ascii: "Arial" },
+      characterSpacing: 20,
+    })],
+  }));
+  // Value — 11pt bold
+  children.push(new Paragraph({
+    alignment: AlignmentType.RIGHT,
+    indent: { right: 800 },
+    border: { right: { style: BorderStyle.SINGLE, size: 12, color: P.accent, space: 16 } },
+    spacing: { after: 280 },
+    children: [new TextRun({
+      text: entry.value, size: 22, bold: true, color: C.titleColor,
+      font: { ascii: "Arial", eastAsia: "Noto Sans SC" },
+    })],
+  }));
+}
+
+// Wrap in 16838 exact wrapper table
+return [new Table({
+  width: { size: 100, type: WidthType.PERCENTAGE },
+  layout: TableLayoutType.FIXED,
+  borders: allNoBorders,
+  rows: [new TableRow({
+    height: { value: 16838, rule: "exact" },
+    children: [new TableCell({
+      shading: { type: ShadingType.CLEAR, fill: P.bg },
+      borders: noBorders,
+      verticalAlign: VerticalAlign.TOP,
+      children,
+    })],
+  })],
+})];
+```
 }
 
 ### Decoration Usage Scenarios
@@ -537,3 +537,4 @@ function buildCoverR7(config) {
 | Academic cover | Color strip + info table | Top strip → School name → Title → Info table |
 
 ---
+

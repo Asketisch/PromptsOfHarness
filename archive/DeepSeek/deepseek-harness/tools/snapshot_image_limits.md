@@ -10,7 +10,7 @@ output_contract: unstructured-text
 
 ## 1. Description（模型可见描述）
 
-Report the source and request image sizes for the catalog and overridden routes.
+Report the source and encoded image sizes for each provider.
 
 ## 2. Input Schema（入参）
 

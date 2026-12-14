@@ -31,7 +31,9 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
         'sub-session to report back (for example with send_message).
 
 ' +
-        '## Another workspace
+        '## Workspace and isolation
+' +
+        'Omit `workspace` to inherit the current workspace. Use `isolation: "worktree"` for parallel edits, not another workspace. Only select another workspace at the user’s explicit request.
 ' +
         'Set `workspace` to run the sub-session in another workspace ' +
         "registered with this daemon, with that workspace's own instructions, " +
@@ -45,22 +47,39 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
         '
 
 ' +
+        '## Stacked worktrees
+' +
+        'With `isolation: "worktree"`, set `baseSessionId` to stack on another ' +
+        "session in this workspace: the new checkout starts at that session's " +
+        'committed HEAD (never its uncommitted edits) and records its branch ' +
+        'as the base, so the change overview shows only the new work. Or set ' +
+        '`baseRef` to start from an existing branch, tag or commit. The two ' +
+        'are mutually exclusive, and an unresolvable base is refused rather ' +
+        'than silently falling back to the parent HEAD.
+' +
+        '`dependsOnSessionIds` records read-only stack metadata for the ' +
+        'session list; `baseSessionId` is merged into it. It does not order ' +
+        'or block execution — the parent session coordinates that itself.' +
+        '
+
+' +
         '## Another daemon
 ' +
         'Set `daemon` to the name of a daemon the operator linked, and ' +
         '`workspace` to a workspace on it, to run the sub-session there ' +
         "under that daemon's own runtime. The same approval rules apply. " +
-        'An unknown name is refused with the linked names. Not combinable ' +
-        'with `sessionId`.' +
+        'To continue a sub-session started here through the same link, ' +
+        'include its `sessionId` with the same `daemon` and `workspace`.' +
         '
 
 ' +
         '## Following up
 ' +
         'Set `sessionId` to send the prompt to an existing session instead ' +
-        "of creating a new one; it keeps that session's context. Any session " +
-        'but this one can be named. The destination must support follow-ups ' +
-        'and have a compatible approval mode. Also set `workspace` if it is ' +
+        "of creating a new one. It keeps that session's context. On this " +
+        'daemon you can name any other active session. The destination must ' +
+        'support follow-ups and have a compatible approval mode. ' +
+        'Also set `workspace` if it is ' +
         'in another workspace.
 
 ## 2. Input Schema（入参）
@@ -71,7 +90,11 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
 | `completion` | `string` | No | `-` | 'first-turn' (default) waits for this prompt's turn and |
 | `model` | `string` | No | `-` | Optional model service id for the sub-session. Omit to use the |
 | `name` | `string` | No | `-` | Optional display name for the sub-session in the session list. |
-| `workspace` | `string` | No | `-` | Optional absolute path or id of another workspace registered |
+| `isolation` | `string` | No | `-` | New local session only. Create a separate Git checkout from the parent HEAD without uncommitted edits. Omit workspace, daemon and sessionId. Not a filesystem sandbox. |
+| `baseSessionId` | `string` | No | `-` | Stack on another session in this workspace: create the worktree at that session's committed HEAD and record its branch as the base, so the change overview shows only this session's own work. Requires isolation: "worktree". Mutually exclusive with baseRef. The session must be in this workspace with a live Git checkout; it is never resumed or modified. |
+| `baseRef` | `string` | No | `-` | Create the worktree at an existing Git revision in this workspace (branch, tag, commit SHA, or an ancestor selector such as HEAD~1). Requires isolation: "worktree". Mutually exclusive with baseSessionId. It must resolve to exactly one commit — no ranges, reflog selectors or options. |
+| `dependsOnSessionIds` | `array` | No | `-` | Read-only stack metadata: up to ${MAX_SUB_SESSION_DEPENDENCIES} session ids this one builds on, shown in the session list. Requires isolation: "worktree". baseSessionId is merged in automatically. It does NOT schedule, block or order execution; the parent session coordinates that itself. |
+| `workspace` | `string` | No | `-` | Registered absolute path or ID only for user-requested cross-workspace work. Omit by default. Not for isolation. |
 | `daemon` | `string` | No | `-` | Optional name of a linked daemon to run the sub-session on. |
 | `sessionId` | `string` | No | `-` | Optional id of an existing session to send this prompt to |
 
@@ -109,12 +132,32 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
             description:
               'Optional display name for the sub-session in the session list.',
           },
+          isolation: {
+            type: 'string',
+            enum: ['worktree'],
+            description:
+              'New local session only. Create a separate Git checkout from the parent HEAD without uncommitted edits. Omit workspace, daemon and sessionId. Not a filesystem sandbox.',
+          },
+          baseSessionId: {
+            type: 'string',
+            description:
+              'Stack on another session in this workspace: create the worktree at that session\'s committed HEAD and record its branch as the base, so the change overview shows only this session\'s own work. Requires isolation: "worktree". Mutually exclusive with baseRef. The session must be in this workspace with a live Git checkout; it is never resumed or modified.',
+          },
+          baseRef: {
+            type: 'string',
+            description:
+              'Create the worktree at an existing Git revision in this workspace (branch, tag, commit SHA, or an ancestor selector such as HEAD~1). Requires isolation: "worktree". Mutually exclusive with baseSessionId. It must resolve to exactly one commit — no ranges, reflog selectors or options.',
+          },
+          dependsOnSessionIds: {
+            type: 'array',
+            items: { type: 'string' },
+            maxItems: MAX_SUB_SESSION_DEPENDENCIES,
+            description: `Read-only stack metadata: up to ${MAX_SUB_SESSION_DEPENDENCIES} session ids this one builds on, shown in the session list. Requires isolation: "worktree". baseSessionId is merged in automatically. It does NOT schedule, block or order execution; the parent session coordinates that itself.`,
+          },
           workspace: {
             type: 'string',
             description:
-              'Optional absolute path or id of another workspace registered ' +
-              'with this daemon to run the sub-session in. Omit to use the ' +
-              'current workspace.',
+              'Registered absolute path or ID only for user-requested cross-workspace work. Omit by default. Not for isolation.',
           },
           daemon: {
             type: 'string',

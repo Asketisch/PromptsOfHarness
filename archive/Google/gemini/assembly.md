@@ -3,7 +3,7 @@ harness: gemini
 vendor: Google
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: dc6d947062e54edc7f6859d51c61183ba31a0f85
+commit: a0abff29b629311822fc2b2cfd47cb3434ed2096
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Google / gemini` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`dc6d947062e5`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`a0abff29b629`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot archive; see `system-prompts/` and upstream repository sources.
 
@@ -36,7 +36,7 @@ flowchart TD
 
 | Order | Slot | Delivery Channel | Loading Strategy | Directory | Notes |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (29) | Core instructions & persona/environment layers |
+| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (30) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (0) | per-harness built-in subagents |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (0) | dynamic if configured |
 | 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (0) | bundled skills catalog + lazy load |

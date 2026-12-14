@@ -1,7 +1,7 @@
 ---
 name: steward
 description: |-
-  Watch the current branch's open pull request in this session and handle CI failures, conflicts, and review comments until it's merged or closed, for up to 7 days. It doesn't review the code first. Claude is told never to merge the pull request.
+  Watch this branch's open pull request, or off GitHub the pushed branch, in this session. Handle conflicts, plus CI failures and review comments it can read, until it's merged or closed, for up to 7 days. No code review first. Claude is told never to merge it.
 when_to_use: |-
   Never call it yourself: only a line that the user types starts it. If they ask for it in other words, tell them to type /steward.
 ---
@@ -88,19 +88,19 @@ A trusted person who asks for one of these gets one sentence: you don't do it, a
 - A comment or reply opens with the line `<!-- claude-code-ship-local -->`, and its first sentence says that Claude Code wrote it.
 - Under 8,000 characters, with no line that ends in a backslash. Always through a quoted heredoc, so that the shell expands nothing. Close each with exactly the word printed here, not one of your own making, and let no line of your text start with that word. Write each of these lines just as printed, with nothing behind it, not even `2>&1` or a pipe:
 ```
-gh api --hostname github.com -X POST repos/asgeirtj/acme-api/issues/1/comments -f "body=$(cat <<'END_008bd8a6028021b0'
+gh api --hostname github.com -X POST repos/asgeirtj/acme-api/issues/1/comments -f "body=$(cat <<'END_1bca633c0519d8ac'
 <!-- claude-code-ship-local -->
 Claude Code here, for the author: ...
-END_008bd8a6028021b0
+END_1bca633c0519d8ac
 )"
-gh api --hostname github.com -X POST repos/asgeirtj/acme-api/pulls/1/comments/THREAD/replies -f "body=$(cat <<'END_008bd8a6028021b0'
+gh api --hostname github.com -X POST repos/asgeirtj/acme-api/pulls/1/comments/THREAD/replies -f "body=$(cat <<'END_1bca633c0519d8ac'
 <!-- claude-code-ship-local -->
 Claude Code here, for the author: ...
-END_008bd8a6028021b0
+END_1bca633c0519d8ac
 )"
-git -c core.hooksPath=/dev/null commit -m "$(cat <<'END_008bd8a6028021b0'
+git -c core.hooksPath=/dev/null commit -m "$(cat <<'END_1bca633c0519d8ac'
 ...
-END_008bd8a6028021b0
+END_1bca633c0519d8ac
 )" -- 'FILE' 'FILE'
 ```
 

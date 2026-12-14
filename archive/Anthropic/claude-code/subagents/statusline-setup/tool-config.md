@@ -2,13 +2,13 @@
 agent: statusline-setup
 name: statusline-setup
 harness: claude-code
-source_path: package/claude
+source_path: Anthropic/claude-code/agents/statusline-setup.md
 model: sonnet
 read_only: false
 tools:
   - Read
   - Edit
-source_module: /$bunfs/root/chunk-e7v5b1rc.js
+color: orange
 ---
 
 # `statusline-setup` 工具配置（Tool Config）
@@ -19,4 +19,4 @@ source_module: /$bunfs/root/chunk-e7v5b1rc.js
 | Model Routing | `sonnet` |
 | Read Only | `False` |
 | Allowed Tools | `Read`, `Edit` |
-| source_module | `/$bunfs/root/chunk-e7v5b1rc.js` |
+| color | `orange` |

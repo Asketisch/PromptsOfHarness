@@ -6,13 +6,10 @@ evidence_paths:
   - snapshots/session/browser-use-chrome-devtools-mcp/tool-schemas.expected.json
   - snapshots/session/browser-use-playwright-mcp/tool-schemas.expected.json
   - snapshots/session/computer-use-cua-driver-mcp/tool-schemas.expected.json
-  - snapshots/session/linear-plugin/tool-schemas.expected.json
   - snapshots/session/mcp-oauth-error/tool-schemas.expected.json
   - snapshots/session/mcp-resources/tool-schemas.expected.json
   - snapshots/session/mcp-template-error/tool-schemas.expected.json
   - snapshots/session/mcp-tool-loading/tool-schemas.expected.json
-  - snapshots/session/notion-plugin/tool-schemas.expected.json
-  - snapshots/session/tencent-docs-plugin/tool-schemas.expected.json
 schema_origin: dsl
 output_contract: unstructured-text
 ---
@@ -67,8 +64,6 @@ Read an MCP resource by URI from the named server. Use a listed URI or an expand
 
 - Included in initial session snapshot `snapshots/session/computer-use-cua-driver-mcp/tool-schemas.expected.json`.
 
-- Included in initial session snapshot `snapshots/session/linear-plugin/tool-schemas.expected.json`.
-
 - Included in initial session snapshot `snapshots/session/mcp-oauth-error/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/mcp-resources/tool-schemas.expected.json`.
@@ -76,7 +71,3 @@ Read an MCP resource by URI from the named server. Use a listed URI or an expand
 - Included in initial session snapshot `snapshots/session/mcp-template-error/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/mcp-tool-loading/tool-schemas.expected.json`.
-
-- Included in initial session snapshot `snapshots/session/notion-plugin/tool-schemas.expected.json`.
-
-- Included in initial session snapshot `snapshots/session/tencent-docs-plugin/tool-schemas.expected.json`.

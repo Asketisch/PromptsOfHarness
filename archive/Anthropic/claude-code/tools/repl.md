@@ -221,8 +221,6 @@ interface Tools {
         label: string
         /** Explanation of what this option means or what will happen if chosen. … */
         description: string
-        /** Optional preview content rendered when this option is focused. … */
-        preview?: string
       }>
       /** Set to true to allow the user to select multiple options instead of just one. … */
       multiSelect: boolean
@@ -282,20 +280,6 @@ interface Tools {
     /** true = nothing changed (you checked and there is nothing to report). false = something happened worth keeping (edited a… */
     noop?: boolean
   }): Promise<unknown>
-  SendFeedback(input: {
-    /** What kind of feedback this is. */
-    type: "bug" | "idea" | "missing_capability"
-    /** Short, specific one-line summary of the issue. */
-    title: string
-    /** Labeled bullets, in order: **What happened:** (observed vs. expected, exact error text if short); **What the user… */
-    details: string
-    /** Optional short tag naming the part of Claude Code this is about (e.g. "hooks config", "/help", "file editing"). … */
-    area?: string
-    /** When the report is about MODEL BEHAVIOR (not a product bug), the closest failure mode, or `other` when it is a… */
-    failure_mode?: "instruction_following" | "destructive_actions" | "code_quality" | "repetition_and_looping" | "model_regression" | "overconfidence_and_hallucination" | "context_and_memory" | "overeager" | "over_correction" | "stopping_short" | "dispute_or_decline" | "subagent_overspawn" | "tone_or_preachiness" | "excessive_questions" | "unwanted_scope" | "other"
-    /** What kind of task the session was doing when the issue occurred, or `other` when it is a clear task that fits no listed… */
-    task_category?: "code_edit" | "debug" | "explain" | "plan" | "shell" | "search" | "review" | "other"
-  }): Promise<unknown>
   Skill(input: {
     /** The name of a skill from the available-skills list. Do not guess names. */
     skill: string
@@ -349,7 +333,7 @@ interface Tools {
     /** Set this to true to dangerously override sandbox mode and run commands without sandboxing. */
     dangerouslyDisableSandbox?: boolean
   }): Promise<unknown>
-  // Also callable as tools.<name>(input); describeTool(name) returns each one's input schema: CronCreate, CronDelete, CronList, DesignSync, Edit, EndConversation, EnterPlanMode, EnterWorktree, ExitPlanMode, ExitWorktree, McpTaskCheck, Monitor, PushNotification, RemoteTrigger, SendMessage, TaskStop, WebSearch, Write, Glob, Grep, NotebookEdit
+  // Also callable as tools.<name>(input); describeTool(name) returns each one's input schema: CronCreate, CronDelete, CronList, DesignSync, Edit, EndConversation, EnterPlanMode, EnterWorktree, ExitPlanMode, ExitWorktree, McpTaskCheck, Monitor, PushNotification, RemoteTrigger, SendMessage, SendToProject, SendToProjectContext, TaskStop, WebSearch, Write, Glob, Grep, NotebookEdit
   // Pass ExitWorktree discard_changes only after the user has confirmed.
 }
 ```

@@ -36,19 +36,3 @@ Request access to a directory on the user's computer that is outside your curren
   "$schema": "http://json-schema.org/draft-07/schema#"
 }
 ```
-
-#### `mcp__ccd_directory__request_directory`
-
-Request access to a directory on the user's computer that is outside your current working directory. If you know the path, pass it — the user sees and approves it. If you omit `path`, a native folder picker opens. Use this whenever the user asks you to work with files you don't currently have access to.
-
-```json
-{
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "properties": {
-    "path": {
-      "type": "string"
-    }
-  },
-  "type": "object"
-}
-```
