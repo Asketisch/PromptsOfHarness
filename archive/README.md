@@ -2,11 +2,11 @@
 
 各 Harness 按统一拆分组装规范存放（`assembly.md`、`system-prompts/`、`tools/`、`subagents/`、`mcp/`、`skills/`）。具体来源、提交 SHA 与文件哈希见 [INDEX.md](INDEX.md)。
 
-- [OpenAI / codex](OpenAI/codex/README.md) (official)：`6b5312b8cd19`；124 个文件（system-prompts: 34 · tools: 23 · subagents: 8 · skills: 55 · other-prompts: 3），218 个待检查候选。
+- [OpenAI / codex](OpenAI/codex/README.md) (official)：`c618b1008b55`；124 个文件（system-prompts: 34 · tools: 23 · subagents: 8 · skills: 55 · other-prompts: 3），218 个待检查候选。
 - [Z.ai / zcode](Z.ai/zcode/README.md) (official)：`82a618d43999`；77 个文件（system-prompts: 3 · tools: 13 · subagents: 4 · mcp: 1 · skills: 55），135 个待检查候选。
 - [Google / gemini-cli](Google/gemini-cli/README.md) (official)：`a637190d501a`；43 个文件（system-prompts: 3 · tools: 23 · subagents: 10 · mcp: 1 · skills: 5），97 个待检查候选。
 - [MoonshotAI / kimi-code](MoonshotAI/kimi-code/README.md) (official)：`580d40ed08b0`；50 个文件（system-prompts: 6 · tools: 27 · subagents: 6 · skills: 10），53 个待检查候选。
-- [Qwen / qwen-code](Qwen/qwen-code/README.md) (official)：`668a5dd94ba8`；99 个文件（system-prompts: 6 · tools: 56 · subagents: 12 · skills: 24），291 个待检查候选。
+- [Qwen / qwen-code](Qwen/qwen-code/README.md) (official)：`3c01122d0c9f`；99 个文件（system-prompts: 6 · tools: 56 · subagents: 12 · skills: 24），292 个待检查候选。
 - [DeepSeek / deepseek-harness](DeepSeek/deepseek-harness/README.md) (official)：`5cbf6b8d6140`；165 个文件（system-prompts: 6 · tools: 104 · subagents: 2 · skills: 52），546 个待检查候选。
 - [xAI / grok-build](xAI/grok-build/README.md) (official)：`2bdd1d6a6369`；56 个文件（system-prompts: 17 · tools: 27 · subagents: 6 · other-prompts: 5），504 个待检查候选。
 - [Xiaomi MiMo / mimo-code](Xiaomi%20MiMo/mimo-code/README.md) (official)：`0f3c9de4f3ce`；394 个文件（system-prompts: 4 · tools: 21 · subagents: 16 · skills: 352），66 个待检查候选。
