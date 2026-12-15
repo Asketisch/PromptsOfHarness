@@ -79,6 +79,7 @@ jobs:
         run: |
           python -m prompt_archive drift \
             --baseline "$RUNNER_TEMP/baseline.md" \
+            --current archive/INDEX.md \
             --log "$RUNNER_TEMP/extract.log" \
             --config-dir config \
             --json "$RUNNER_TEMP/drift.json" \

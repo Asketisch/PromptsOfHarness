@@ -380,6 +380,24 @@ class CmdDriftTests(unittest.TestCase):
             report = json.loads(out_json.read_text(encoding='utf-8'))
             self.assertTrue(any('baseline' in note for note in report['notes']))
 
+    def test_unreadable_current_degrades_to_online(self):
+        import argparse
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            out_json = tmp_path / 'report.json'
+            args = argparse.Namespace(
+                baseline=tmp_path / 'nope.md', current=tmp_path / 'broken.md', log=None,
+                config_dir=tmp_path / 'missing-config', json=out_json, markdown=None)
+            (tmp_path / 'broken.md').write_text('not a manifest', encoding='utf-8')
+
+            rc = drift._cmd_drift(args, fetch_bytes=lambda url: b'{}',
+                                  run_git=lambda *args: 'b' * 40 + '\trefs/heads/main\n')
+            self.assertEqual(rc, 0)
+            report = json.loads(out_json.read_text(encoding='utf-8'))
+            self.assertEqual(report['mode'], 'online')
+            self.assertTrue(any('current' in note for note in report['notes']))
+
 
 if __name__ == '__main__':
     unittest.main()

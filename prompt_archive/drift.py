@@ -478,8 +478,9 @@ def _cmd_drift(args, *, fetch_bytes=None, run_git=None, load_sources=None) -> in
         try:
             current_manifest = load_manifest(Path(args.current).read_text(encoding='utf-8'))
         except (ValueError, OSError) as exc:
-            print(f'ERROR: current manifest unreadable: {exc}', file=sys.stderr)
-            return 1
+            # A missing/invalid current manifest (e.g. first run, aborted extraction
+            # with no archive yet) degrades to online probing instead of failing.
+            notes.append(f'current 清单不可用，退化为联网探测：{exc}')
     log_text = None
     if args.log:
         log_path = Path(args.log)
