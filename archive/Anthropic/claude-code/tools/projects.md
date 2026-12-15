@@ -18,7 +18,7 @@ Official `@anthropic-ai/claude-code` schema `ProjectsInput` / `ProjectsOutput`.
 | --- | --- | --- | --- | --- |
 | `path` | `string` | No | `-` | project_read/project_write/project_delete: doc path. project_write: an existing path is replaced in place; a new bare filename (no "/") is namespaced to "claude/<name>". project_memory_read: memory file path as listed by project_memory_list. |
 | `content` | `string` | No | `-` | project_write: inline doc text. Mutually exclusive with local_path. Use local_path for anything you have on disk. |
-| `local_path` | `string` | No | `-` | project_write: a file inside the working directory to upload. The tool reads, encodes, and uploads directly — contents never enter your context. Mutually exclusive with content. |
+| `local_path` | `string` | No | `-` | project_write: a file to upload. The tool reads, encodes, and uploads directly — contents never enter your context. Mutually exclusive with content. |
 | `present_to_user` | `boolean` | No | `-` | project_write: true marks this doc as the file the user needs to see — the deliverable they asked for or must act on. Defaults to false; leave it unset for routine saves, notes, and bulk writes. |
 | `query` | `string` | No | `-` | project_search: knowledge-base query |
 | `n` | `number` | No | `-` | project_search: number of hits (default 5) |
@@ -45,7 +45,7 @@ export interface ProjectsInput {
    */
   content?: string;
   /**
-   * project_write: a file inside the working directory to upload. The tool reads, encodes, and uploads directly — contents never enter your context. Mutually exclusive with content.
+   * project_write: a file to upload. The tool reads, encodes, and uploads directly — contents never enter your context. Mutually exclusive with content.
    */
   local_path?: string;
   /**

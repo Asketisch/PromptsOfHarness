@@ -3,7 +3,7 @@ harness: mimo-code
 vendor: Xiaomi MiMo
 kind: official
 source_repo: "https://github.com/XiaomiMiMo/MiMo-Code"
-commit: 044040f973cdcfbc0dc56ca89e68e1930e305ddc
+commit: 0f3c9de4f3ce355ebd19115b317f4a29b45acc39
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Xiaomi MiMo / mimo-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/XiaomiMiMo/MiMo-Code` (`044040f973cd`)
+- **Source Kind**: `official` · `https://github.com/XiaomiMiMo/MiMo-Code` (`0f3c9de4f3ce`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `llm.ts` joins `[base(default|gpt), buildMemoryInstructions, env/format, instructionFiles]` after `experimental.chat.system.transform`.
 

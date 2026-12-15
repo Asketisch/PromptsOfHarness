@@ -26,14 +26,16 @@ Lists resources provided by MCP servers. Resources allow servers to share data t
 <summary>Raw Input Schema / Source Contract</summary>
 
 ```rust
-use codex_protocol::openai_models::ToolMessage;
-use codex_tools::JsonSchema;
-use codex_tools::ResponsesApiTool;
-use codex_tools::ToolSpec;
-use codex_tools::with_catalog_tool_message;
-use std::collections::BTreeMap;
+pub(crate) fn mcp_resource_tool_namespace(name: &str) -> Option<&'static str> {
+    matches!(
+        name,
+        LIST_RESOURCES_TOOL_NAME | LIST_RESOURCE_TEMPLATES_TOOL_NAME | READ_RESOURCE_TOOL_NAME
+    )
+    .then_some(MCP_RESOURCE_NAMESPACE)
+}
 
-pub fn create_list_mcp_resources_tool(
+pub(super) fn create_list_mcp_resources_tool(
+    namespace: McpResourceToolNamespace,
     messages: Option<&ToolMessage>,
     include_environment_id: bool,
 ) -> ToolSpec {
@@ -54,7 +56,7 @@ pub fn create_list_mcp_resources_tool(
     ]);
 
     let tool = ResponsesApiTool {
-        name: "list_mcp_resources".to_string(),
+        name: LIST_RESOURCES_TOOL_NAME.to_string(),
         description: "Lists resources provided by MCP servers. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information. Prefer resources over web search when possible.".to_string(),
         strict: false,
         defer_loading: None,

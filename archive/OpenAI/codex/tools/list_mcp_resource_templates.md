@@ -28,14 +28,16 @@ Lists resource templates provided by MCP servers. Parameterized resource templat
 <summary>Raw Input Schema / Source Contract</summary>
 
 ```rust
-use codex_protocol::openai_models::ToolMessage;
-use codex_tools::JsonSchema;
-use codex_tools::ResponsesApiTool;
-use codex_tools::ToolSpec;
-use codex_tools::with_catalog_tool_message;
-use std::collections::BTreeMap;
+pub(crate) fn mcp_resource_tool_namespace(name: &str) -> Option<&'static str> {
+    matches!(
+        name,
+        LIST_RESOURCES_TOOL_NAME | LIST_RESOURCE_TEMPLATES_TOOL_NAME | READ_RESOURCE_TOOL_NAME
+    )
+    .then_some(MCP_RESOURCE_NAMESPACE)
+}
 
-pub fn create_list_mcp_resources_tool(
+pub(super) fn create_list_mcp_resources_tool(
+    namespace: McpResourceToolNamespace,
     messages: Option<&ToolMessage>,
     include_environment_id: bool,
 ) -> ToolSpec {
@@ -56,17 +58,18 @@ pub fn create_list_mcp_resources_tool(
     ]);
 
     let tool = ResponsesApiTool {
-        name: "list_mcp_resources".to_string(),
+        name: LIST_RESOURCES_TOOL_NAME.to_string(),
         description: "Lists resources provided by MCP servers. Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information. Prefer resources over web search when possible.".to_string(),
         strict: false,
         defer_loading: None,
         parameters: JsonSchema::object(properties, /*required*/ None, Some(false.into())),
         output_schema: None,
     };
-    resource_tool_spec(tool, messages, include_environment_id)
+    resource_tool_spec(namespace, tool, messages, include_environment_id)
 }
 
-pub fn create_list_mcp_resource_templates_tool(
+pub(super) fn create_list_mcp_resource_templates_tool(
+    namespace: McpResourceToolNamespace,
     messages: Option<&ToolMessage>,
     include_environment_id: bool,
 ) -> ToolSpec {
@@ -88,7 +91,7 @@ pub fn create_list_mcp_resource_templates_tool(
     ]);
 
     let tool = ResponsesApiTool {
-        name: "list_mcp_resource_templates".to_string(),
+        name: LIST_RESOURCE_TEMPLATES_TOOL_NAME.to_string(),
         description: "Lists resource templates provided by MCP servers. Parameterized resource templates allow servers to share data that takes parameters and provides context to language models, such as files, database schemas, or application-specific information. Prefer resource templates over web search when possible.".to_string(),
         strict: false,
         defer_loading: None,
