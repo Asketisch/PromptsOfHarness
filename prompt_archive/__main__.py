@@ -772,7 +772,7 @@ def _cmd_assemble(args) -> int:
 def main(argv: list[str] | None = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     # Keep backwards compatibility when invoked directly with `--sources-dir` or `--clone` without subcommand.
-    if raw_argv and raw_argv[0] in ('assemble', 'extract'):
+    if raw_argv and raw_argv[0] in ('assemble', 'extract', 'drift', 'notify'):
         parser = argparse.ArgumentParser(description=__doc__)
         sub = parser.add_subparsers(dest='command', required=True)
         p_ext = sub.add_parser('extract', help='Extract prompt archive from upstream Git commits')
@@ -791,6 +791,20 @@ def main(argv: list[str] | None = None) -> int:
         p_asm.add_argument('--skills', default=None, help='Comma-separated skill names to inject')
         p_asm.add_argument('--mcp', default=None, help='Comma-separated MCP server names to inject')
         p_asm.add_argument('--json', action='store_true', help='Emit structured JSON instead of Markdown preview')
+
+        p_drift = sub.add_parser('drift', help='Compare upstream commits / manifests and render a drift report')
+        p_drift.add_argument('--baseline', type=Path, default=None, help='previous archive INDEX.md')
+        p_drift.add_argument('--current', type=Path, default=None, help='freshly extracted INDEX.md (enables offline diff)')
+        p_drift.add_argument('--log', type=Path, default=None, help='extractor log to parse ERROR lines from')
+        p_drift.add_argument('--config-dir', type=Path, default=ROOT / 'config')
+        p_drift.add_argument('--json', type=Path, default=None, help='write the JSON report here')
+        p_drift.add_argument('--markdown', type=Path, default=None, help='write the Markdown report here')
+
+        p_not = sub.add_parser('notify', help='Deliver a drift report (step summary, GitHub issues, push)')
+        p_not.add_argument('--report', type=Path, required=True, help='drift JSON report')
+        p_not.add_argument('--markdown', type=Path, default=None, help='pre-rendered Markdown report (defaults to re-render)')
+        p_not.add_argument('--repo', default=None, help='owner/name override for GitHub issue triage')
+        p_not.add_argument('--run-url', default=None, help='workflow run URL to reference')
         args = parser.parse_args(raw_argv)
     else:
         parser = argparse.ArgumentParser(description=__doc__)
@@ -805,10 +819,19 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == 'assemble':
             return _cmd_assemble(args)
+        if args.command == 'drift':
+            from .drift import _cmd_drift
+            return _cmd_drift(args)
+        if args.command == 'notify':
+            from .notify import _cmd_notify
+            return _cmd_notify(args)
         return _cmd_extract(args)
     except (ArchiveError, FileNotFoundError, OSError, subprocess.CalledProcessError, UnicodeError, ValueError) as exc:
         print(f'ERROR: {exc}', file=sys.stderr)
         return 1
+    except KeyboardInterrupt:
+        print('ERROR: interrupted', file=sys.stderr)
+        return 130
 
 
 if __name__ == '__main__':

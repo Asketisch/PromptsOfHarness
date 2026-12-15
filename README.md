@@ -81,3 +81,21 @@ archive/<Vendor>/<harness>/
 
 - `config/sources-*.json` 定义各上游来源、必选路径规则、空文件豁免（如 Codex 故意留空的 `explorer.toml` 占位符及 MiniMax Python `__init__.py`）与候选根目录。
 - `.github/workflows/archive.yml` 在每日定时及手动触发时运行离线全量 `unittest` 并执行 `python -m prompt_archive --clone --output archive`，无变动时跳过提交。
+- 抽取完成后自动生成**上游变更报告**：抽取前将旧 `archive/INDEX.md` 快照为 baseline，抽取日志中的 `ERROR:` 行用于定位失败来源；报告分级为 🔴 解析失败（哈希钉值/锚点失效，附新 sha256 重钉提示）、🟡 归档缩水（文件消失、规则命中数下降、单文件字节骤降 ≥30%，捕捉静默退化）、🟢 已更新、⚪ 未变化、❓ 远端探测失败。
+- 报告投递：完整报告写入 GitHub Actions Run Summary；🔴/🟡 自动开 Issue（标签 `upstream-drift`，同标题去重只追加评论），下次抽取成功后自动关闭对应 `[drift]` Issue（`[suspect]` 不自动关）；聊天/手机推送为可插拔渠道。
+- 推送配置（均可在仓库 Settings 配置，未配置则跳过对应通道）：
+  - `vars.DRIFT_NOTIFY_KIND`：`feishu` / `wecom` / `telegram` / `bark`；
+  - `secrets.DRIFT_WEBHOOK_URL`：对应渠道的 webhook 或 Bot 地址；
+  - `secrets.DRIFT_CHAT_ID`：仅 Telegram 需要；
+  - `vars.DRIFT_NOTIFY_ON_SUCCESS`：设为 `false` 可关闭"成功更新"推送。
+- 本地手动查询上游是否前进（只读网络探测，不抽取内容）：
+
+```bash
+python3 -m prompt_archive drift --baseline archive/INDEX.md --markdown
+```
+
+- 抽取后的离线比对（校验新归档相对 baseline 有无缺失或缩水）：
+
+```bash
+python3 -m prompt_archive drift --baseline archive/INDEX.md --current <新归档>/INDEX.md --markdown
+```
