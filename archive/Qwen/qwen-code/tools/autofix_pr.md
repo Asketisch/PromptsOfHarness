@@ -25,22 +25,25 @@ Dynamically built via `[
 | `repo` | `string` | No | `-` | <owner>/<repo> (prepare, snapshot): --repo. |
 | `host` | `string` | No | `-` | GitHub host (prepare, snapshot): --host. |
 | `take_over` | `boolean` | No | `-` | --take-over (prepare, cleanup). |
-| `in_place` | `boolean` | No | `-` | --in-place (prepare): fix in the user's own checkout of the PR head branch — attended, never unattended or background, nothing ever discarded. |
-| `watch` | `boolean` | No | `-` | --watch (prepare, with --in-place): record consent for scheduled in-place rounds. |
-| `task` | `string` | No | `-` | The round's task id (snapshot, ci-log, push, sync, reply, rerun): --task. |
+| `in_place` | `boolean` | No | `-` | --in-place (prepare): fix in the user's own checkout of the PR head branch — foreground, nothing ever discarded (attended unless prepared with autonomous: true and authorCanPush: true). |
+| `auto_workspace` | `boolean` | No | `-` | --auto-workspace (prepare): automatically select in-place in a clean PR linked worktree (or attachable detached HEAD) or fall back to an isolated worktree inside the session workspace. |
+| `watch` | `boolean` | No | `-` | --watch (prepare, with --in-place or --auto-workspace): record consent for scheduled rounds. |
+| `autonomous` | `boolean` | No | `-` | --autonomous (prepare): authorize autonomous execution without per-round prompts (requires authorCanPush === true). |
+| `task` | `string` | No | `-` | The round's task id (snapshot, ci-log, push, sync, reply, rerun, round-begin, round-finish): --task. |
 | `run_id` | `string` | No | `-` | The workflow run id (ci-log, rerun). |
 | `job_ids` | `array` | No | `-` | Failed Actions job ids from `ci_failed.jobId` (ci-log --job-ids) to fetch directly without listing every job of the run. |
-| `lines` | `integer` | No | `-` | ci-log --lines. |
-| `plan` | `string` | No | `-` | Path of the reply plan (reply). |
-| `no_post` | `boolean` | No | `-` | reply --no-post. |
-| `no_resolve` | `boolean` | No | `-` | reply / schedule --no-resolve. |
-| `discard` | `boolean` | No | `-` | sync --discard. |
+| `lines` | `integer` | No | `-` | ci-log / round-begin --lines. |
+| `plan` | `string` | No | `-` | Path of the reply plan (reply, round-finish). |
+| `no_post` | `boolean` | No | `-` | reply / round-finish --no-post. |
+| `no_resolve` | `boolean` | No | `-` | reply / round-finish / schedule --no-resolve. |
+| `discard` | `boolean` | No | `-` | sync / round-begin / round-finish (with skip_push) --discard. |
+| `skip_push` | `boolean` | No | `-` | round-finish --skip-push. |
 | `every` | `integer` | No | `-` | schedule --every <minutes>. |
 | `no_reply` | `boolean` | No | `-` | schedule --no-reply. |
 | `instructions` | `boolean` | No | `-` | schedule --instructions. |
 | `again` | `boolean` | No | `-` | schedule --again. |
 | `attempt` | `string` | No | `-` | The background fix's attempt, from its completion notification (fix-end): --attempt. |
-| `snapshot_round` | `string` | No | `-` | push --snapshot-round (the roundId from the initiating snapshot or fix-end). |
+| `snapshot_round` | `string` | No | `-` | push / round-finish --snapshot-round (the roundId from the initiating snapshot, round-begin, or fix-end). |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -73,17 +76,27 @@ Dynamically built via `[
           in_place: {
             type: 'boolean',
             description:
-              "--in-place (prepare): fix in the user's own checkout of the PR head branch — attended, never unattended or background, nothing ever discarded.",
+              "--in-place (prepare): fix in the user's own checkout of the PR head branch — foreground, nothing ever discarded (attended unless prepared with autonomous: true and authorCanPush: true).",
+          },
+          auto_workspace: {
+            type: 'boolean',
+            description:
+              '--auto-workspace (prepare): automatically select in-place in a clean PR linked worktree (or attachable detached HEAD) or fall back to an isolated worktree inside the session workspace.',
           },
           watch: {
             type: 'boolean',
             description:
-              '--watch (prepare, with --in-place): record consent for scheduled in-place rounds.',
+              '--watch (prepare, with --in-place or --auto-workspace): record consent for scheduled rounds.',
+          },
+          autonomous: {
+            type: 'boolean',
+            description:
+              '--autonomous (prepare): authorize autonomous execution without per-round prompts (requires authorCanPush === true).',
           },
           task: {
             type: 'string',
             description:
-              "The round's task id (snapshot, ci-log, push, sync, reply, rerun): --task.",
+              "The round's task id (snapshot, ci-log, push, sync, reply, rerun, round-begin, round-finish): --task.",
           },
           run_id: {
             type: 'string',
@@ -97,23 +110,28 @@ Dynamically built via `[
           },
           lines: {
             type: 'integer',
-            description: 'ci-log --lines.',
+            description: 'ci-log / round-begin --lines.',
           },
           plan: {
             type: 'string',
-            description: 'Path of the reply plan (reply).',
+            description: 'Path of the reply plan (reply, round-finish).',
           },
           no_post: {
             type: 'boolean',
-            description: 'reply --no-post.',
+            description: 'reply / round-finish --no-post.',
           },
           no_resolve: {
             type: 'boolean',
-            description: 'reply / schedule --no-resolve.',
+            description: 'reply / round-finish / schedule --no-resolve.',
           },
           discard: {
             type: 'boolean',
-            description: 'sync --discard.',
+            description:
+              'sync / round-begin / round-finish (with skip_push) --discard.',
+          },
+          skip_push: {
+            type: 'boolean',
+            description: 'round-finish --skip-push.',
           },
           every: {
             type: 'integer',
@@ -139,7 +157,7 @@ Dynamically built via `[
           snapshot_round: {
             type: 'string',
             description:
-              'push --snapshot-round (the roundId from the initiating snapshot or fix-end).',
+              'push / round-finish --snapshot-round (the roundId from the initiating snapshot, round-begin, or fix-end).',
           },
         },
         required: ['command'],

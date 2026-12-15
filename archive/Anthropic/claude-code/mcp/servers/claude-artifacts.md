@@ -92,7 +92,7 @@ Read an artifact's current state without its content: slug, version id, title, f
 
 #### `mcp__claude-artifacts__guide`
 
-Call this first, with intent, before making a new deck, document for others (not one that belongs in the codebase), visual design, design system (even one built from the codebase), spreadsheet, dashboard, whiteboard or other page for which no file format was named: before loading a skill or writing a file, once per new artifact, unless the conversation already gave the type's slug to create from. The answer says what to start from. It is also how to write and publish an artifact page with this server: fixed guidance, by topic. Read the pages topic before the first publish of a session, the design topic before writing or restyling a page, and the diagrams topic before drawing a diagram in a page. With no topic it lists the topics.
+Call this first, with intent, before making a new deck, document for others (not one that belongs in the codebase), visual design, design system (even one built from the codebase), spreadsheet, dashboard, whiteboard or other page for which no file format was named: before loading a skill or writing a file, once per new artifact, unless the conversation already gave the type's slug to create from. The answer says what to start from. It is also how to write and publish an artifact page with this server: fixed guidance, by topic. Read the pages topic before the first publish of a session, the design topic before writing or restyling a page, and the diagrams topic before drawing a diagram in a page. With no topic it lists the topics. To show an artifact or app in a page, read embedding.
 
 ```yaml
 {
@@ -114,7 +114,8 @@ Call this first, with intent, before making a new deck, document for others (not
         "pages",
         "design",
         "editorial",
-        "diagrams"
+        "diagrams",
+        "embedding"
       ]
     }
   }
@@ -1260,7 +1261,7 @@ Read what an artifact declares: its runtime-contract version and each capability
 
 #### `mcp__claude-artifacts__read_file`
 
-Read a file, or several, in the version you are served of an artifact, by path from list_files. Returns a JSON summary and then the file. A text file's summary has total_lines, and its text is wrapped in an `<untrusted-document-...>` tag that is not part of the file. A text file over ~1 MiB is not served whole: read it in parts with offset and limit, which count lines; next_offset says where the next part starts. A file that is not text, such as an image or a font, comes back whole as a resource of its own media type, up to 1 MiB unless max_bytes raises it. On an artifact made from an artifact type, use paths only where list_files' note says to. It returns no file marked of_type: read a text file marked of_type with path. To get files saved as files that your own file tools can edit, give paths in place of path: each file, text too, comes back whole and unwrapped as a resource, after one summary that lists them by uri. The client names the saved files, so copy each to its own path before you edit it. Serves only an artifact that read_artifact would serve you. It also serves one made from an artifact type, but only to the user who owns it, even if others have written to it. In most cases its type's own files, which the type's publisher wrote, are served with it, marked of_type: they cannot be changed. From an artifact made from a type, read_file with path does not return the type's own files that are not text. From any other artifact that anyone but the user has written to, it returns text files only, one per call with path; paths is refused.
+Read a file, or several, in the version you are served of an artifact, by path from list_files. Returns a JSON summary and then the file. A text file's summary has total_lines, and its text is wrapped in an `<untrusted-document-...>` tag that is not part of the file. A text file over ~1 MiB is not served whole: read it in parts with offset and limit, which count lines; next_offset says where the next part starts. A file that is not text, such as an image or a font, comes back whole as a resource of its own media type, up to 1 MiB unless max_bytes raises it. On an artifact made from a type, use paths only where list_files' note or the type's instructions say to. paths can save files marked of_type, but may refuse them. To get files saved as files that your own file tools can edit, give paths in place of path: each file, text too, comes back whole and unwrapped as a resource, after one summary that lists them by uri. The client names the saved files, so copy each to its own path before you edit it. Serves only an artifact that read_artifact would serve you. It also serves one made from an artifact type, but only to the user who owns it, even if others have written to it. In most cases its type's own files, which the type's publisher wrote, are served with it, marked of_type: they cannot be changed. From an artifact made from a type, read_file with path does not return the type's own files that are not text. From any other artifact that anyone but the user has written to, it returns text files only, one per call with path; paths is refused.
 
 ```yaml
 {
@@ -1289,7 +1290,7 @@ Read a file, or several, in the version you are served of an artifact, by path f
       "items": {
         "type": "string"
       },
-      "description": "In place of path, and with slug alone: 1 to 32 different served paths, 4194304 bytes in all at most. On an artifact made from an artifact type, give paths only where list_files' note says to, and name no file marked of_type.",
+      "description": "In place of path, and with slug alone: 1 to 32 different served paths, 4194304 bytes in all at most. On an artifact made from a type, give paths only where list_files' note or the type's instructions say to.",
       "minItems": 1,
       "maxItems": 32
     },
@@ -1433,7 +1434,7 @@ Reply in a comment thread that was sent to Claude, or, with asked_in and only as
 
 #### `mcp__claude-artifacts__resolve_comment`
 
-Mark a comment thread as resolved. A thread that the user sent to Claude (sent_by_user true in read_comments): when the user asks, or after you have made the change the thread asks for. Any other thread: only with asked_in, and only as that argument's description says. Everyone who can open the artifact sees the thread resolved, and nothing there says that Claude did it. The person who started the thread, anyone who can edit the artifact, or any person's reply opens it again; you cannot. Resolving a thread that is already resolved changes nothing. Runs without asking the user. Where other people can open the artifact, say who in shared_live.
+Mark a comment thread as resolved. A thread that the user sent to Claude (sent_by_user true in read_comments): when the user asks, and by yourself after a quick fix (the commenter named the change, all of it is done, choosing how much bigger or faster included, and the reply only confirms that) or once they sign off, so that finished threads don't pile up for them. Resolving hides the thread and its reply, so short of a sign-off it stays open where the conversation could go on: after an answer, a question, a warning, a part left undone, a taste call or new writing of Claude's, a second round, or where someone else wrote or is @-mentioned. Any other thread: only with asked_in, and only as that argument's description says. Everyone who can open the artifact sees the thread resolved, and nothing there says that Claude did it. The person who started the thread, anyone who can edit the artifact, or any person's reply opens it again; you cannot. Resolving a thread that is already resolved changes nothing. Runs without asking the user. Where other people can open the artifact, say who in shared_live.
 
 ```yaml
 {

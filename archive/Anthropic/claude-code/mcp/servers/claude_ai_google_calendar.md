@@ -847,7 +847,7 @@ Updates an event on the given calendar.
       "type": "string"
     },
     "notificationLevel": {
-      "description": "Optional. Email notification to send for this event update. Default: `NONE` for room-only updates, `ALL` otherwise.",
+      "description": "Optional. Email notification to send for this event update. Default: `EXTERNAL_ONLY` for room-only updates, `ALL` otherwise.",
       "enum": [
         "NOTIFICATION_LEVEL_UNSPECIFIED",
         "NONE",

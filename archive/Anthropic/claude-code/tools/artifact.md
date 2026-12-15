@@ -124,6 +124,7 @@ To start from a type, Claude publishes with its `type_url`, a `title` and no fil
 | `icon` | `string` | No | `-` | One short generic word for the artifact's browser-tab icon, such as chart, calendar, recipe, code or map — a plain signifier, not a product or brand name. Include it on every page's first publish; omit when republishing to keep the current icon, and pass a new one only when the user asks. |
 | `limit` | `number` | No | `-` | list only: maximum artifacts to return (default 25). |
 | `page_token` | `string` | No | `-` | list only: the `next_page_token` a listing of the same scope gave, to list the artifacts after it. |
+| `search` | `string` | No | `-` | list only: words to look for. Returns the artifacts whose title has all of them and, where this account can search text, those whose text matches. The default `scope` is then 'all'. Not with `page_token`. |
 | `scope` | `"mine" | "shared" | "all"` | No | `-` | list only: 'mine' (default) lists artifacts the user owns; 'shared' lists artifacts other people shared with the user; 'all' lists both. Rows are labeled (mine)/(shared) whenever scope is not 'mine'. |
 | `title` | `string` | No | `-` | Title for the artifact — the name shown in the browser tab and gallery. A short, distinctive noun-phrase name, in sentence case unless the user gave it — not a generic label, a summary, or a name with an appended explainer. Prefer a <title> tag at the top of the HTML itself; this parameter fills in only when the file lacks one in the first 8KB of the file, and never overrides the tag. HTML publishes only — Markdown pages keep their filename identity. Content always comes from file_path — there is no inline content parameter. |
 | `description` | `string` | No | `-` | One-sentence subtitle shown on the gallery card. Say what the page is or does. |
@@ -145,7 +146,7 @@ To start from a type, Claude publishes with its `type_url`, a `title` and no fil
 ```ts
 export interface ArtifactInput {
   /**
-   * Omit (or 'publish') to publish file_path. 'list' enumerates artifacts — the user's own by default, see `scope`; only `limit`, `scope` and `page_token` may accompany it. 'read' returns the content of the published artifact at `url` (raw HTML for the user's own; an isolated summary, steered by the optional `prompt`, for one someone else owns, though a page published in this session's own Slack channel can come back in full as untrusted content) — see **Calls**. 'watch', 'unwatch', and 'status' manage live-update subscriptions through which a session keeps track of new versions of an artifact published elsewhere, and those aren't available in this session: 'watch' only reports that — this session does not keep track of new versions — and 'status' lists this session's artifact watches (pass `url` to check one). 'upload_asset' adds one local media, PDF, font, or text file to an existing artifact — pass `url` and `file_path` (or `file_paths` for several in one call). 'list_assets' lists the files in an artifact's asset store (pass `url`; `after` continues a listing), 'read_asset' saves one of them to a local file named by its id (pass `url` and `asset_id`, optionally `out_dir`), and 'delete_asset' permanently removes one (pass `url` and `asset_id`). See **Artifact assets** above. 'pin' adds the artifact at `url` to the user's pinned list in their claude.ai sidebar and 'unpin' removes it (nothing else may accompany either) — private to the user, reversible, and no change to who can see the artifact.
+   * Omit (or 'publish') to publish file_path. 'list' enumerates artifacts — the user's own by default, see `scope`; only `limit`, `scope`, `search` and `page_token` may accompany it. 'read' returns the content of the published artifact at `url` (raw HTML for the user's own; an isolated summary, steered by the optional `prompt`, for one someone else owns, though a page published in this session's own Slack channel can come back in full as untrusted content) — see **Calls**. 'watch', 'unwatch', and 'status' manage live-update subscriptions through which a session keeps track of new versions of an artifact published elsewhere, and those aren't available in this session: 'watch' only reports that — this session does not keep track of new versions — and 'status' lists this session's artifact watches (pass `url` to check one). 'upload_asset' adds one local media, PDF, font, or text file to an existing artifact — pass `url` and `file_path` (or `file_paths` for several in one call). 'list_assets' lists the files in an artifact's asset store (pass `url`; `after` continues a listing), 'read_asset' saves one of them to a local file named by its id (pass `url` and `asset_id`, optionally `out_dir`), and 'delete_asset' permanently removes one (pass `url` and `asset_id`). See **Artifact assets** above. 'pin' adds the artifact at `url` to the user's pinned list in their claude.ai sidebar and 'unpin' removes it (nothing else may accompany either) — private to the user, reversible, and no change to who can see the artifact.
    */
   action?:
     | "publish"
@@ -181,6 +182,10 @@ export interface ArtifactInput {
    * list only: the `next_page_token` a listing of the same scope gave, to list the artifacts after it.
    */
   page_token?: string;
+  /**
+   * list only: words to look for. Returns the artifacts whose title has all of them and, where this account can search text, those whose text matches. The default `scope` is then 'all'. Not with `page_token`.
+   */
+  search?: string;
   /**
    * list only: 'mine' (default) lists artifacts the user owns; 'shared' lists artifacts other people shared with the user; 'all' lists both. Rows are labeled (mine)/(shared) whenever scope is not 'mine'.
    */
@@ -285,6 +290,7 @@ export type ArtifactOutput =
       audience?: string;
       folder_audience?: "others" | "unknown";
       outsiders_invited?: true;
+      created_this_turn?: true;
       seq?: number;
       unchanged?: true;
       liveSubscription?: string;
@@ -311,6 +317,10 @@ export type ArtifactOutput =
       pins_enabled?: boolean;
       scope?: "shared" | "all";
       external_listed?: true;
+      search?: {
+        text?: string;
+        foreign?: true;
+      };
     }
   | {
       read: {

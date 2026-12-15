@@ -63,12 +63,44 @@ To disable conversions for first-party mime types, set `disableConversionToGoogl
 
 Pregenerated file IDs (`pregeneratedId`, obtained from `generate_ids`) are supported for non-Google Workspace files and folders (`application/vnd.google-apps.folder`). When uploading content with `pregeneratedId`, `disableConversionToGoogleType` must be set to true.
 
+Use `addAppProperties` to add app properties to the new file: custom name/value pairs that apps attach to files.
+
 
 ```yaml
 {
   "type": "object",
+  "$defs": {
+    "AppProperty": {
+      "description": "A custom name/value property attached to a file by an app.",
+      "properties": {
+        "isPublic": {
+          "description": "Optional. Whether the property is public. Public properties are visible to, and editable by, any app with access to the file. Private properties are only visible to, and editable by, the app that created them. When `isPublic` is omitted, the property is private. A public and a private property may share the same name.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Required. The name of the property.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Optional. The value of the property.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
   "description": "Request to upload a file.",
   "properties": {
+    "addAppProperties": {
+      "description": "Optional. App properties to add to the new file (see `isPublic` for visibility). `value` may be empty or omitted, for a name-only property such as a tag. Don't store secrets or personal data in app properties.",
+      "items": {
+        "$ref": "#/$defs/AppProperty"
+      },
+      "type": "array"
+    },
     "base64Content": {
       "description": "Optional. The base64 encoded content to upload. It's an error to set this and `textContent`.",
       "type": "string"
@@ -463,12 +495,12 @@ Call this tool to request access to a Google Drive file.
 
 #### `mcp__claude_ai_Google_Drive__search_files`
 
-Search for Drive files using a structured query (syntax: `query_term operator values`). Only terms in this list are supported.  
-Combine clauses with `and`, `or`, `not`, and parentheses. String values must be single-quoted; escape embedded quotes as `\'`.  
-Context window token management can be tuned via `snippetVerbosity` (default is `SnippetVerbosity.DETAILED`) or if only metadata is needed, use `excludeContentSnippets`.  
-To display a folder hierarchy, directory tree structure, or recursive directory and file counts, prefer `get_folder_tree` (when available) over emulating tree traversal with `search_files`; use `search_files` first only if you need to look up a named folder's ID.
+Search for Drive files using a structured query (`query_term operator values`). Only listed terms are supported.  
+Combine clauses with `and`, `or`, `not`, and parentheses. Single-quote strings; escape embedded quotes as `\'`.  
+Tune snippet size via `snippetVerbosity` (default `DETAILED`), or set `excludeContentSnippets` for metadata only.  
+For folder trees or recursive counts, prefer `get_folder_tree` (when available); use `search_files` first only to look up a named folder's ID.
 
-Use `title contains` instead of `title =` when searching by file or folder name, unless the user explicitly asks for an exact full-title match. Do NOT include document type terms (e.g., 'presentation', 'slides', 'deck', 'document', 'doc', 'spreadsheet', 'sheet', 'pdf', 'folder', 'project') inside `title` or `fullText` clauses. Separate title keywords from file type terms and map them to `mimeType` clauses in the query.
+Use `title contains` instead of `title =` when searching by file or folder name, unless the user explicitly asks for an exact full-title match. Do NOT include document type terms (e.g., 'presentation', 'slides', 'deck', 'document', 'doc', 'spreadsheet', 'sheet', 'pdf', 'folder', 'project') inside `title` or `fullText` clauses. Separate title keywords from file type terms and map them to `mimeType`.
 
 Where a folder ID is expected (`parentId`, `ancestors`), `'root'` means the user's "My Drive".
 
@@ -477,42 +509,40 @@ Query terms & operators:
  - `title` (ops: contains, =, !=) — file title
  - `fullText` (ops: contains) — title or body text
  - `mimeType` (ops: contains, =, !=) — MIME type
- - `modifiedTime`, `viewedByMeTime`, `createdTime` (ops: `<=`, `<`, `=`, `!=`, `>`, `>=`). Use RFC 3339 UTC, e.g., `2012-06-04T12:00:00-08:00`. Date types not comparable.
+ - `modifiedTime`, `viewedByMeTime`, `createdTime` (ops: `<=`, `<`, `=`, `!=`, `>`, `>=`). RFC 3339 UTC, e.g., `2012-06-04T12:00:00-08:00`. Date types not comparable.
  - `parentId` (ops: `=`, `!=`). Direct children only.
- - `ancestors` (use `'<folderId>' in ancestors`). Files anywhere under the folder, including nested subfolders. Recently moved files may take a short time to appear.
- - `owner` (ops: `=`, `!=`). Use `'me'` for the requesting user.
- - `readers`, `writers` (use `'me' in readers` or `'user@example.com' in writers`).
- - `creator` (ops: `=`, `!=`). `'me'` or an email — who created the file.
- - `sharedFrom` (ops: `=`, `!=`). An email — who shared the file with the user.
- - `sharedTo` (ops: `=`, `!=`). An email — who the user shared the file with.
- - `visibility` (ops: `=`, `!=`): `'anyoneWithLink'`, `'anyoneCanFind'`, `'anyone'`, `'domainWithLink'`, `'domainCanFind'`, `'domain'`, `'limited'` (not shared via link, domain or publicly), `'external'` (shared with people outside the user's organization).
+ - `ancestors` (`'<folderId>' in ancestors`). Files anywhere under the folder, including nested subfolders. Recently moved files may take a short time to appear.
+ - `owner` (ops: `=`, `!=`). `'me'` or email.
+ - `readers`, `writers` (`'me' in readers` or `'user@example.com' in writers`).
+ - `creator`, `sharedFrom`, `sharedTo` (ops: `=`, `!=`). `'me'` (for `creator`) or an email.
+ - `visibility` (ops: `=`, `!=`): `'anyoneWithLink'`, `'anyoneCanFind'`, `'anyone'`, `'domainWithLink'`, `'domainCanFind'`, `'domain'`, `'limited'` (not link/domain/public), `'external'` (outside user's org).
  - `sharedWithMe`, `starred` (ops: `=`, `!=`). `true` or `false`.
- - `folderProperties` (use `'value' in folderProperties`): `'syncedComputer'` (synced computer), `'syncFolder'` (synced folder).
- - `followUp` (ops: `=`, `!=`): `'assignedcomments'` (aliases `'todos'`, `'actionitems'`), `'suggestions'`, `'any'` — files with open follow-ups for the user.
+ - `folderProperties` (`'value' in folderProperties`): `'syncedComputer'`, `'syncFolder'`.
+ - `followUp` (ops: `=`, `!=`): `'assignedcomments'` (aliases `'todos'`, `'actionitems'`), `'suggestions'`, `'any'`.
+ - `properties`, `appProperties` (op: `has` with `{ key = '<name>' and value = '<value>' }`): exact match on public (`properties`) or app-private (`appProperties`) `appProperties` entries. Both `key` and `value` are required (use `''` for name-only properties).
  - `trashed` (ops: `=`, `!=`). `true` or `false` (default `false`).
 
-Other operators: `and`, `or`, `not`, `in`.
+Other operators: `and`, `or`, `not`, `in`, `has`.
 
 Examples:
 
  - `title contains 'hello' and title contains 'goodbye'`
  - `modifiedTime > '2024-01-01T00:00:00Z' and (mimeType contains 'image/' or mimeType contains 'video/')`
- - `mimeType = 'application/vnd.google-apps.project'` (for Drive projects)
- - `parentId = '1234567'` (direct children of a folder)
- - `'1234567' in ancestors and mimeType = 'application/pdf'` (PDFs anywhere under a folder)
+ - `mimeType = 'application/vnd.google-apps.project'` (Drive projects)
+ - `parentId = '1234567'` (direct children)
+ - `'1234567' in ancestors and mimeType = 'application/pdf'` (nested PDFs)
  - `fullText contains 'hello'`
- - `owner = 'test@example.org'`
- - `sharedWithMe = true`
- - `starred = true`
- - `owner = 'me'` (for files owned by the user)
+ - `owner = 'me'` or `owner = 'test@example.org'`
+ - `sharedWithMe = true` or `starred = true`
  - `'colleague@example.org' in writers and sharedFrom = 'colleague@example.org'`
- - `owner = 'me' and visibility = 'anyone'` (user's files shared publicly or by link)
+ - `owner = 'me' and visibility = 'anyone'`
  - `'syncedComputer' in folderProperties`
+ - `properties has { key = 'status' and value = 'approved' }` (public custom property)
+ - `appProperties has { key = 'workflow' and value = 'v2' }` (app-private custom property)
 
-Sorting (`orderBy` parameter, separate from `query`): single clause `<field> [asc|desc]` (default: relevance desc). Unsupported fields or invalid directions return an error.  
-Supported fields: `modifiedTime`, `viewedByMeTime` (both default to `desc`). Examples: `modifiedTime desc`, `viewedByMeTime`.
+Sorting (`orderBy`, separate from `query`): single clause `<field> [asc|desc]` (default: relevance desc). Unsupported fields or invalid directions return an error. Supported: `modifiedTime`, `viewedByMeTime` (default `desc`).
 
-Use `nextPageToken` to paginate. Duplicate results can occur across page boundaries. An empty response means no more results.
+Paginate with `nextPageToken` (duplicates can occur across pages; empty response means no more results).
 
 
 ```yaml
@@ -646,13 +676,35 @@ Call this tool to update the metadata of, or lock/unlock, a Google Drive file.
 
 If the file is not found, try using other tools like `search_files` to find the file the user is attempting to update.  
 For moving files, use `search_files` to identify the destination parent id.  
-For folders, `folderColorRgb` changes the folder color. It must be an RGB hex string in the format `#RRGGBB` and is snapped to the nearest color in Drive's folder color palette.
+For folders, `folderColorRgb` changes the folder color. It must be an RGB hex string in the format `#RRGGBB` and is snapped to the nearest color in Drive's folder color palette.  
+Use `upsertAppProperties` and `removeAppProperties` to add, change or remove the file's app properties, custom name/value pairs that apps attach to the file.
 
 
 ```yaml
 {
   "type": "object",
   "$defs": {
+    "AppProperty": {
+      "description": "A custom name/value property attached to a file by an app.",
+      "properties": {
+        "isPublic": {
+          "description": "Optional. Whether the property is public. Public properties are visible to, and editable by, any app with access to the file. Private properties are only visible to, and editable by, the app that created them. When `isPublic` is omitted, the property is private. A public and a private property may share the same name.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Required. The name of the property.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Optional. The value of the property.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "DownloadRestriction": {
       "description": "Restrictions applied to downloading, printing, and copying a file.",
       "properties": {
@@ -706,6 +758,13 @@ For folders, `folderColorRgb` changes the folder color. It must be an RGB hex st
       "description": "Optional. Optional reason for why the file was put into a read-only (locked) state. Can only be set when `readOnly` is set to true.",
       "type": "string"
     },
+    "removeAppProperties": {
+      "description": "Optional. App properties to remove from the file, identified by `name` and `isPublic`. `value` is ignored, so a property can be copied as-is from the file's `appProperties`. Removing a property that the file doesn't have does nothing. Don't remove properties you didn't create unless the user asks.",
+      "items": {
+        "$ref": "#/$defs/AppProperty"
+      },
+      "type": "array"
+    },
     "starred": {
       "description": "Updates the starred state of the file.",
       "type": "boolean"
@@ -713,6 +772,13 @@ For folders, `folderColorRgb` changes the folder color. It must be an RGB hex st
     "title": {
       "description": "The updated title of the file. If provided, must not be empty.",
       "type": "string"
+    },
+    "upsertAppProperties": {
+      "description": "Optional. App properties to add to the file, or to update if the file already has a property with the same `name` and `isPublic` (see `isPublic` for visibility). `value` may be empty or omitted, for a name-only property such as a tag. Don't store secrets or personal data in app properties, and don't change properties you didn't create unless the user asks.",
+      "items": {
+        "$ref": "#/$defs/AppProperty"
+      },
+      "type": "array"
     },
     "writersCanShare": {
       "description": "Optional. Whether users with only writer permission can modify the file's permissions and share the file.",

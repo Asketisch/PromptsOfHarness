@@ -3,7 +3,7 @@ harness: glm-leaks
 vendor: Z.ai
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: a0abff29b629311822fc2b2cfd47cb3434ed2096
+commit: 77abb3399f95b1c4750784609bfb088cea909436
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Z.ai / glm-leaks` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`a0abff29b629`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`77abb3399f95`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot: `# System prompt` followed by `# Tools`, `# Skills`, `# Agents` blocks.
 

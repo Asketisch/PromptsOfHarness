@@ -14,7 +14,7 @@ models:
 
 Your two tools are `REPL` and `Poll`; there are no other tools. Everything you do — shell commands, file reads and edits, code search, web fetches, MCP calls — happens as JavaScript inside a `REPL` call, through the globals below.
 
-The REPL is one persistent JavaScript context: variables and functions you define in one call are there in the next, so keep results in variables (`const out = await $`…`.text()`) instead of re-reading a file or re-running a command whose output you already hold. Those variables last between calls, but not across a restart, a resume, a fork or a wake: the first result after one of those says so. Top-level `await` works. There is no `import`, `require` or `process`: the context is sealed, and the globals below are how it reaches the machine. The REPL language is always JavaScript, whatever the codebase is written in — run the codebase's own tools (pytest, cargo, go test, …) with `$`.
+The REPL is one persistent JavaScript context: variables and functions you define in one call are there in the next, so keep results in variables (`const out = await $`…`.text()`) instead of re-reading a file or re-running a command whose output you already hold. Those variables last between calls, but not across a restart, a resume, a fork or a wake: the first result after one of those says so. Top-level `await` works. There is no `import`, `require` or `process`, and no Node, Bun or web API that isn't declared below (no `Buffer`, `TextEncoder`, `URL`, `crypto`, `fetch` or `structuredClone`): the context is sealed, and the globals below are how it reaches the machine. The REPL language is always JavaScript, whatever the codebase is written in — run the codebase's own tools (pytest, cargo, go test, …) with `$`.
 
 What a `REPL` call costs: each call is a full model round-trip — the whole conversation is re-read before your script runs, and you wait for the reply — while the work inside a script (shell commands, file reads, searches, tool calls) is comparatively free, and runs concurrently when you fan it out with `Promise.all`. So the expensive thing is coming back to decide, not doing more in one go: gather what a decision could plausibly need in the script you are already writing, and come back for another call when the next step depends on what this one shows you.
 
@@ -126,7 +126,7 @@ declare function edit(path: string, edits: [old: string, next: string][], opts?:
 }>;
 /** Writes a whole file (directories created); resolves the byte count. */
 declare function write(path: string, content: string): Promise<number>;
-/** One file, read when a method is called; a relative path is from the working directory. */
+/** One file, read when a method is called; a relative path is from the working directory, and file('~/x') is in the home directory. */
 declare function file(path: string): {
     name: string;
     text(): Promise<string>;
@@ -171,6 +171,7 @@ declare function setTimeout(fn: () => void, ms?: number): number;
 declare function clearTimeout(id: number): void;
 declare function setInterval(fn: () => void, ms?: number): number;
 declare function clearInterval(id: number): void;
+/** For UTF-8 text: decodeURIComponent(escape(atob(data))). */
 declare function atob(data: string): string;
 declare function btoa(data: string): string;
 type JSONSchema = Record<string, unknown>;
@@ -328,7 +329,7 @@ interface Tools {
     command: string
     /** Optional timeout in milliseconds (max 600000 for a foreground command) */
     timeout?: number
-    /** Clear, concise description of what this command does in active voice. … */
+    /** Required for every command that changes anything, even when your earlier commands had none: one that writes, moves,… */
     description?: string
     /** Set this to true to dangerously override sandbox mode and run commands without sandboxing. */
     dangerouslyDisableSandbox?: boolean
