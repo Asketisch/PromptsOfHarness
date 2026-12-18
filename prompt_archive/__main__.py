@@ -181,6 +181,7 @@ def _valid_skill_asset(rel_path: str) -> bool:
 
 def _extract_source_records(label: str, kind: str, read_source, sorted_files: list[str], allow_empty: set[str]) -> list[dict]:
     from . import markdown_a, markdown_b, markdown_c, merge_system
+    from . import markdown_d
     from . import assembled_a, assembled_b, assembled_c
     from . import assembly, leaks_splitter, skills, subagents, tool_schema
 
@@ -188,6 +189,7 @@ def _extract_source_records(label: str, kind: str, read_source, sorted_files: li
         'codex': markdown_a, 'zcode': markdown_a, 'gemini-cli': markdown_a, 'kimi-code': markdown_a,
         'qwen-code': markdown_b, 'deepseek-harness': markdown_b, 'grok-build': markdown_b, 'mimo-code': markdown_b,
         'minimax-code': markdown_c, 'step-code': markdown_c, 'system-prompts-leaks': markdown_c,
+        'mistral-vibe': markdown_d,
     }
     if label not in adapters:
         raise ArchiveError('no Markdown extractor configured')

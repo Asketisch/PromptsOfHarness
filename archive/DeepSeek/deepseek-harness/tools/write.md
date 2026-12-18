@@ -40,7 +40,6 @@ evidence_paths:
   - snapshots/session/product-subagent-result-diagnostic/tool-schemas.expected.json
   - snapshots/session/pty-tools-sandbox-backend/tool-schemas.expected.json
   - snapshots/session/pwsh-tool-turn/tool-schemas.expected.json
-  - snapshots/session/ralph-loop/tool-schemas.expected.json
   - snapshots/session/session-list-tools/tool-schemas.expected.json
   - snapshots/session/session-query-spill/tool-schemas.expected.json
   - snapshots/session/subagent-acp-diagnostic/tool-schemas.expected.json
@@ -53,6 +52,7 @@ evidence_paths:
   - snapshots/session/timeline-plan/tool-schemas.expected.json
   - snapshots/session/web-fetch/tool-schemas.expected.json
   - snapshots/session/workspace-dependencies/tool-schemas.expected.json
+  - snapshots/session/worktree-change-host/tool-schemas.expected.json
   - snapshots/session/worktree/tool-schemas.expected.json
 schema_origin: dsl
 output_contract: structured-and-rendered
@@ -201,8 +201,6 @@ Create or fully replace a UTF-8 text file.
 
 - Included in initial session snapshot `snapshots/session/pwsh-tool-turn/tool-schemas.expected.json`.
 
-- Included in initial session snapshot `snapshots/session/ralph-loop/tool-schemas.expected.json`.
-
 - Included in initial session snapshot `snapshots/session/session-list-tools/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/session-query-spill/tool-schemas.expected.json`.
@@ -226,5 +224,7 @@ Create or fully replace a UTF-8 text file.
 - Included in initial session snapshot `snapshots/session/web-fetch/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/workspace-dependencies/tool-schemas.expected.json`.
+
+- Included in initial session snapshot `snapshots/session/worktree-change-host/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/worktree/tool-schemas.expected.json`.

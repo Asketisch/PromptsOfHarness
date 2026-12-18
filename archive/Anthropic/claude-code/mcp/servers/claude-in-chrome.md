@@ -100,7 +100,7 @@ Use a mouse and keyboard to interact with a web browser, and take screenshots. I
 * `right_click`: Click the right mouse button at the specified coordinates to open context menus.
 * `double_click`: Double-click the left mouse button at the specified coordinates.
 * `triple_click`: Triple-click the left mouse button at the specified coordinates.
-* `type`: Type a string of text.
+* `type`: Type a string of text. Each line break in it presses Enter, which can send a message early; use `key` with shift+Enter for a new line in a chat box. A tab is typed as a character; to move to the next field or cell, press Tab with `key`.
 * `screenshot`: Take a screenshot of the screen.
 * `wait`: Wait for a specified number of seconds.
 * `scroll`: Scroll up, down, left, or right at the specified coordinates.
@@ -115,7 +115,7 @@ Use a mouse and keyboard to interact with a web browser, and take screenshots. I
       "items": {
         "type": "number"
       },
-      "description": "(x, y): The x (pixels from the left edge) and y (pixels from the top edge) coordinates. Required for `left_click`, `right_click`, `double_click`, `triple_click`, and `scroll`. For `left_click_drag`, this is the end position."
+      "description": "(x, y): The x (pixels from the left edge) and y (pixels from the top edge) coordinates. Required for `scroll`. Clicks and `hover` need either this or `ref`, not both. For `left_click_drag`, this is the end position."
     },
     "text": {
       "description": "The text to type (for `type` action) or the key(s) to press (for `key` action). For `key` action: Provide space-separated keys (e.g., "Backspace Backspace Delete"). Supports keyboard shortcuts using the platform's modifier key (use "cmd" on Mac, "ctrl" on Windows/Linux, e.g., "cmd+a" or "ctrl+a" for select all). Page zoom shortcuts (e.g. "cmd+=", "ctrl+-", "cmd+0") are not supported and will return an error - use the `zoom` action to magnify a region of the page instead.",
@@ -155,7 +155,7 @@ Use a mouse and keyboard to interact with a web browser, and take screenshots. I
       "items": {
         "type": "number"
       },
-      "description": "(x0, y0, x1, y1): The rectangular region to capture for `zoom`. Coordinates define a rectangle from top-left (x0, y0) to bottom-right (x1, y1) in pixels from the viewport origin. Required for `zoom` action. Useful for inspecting small UI elements like icons, buttons, or text."
+      "description": "(x0, y0, x1, y1): The rectangular region to capture for `zoom`. Coordinates define a rectangle from top-left (x0, y0) to bottom-right (x1, y1) in the same pixels as `coordinate`. Required for `zoom` action. Useful for inspecting small UI elements like icons, buttons, or text."
     },
     "scale": {
       "type": "number",
@@ -170,7 +170,7 @@ Use a mouse and keyboard to interact with a web browser, and take screenshots. I
       "description": "Number of times to repeat the key sequence. Only applicable for `key` action. Must be a positive integer between 1 and 100. Default is 1. Useful for navigation tasks like pressing arrow keys multiple times."
     },
     "ref": {
-      "description": "Element reference ID from read_page or find tools (e.g., "ref_1", "ref_2"). Required for `scroll_to` action. Can be used as alternative to `coordinate` for click actions.",
+      "description": "Element reference ID from read_page or find tools (e.g., "ref_38", "ref_412877"). Required for `scroll_to` action. Can be used as alternative to `coordinate` for click actions and `hover`.",
       "type": "string"
     },
     "modifiers": {
@@ -235,7 +235,7 @@ Upload one or multiple files to a file input element on the page. Do not click o
       "description": "Absolute paths to the files to upload. Each path must be a file this session is allowed to read."
     },
     "ref": {
-      "description": "Element reference ID of the file input from read_page or find tools (e.g., "ref_1", "ref_2").",
+      "description": "Element reference ID of the file input from read_page or find tools (e.g., "ref_38", "ref_412877").",
       "type": "string"
     },
     "tabId": {
@@ -304,14 +304,14 @@ Find elements on the page using natural language. Can search for elements by the
 
 #### `mcp__claude-in-chrome__form_input`
 
-Set values in form elements using element reference ID from the read_page tool. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs.
+Set values in form elements using element reference ID from read_page or find tools. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs.
 
 ```yaml
 {
   "type": "object",
   "properties": {
     "ref": {
-      "description": "Element reference ID from the read_page tool (e.g., "ref_1", "ref_2")",
+      "description": "Element reference ID from read_page or find tools (e.g., "ref_38", "ref_412877")",
       "type": "string"
     },
     "value": {
@@ -346,6 +346,10 @@ Extract raw text content from the page, prioritizing article content. Ideal for 
     "tabId": {
       "type": "number",
       "description": "Tab ID to extract text from. Must be a tab in the current group. Use tabs_context_mcp first if you don't have a valid tab ID."
+    },
+    "max_chars": {
+      "type": "number",
+      "description": "Maximum characters for output (default: 50000). Set to a higher value if your client can handle large outputs."
     }
   },
   "required": [
@@ -357,7 +361,7 @@ Extract raw text content from the page, prioritizing article content. Ideal for 
 
 #### `mcp__claude-in-chrome__gif_creator`
 
-Manage GIF recording and export for browser automation sessions. Control when to start/stop recording browser actions (clicks, scrolls, navigation), then export as an animated GIF with visual overlays (click indicators, action labels, progress bar, watermark). All operations are scoped to the tab's group. When starting recording, take a screenshot immediately after to capture the initial state as the first frame. When stopping recording, take a screenshot immediately before to capture the final state as the last frame. For export, either provide 'coordinate' to drag/drop upload to a page element, or set 'download: true' to download the GIF.
+Manage GIF recording and export for browser automation sessions. Control when to start/stop recording browser actions (clicks, scrolls, navigation), then export as an animated GIF with visual overlays (click indicators, action labels, progress bar, watermark). All operations are scoped to the tab's group. Each computer or navigate action except a screenshot adds a frame, on pages that Claude may act on; for a first or last frame of the page as it is, use computer's `wait`. For export, set 'download: true' to download the GIF.
 
 ```yaml
 {
@@ -427,7 +431,7 @@ Manage GIF recording and export for browser automation sessions. Control when to
 
 #### `mcp__claude-in-chrome__javascript_tool`
 
-Execute JavaScript code in the context of the current page. The code runs in the page's context and can interact with the DOM, window object, and page variables. Returns the result of the last expression or any thrown errors. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs.
+Execute JavaScript code in the context of the current page. The code runs in the page's context and can interact with the DOM, window object, and page variables. Returns the result of the last expression or any thrown errors. HTML, links with several parameters and other strings that could hold a credential can come back as [BLOCKED: ...], so read a page with get_page_text or read_page. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs.
 
 ```yaml
 {
@@ -481,7 +485,7 @@ List the credentials the user has already approved via request_credentials. Retu
 
 #### `mcp__claude-in-chrome__navigate`
 
-Navigate to a URL, or go forward/back in browser history. tabId may be omitted for URL navigation when calling navigate STANDALONE (not inside browser_batch): tabs_context_mcp{createIfEmpty:true} is called for you and the first tab in the session's group is navigated — its result is appended to this call's output so you have the tab list and ids for subsequent calls. Inside browser_batch, navigate (and other tools that act on a page) requires an explicit tabId. Pass an explicit tabId when you need a specific tab or when the session's group has multiple tabs whose state you must preserve. tabId is required for url:"back"/"forward". A tab opened for you this way is yours to clean up, the same as one from tabs_create_mcp: close it with tabs_close_mcp once you no longer need it and before finishing your task, unless the user asked to see it or wants it kept open.
+Navigate to a URL, or go forward/back in browser history. tabId may be omitted for URL navigation when calling navigate STANDALONE (not inside browser_batch): tabs_context_mcp{createIfEmpty:true} is called for you and the first tab in the session's group is navigated — its result is appended to this call's output so you have the tab list and ids for subsequent calls. Inside browser_batch, navigate (and other tools that act on a page) requires an explicit tabId. Pass an explicit tabId when you need a specific tab or when the session's group has multiple tabs whose state you must preserve. tabId is required for url:"back"/"forward". A tab opened for you this way is yours to clean up, the same as one from tabs_create_mcp: close it with tabs_close_mcp once you no longer need it and before finishing your task, unless the user asked to see it or wants it kept open. To open a page in a new tab, call navigate with newTab: true; tabs_context_mcp and tabs_create_mcp are not needed first. Wait for its result, which gives the tab's ID, before you act on that page.
 
 ```yaml
 {
@@ -494,6 +498,14 @@ Navigate to a URL, or go forward/back in browser history. tabId may be omitted f
     "tabId": {
       "type": "number",
       "description": "Tab ID to navigate. Must be a tab in the current group. If omitted for URL navigation when calling navigate standalone, tabs_context_mcp{createIfEmpty:true} is called for you. Required for url:"back"/"forward" and for navigate (and other tools that act on a page) inside browser_batch."
+    },
+    "force": {
+      "description": "If the page shows a "Leave site?" dialog because of unsaved changes, discard those changes and navigate anyway. Defaults to false: navigation is blocked and an error is returned so you can decide first. Set it only after that error, and only if the unsaved input is your own or the user agreed to lose it.",
+      "type": "boolean"
+    },
+    "newTab": {
+      "description": "Open the URL in a new tab of this session's group. tabId is ignored. Not for use inside browser_batch.",
+      "type": "boolean"
     }
   },
   "required": [
@@ -505,7 +517,7 @@ Navigate to a URL, or go forward/back in browser history. tabId may be omitted f
 
 #### `mcp__claude-in-chrome__read_console_messages`
 
-Read browser console messages (console.log, console.error, console.warn, etc.) from a specific tab. Useful for debugging JavaScript errors, viewing application logs, or understanding what's happening in the browser console. Returns console messages from the current domain only. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs. IMPORTANT: Always provide a pattern to filter messages - without a pattern, you may get too many irrelevant messages.
+Read browser console messages (console.log, console.error, console.warn, etc.) from a specific tab. Useful for debugging JavaScript errors, viewing application logs, or understanding what's happening in the browser console. Earlier messages are dropped when the page moves to another domain, or when a script from another one (or with no URL, such as eval) logs or throws. Chrome's own messages, such as failed loads, CORS and CSP errors, are not listed. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs. IMPORTANT: Always provide a pattern to filter messages - without a pattern, you may get too many irrelevant messages.
 
 ```yaml
 {
@@ -541,7 +553,7 @@ Read browser console messages (console.log, console.error, console.warn, etc.) f
 
 #### `mcp__claude-in-chrome__read_network_requests`
 
-Read HTTP network requests (XHR, Fetch, documents, images, etc.) from a specific tab. Useful for debugging API calls, monitoring network activity, or understanding what requests a page is making. Returns all network requests made by the current page, including cross-origin requests. Requests are automatically cleared when the page navigates to a different domain. If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs.
+Read HTTP network requests (XHR, Fetch, documents, images, etc.) from a specific tab. Useful for debugging API calls, monitoring network activity, or understanding what requests a page is making. Recording starts at the first call on a tab, and pauses soon after the last browser tool call on it. Returns the requests recorded, including cross-origin ones. Requests are cleared when the page navigates to a different domain, and also by a CORS preflight to one, or by a request of a frame or worker from one (or from srcdoc, blob: or data:). If you don't have a valid tab ID, use tabs_context_mcp first to get available tabs.
 
 ```yaml
 {
@@ -585,7 +597,7 @@ Get an accessibility tree representation of elements on the page. By default ret
         "interactive",
         "all"
       ],
-      "description": "Filter elements: "interactive" for buttons/links/inputs only, "all" for all elements including non-visible ones (default: all elements)"
+      "description": "Filter elements: "interactive" for only the buttons/links/inputs on screen (with ref_id, also those off screen), "all" for all elements including non-visible ones (default: all elements)"
     },
     "tabId": {
       "type": "number",
@@ -783,14 +795,14 @@ Close a tab in the MCP tab group by its ID. Use to clean up tabs you're done wit
 
 #### `mcp__claude-in-chrome__tabs_context_mcp`
 
-Get context information about the current MCP tab group. Returns all tab IDs inside the group if it exists. CRITICAL: You must get the context at least once before using other browser automation tools so you know what tabs exist. Each new conversation should create its own new tab (using tabs_create_mcp) rather than reusing existing tabs, unless the user explicitly asks to use an existing tab.
+Get context information about the current MCP tab group. Returns all tab IDs inside the group if it exists. Call it when you need a tab ID. Only a navigate on its own, not in browser_batch, needs none, and it can replace a page that is in use in the first tab. Start in a new tab rather than in one the user opened, unless they ask you to use theirs. An empty tab in the group counts as new, except for a sub-agent: it shares the group with other agents, so it creates a tab of its own. Not needed before navigate with newTab: true.
 
 ```yaml
 {
   "type": "object",
   "properties": {
     "createIfEmpty": {
-      "description": "Creates a new MCP tab group if none exists, creates a new Window with a new tab group containing an empty tab (which can be used for this conversation). If a MCP tab group already exists, this parameter has no effect.",
+      "description": "Creates a tab group with an empty tab (which can be used for this conversation) if none exists. If the session's own group exists but its first tab was closed, this opens a new empty tab in it. Otherwise it has no effect.",
       "type": "boolean"
     }
   },
@@ -800,7 +812,7 @@ Get context information about the current MCP tab group. Returns all tab IDs ins
 
 #### `mcp__claude-in-chrome__tabs_create_mcp`
 
-Creates a new empty tab in the MCP tab group. CRITICAL: You must get the context using tabs_context_mcp at least once before using other browser automation tools so you know what tabs exist. Tabs you create are yours to clean up: close each one with tabs_close_mcp as soon as you no longer need it, and close any that remain before finishing your task. Leave a tab open only if the user asked to see it or wants it kept open.
+Creates another empty tab in the MCP tab group. The group must exist: navigate without a tabId, or tabs_context_mcp with createIfEmpty: true, creates it with a first tab. Tabs you create are yours to clean up: close each one with tabs_close_mcp as soon as you no longer need it, and close any that remain before finishing your task. Leave a tab open only if the user asked to see it or wants it kept open. To open a URL in a new tab, call navigate with newTab: true instead.
 
 ```yaml
 {
@@ -823,7 +835,7 @@ Upload a screenshot you took with the computer tool's screenshot action to a fil
       "type": "string"
     },
     "ref": {
-      "description": "Element reference ID from read_page or find tools (e.g., "ref_1", "ref_2"). Use this for file inputs (especially hidden ones) or specific elements. Provide either ref or coordinate, not both.",
+      "description": "Element reference ID from read_page or find tools (e.g., "ref_38", "ref_412877"). Use this for file inputs (especially hidden ones) or specific elements. Provide either ref or coordinate, not both.",
       "type": "string"
     },
     "coordinate": {
@@ -831,7 +843,7 @@ Upload a screenshot you took with the computer tool's screenshot action to a fil
       "items": {
         "type": "number"
       },
-      "description": "Viewport coordinates [x, y] for drag & drop to a visible location. Use this for drag & drop targets like Google Docs. Provide either ref or coordinate, not both."
+      "description": "Coordinates [x, y] for drag & drop to a visible location, in the coordinate frame of the most recent screenshot (like computer clicks). Use this for drag & drop targets like Google Docs. Provide either ref or coordinate, not both."
     },
     "tabId": {
       "type": "number",

@@ -263,6 +263,8 @@ interface Tools {
       category?: string
       /** Set when the review instructions ask for it. important: a bug the change adds or makes worse; pre_existing: a bug that… */
       severity?: "important" | "pre_existing" | "nit"
+      /** Set ONLY when the review instructions ask for it */
+      branch?: string
       /** Set when a verify pass ran; absent on inline-only reviews */
       verdict?: "CONFIRMED" | "PLAUSIBLE"
       /** Set ONLY when re-reporting after applying fixes: what happened to this finding */
@@ -274,7 +276,7 @@ interface Tools {
     delaySeconds?: number
     /** One short sentence explaining the chosen delay. Goes to telemetry and is shown to the user. Be specific. … */
     reason?: string
-    /** The /loop input to fire on wake-up. Pass the same /loop input verbatim each turn so the next firing re-enters the skill… */
+    /** The /loop input to fire on wake-up, exactly as /loop's instructions or the latest loop reminder gives it. … */
     prompt?: string
     /** Set to true to end the dynamic loop immediately instead of scheduling another wakeup. … */
     stop?: boolean
@@ -329,12 +331,12 @@ interface Tools {
     command: string
     /** Optional timeout in milliseconds (max 600000 for a foreground command) */
     timeout?: number
-    /** Required for every command that changes anything, even when your earlier commands had none: one that writes, moves,… */
+    /** Clear, concise description of what this command does in active voice. … */
     description?: string
     /** Set this to true to dangerously override sandbox mode and run commands without sandboxing. */
     dangerouslyDisableSandbox?: boolean
   }): Promise<unknown>
-  // Also callable as tools.<name>(input); describeTool(name) returns each one's input schema: CronCreate, CronDelete, CronList, DesignSync, Edit, EndConversation, EnterPlanMode, EnterWorktree, ExitPlanMode, ExitWorktree, McpTaskCheck, Monitor, PushNotification, RemoteTrigger, SendMessage, SendToProject, SendToProjectContext, TaskStop, WebSearch, Write, Glob, Grep, NotebookEdit
+  // Also callable as tools.<name>(input); describeTool(name) returns each one's input schema: CronCreate, CronDelete, CronList, Edit, EndConversation, EnterPlanMode, EnterWorktree, ExitPlanMode, ExitWorktree, McpTaskCheck, Monitor, PushNotification, RemoteTrigger, SendMessage, SendToProject, SendToProjectContext, TaskStop, WebSearch, Write, Glob, Grep, NotebookEdit
   // Pass ExitWorktree discard_changes only after the user has confirmed.
 }
 ```

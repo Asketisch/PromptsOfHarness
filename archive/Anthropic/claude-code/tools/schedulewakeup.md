@@ -81,7 +81,7 @@ One short sentence on what you chose and why. Goes to telemetry and is shown bac
 | --- | --- | --- | --- | --- |
 | `delaySeconds` | `number` | No | `-` | Seconds from now to wake up. Clamped to [60, 3600] by the runtime. Required unless `stop` is true. |
 | `reason` | `string` | No | `-` | One short sentence explaining the chosen delay. Goes to telemetry and is shown to the user. Be specific. Required unless `stop` is true. |
-| `prompt` | `string` | No | `-` | The /loop input to fire on wake-up. Pass the same /loop input verbatim each turn so the next firing re-enters the skill and continues the loop. For autonomous /loop (no user prompt), pass the literal sentinel `<<autonomous-loop-dynamic>>` instead (the dynamic-pacing variant, not the CronCreate-mode `<<autonomous-loop>>`). Required unless `stop` is true. |
+| `prompt` | `string` | No | `-` | The /loop input to fire on wake-up, exactly as /loop's instructions or the latest loop reminder gives it. Required unless `stop` is true. |
 | `stop` | `boolean` | No | `-` | Set to true to end the dynamic loop immediately instead of scheduling another wakeup. When true, all other fields are ignored and no further wakeups fire. |
 | `noop` | `boolean` | No | `-` | true = nothing changed (you checked and there is nothing to report). false = something happened worth keeping (edited a file, posted a message, advanced state, surfaced a finding). Consecutive noop:true ticks are collapsed in the user's terminal view and tracked as a streak. Required unless `stop` is true. |
 
@@ -99,7 +99,7 @@ export interface ScheduleWakeupInput {
    */
   reason?: string;
   /**
-   * The /loop input to fire on wake-up. Pass the same /loop input verbatim each turn so the next firing re-enters the skill and continues the loop. For autonomous /loop (no user prompt), pass the literal sentinel `<<autonomous-loop-dynamic>>` instead (the dynamic-pacing variant, not the CronCreate-mode `<<autonomous-loop>>`). Required unless `stop` is true.
+   * The /loop input to fire on wake-up, exactly as /loop's instructions or the latest loop reminder gives it. Required unless `stop` is true.
    */
   prompt?: string;
   /**
@@ -118,7 +118,7 @@ export interface ScheduleWakeupInput {
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Typed contract `ScheduleWakeupOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
-- Output fields: `scheduledFor` (`number`), `clampedDelaySeconds` (`number`), `wasClamped` (`boolean`), `stopped` (`boolean`), `cancelledWakeups` (`number`)
+- Output fields: `scheduledFor` (`number`), `clampedDelaySeconds` (`number`), `wasClamped` (`boolean`), `stopped` (`boolean`), `cancelledWakeups` (`number`), `endsTurnWhenAlone` (`boolean`)
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
@@ -146,6 +146,10 @@ export interface ScheduleWakeupOutput {
    * How many pending dynamic-loop wakeups stop:true cancelled. 0 means nothing was pending — a recurring /loop cron is not cancelled by stop:true.
    */
   cancelledWakeups?: number;
+  /**
+   * True when the turn ends after this call, if it was the model's only tool call
+   */
+  endsTurnWhenAlone?: boolean;
 }
 ```
 

@@ -1,6 +1,6 @@
 # Agent 提示词拆分组装与规范化归档
 
-从 10 个官方产品仓库及 2 个第三方参考仓库，按统一规范拆分抽取**系统提示词、工具契约（含入参/出参模型）、内置 Subagent（提示词与工具配置）、MCP 协议与服务端指令、内置 Skill 及其配套 Python/Shell/JS 脚本**，并在每个 Harness 根目录生成可机读的组装协议 `assembly.md` 与 CLI 组装预览器。
+从 11 个官方产品仓库及 2 个第三方参考仓库，按统一规范拆分抽取**系统提示词、工具契约（含入参/出参模型）、内置 Subagent（提示词与工具配置）、MCP 协议与服务端指令、内置 Skill 及其配套 Python/Shell/JS 脚本**，并在每个 Harness 根目录生成可机读的组装协议 `assembly.md` 与 CLI 组装预览器。
 
 上游核心实现源码仅作为静态解析依据，不复制到结果目录；除 `skills/` 作用域内白名单配套脚本与资源外，其余所有目录严格限制为 `.md` 文件。`archive/INDEX.md`（`format_version: 2`）保存全部来源、提交 SHA 与文件哈希元数据，`archive/README.md` 为总索引入口。
 
@@ -72,10 +72,11 @@ archive/<Vendor>/<harness>/
 
 ## 阅读指南与安全边界
 
-- **工具入参/出参标准化**：[tool_schema.py](prompt_archive/tool_schema.py) 将 Rust `JsonSchema`、`Zod`、`TypeBox`、`DeepSeek DSL`、`@google/genai` `FunctionDeclaration` 以及 JSONSchema 快照统一渲染为 4 节模板（`1. Description`、`2. Input Schema` 规范表 + 原始契约折叠块、`3. Output / Return Contract` 区分 `output_schema` / `llmContent` / `returnDisplay` 等语义、`4. Runtime Guidance & Variants`）。
-- **互斥模式不混拼**：ZCode、Grok、MiMo、MiniMax 的互斥场景均拆分为独立文件（不再拼接为单文件）；第三方参考库中不具备权威拼接顺序的切片以组件/片段形式分别保存，完整快照（如 Claude Code、Antigravity、Grok Bot）则剥离内联工具并留下 `<!-- slot: ... -->` 插槽标记。
+- **工具入参/出参标准化**：[tool_schema.py](prompt_archive/tool_schema.py) 将 Rust `JsonSchema`、`Zod`、`TypeBox`、`DeepSeek DSL`、`@google/genai` `FunctionDeclaration`、Pydantic 参数模型（Mistral Vibe）以及 JSONSchema 快照统一渲染为 4 节模板（`1. Description`、`2. Input Schema` 规范表 + 原始契约折叠块、`3. Output / Return Contract` 区分 `output_schema` / `llmContent` / `returnDisplay` 等语义、`4. Runtime Guidance & Variants`）。
+- **互斥模式不混拼**：ZCode、Grok、MiMo、MiniMax 的互斥场景均拆分为独立文件（不再拼接为单文件）；Mistral Vibe 的产品提示词变体（`cli.md` 及其日期版本）同样一次只启用其一，按变体分文件保存；第三方参考库中不具备权威拼接顺序的切片以组件/片段形式分别保存，完整快照（如 Claude Code、Antigravity、Grok Bot）则剥离内联工具并留下 `<!-- slot: ... -->` 插槽标记。
 - **Skill 脚本迁移边界**：[skills.py](prompt_archive/skills.py) 仅在受控的内置 Skill 根目录内迁移 `.py`、`.sh`、`.ps1`、`.js`/`.cjs`/`.mjs` 等伴随脚本及 `references/`、`assets/` 资源，同时过滤 `test/fixtures/`、`*.test.*`、`*.spec.*` 及 Harness 运行时核心业务代码；非 `skills/` 目录仍强制纯 `.md` 校验。
 - **直接解包与第三方许可边界**：`Anthropic/claude-code` 已移除对 `Piebald-AI/claude-code-system-prompts` 仓库的依赖，改为由 [claude_code_npm.py](prompt_archive/claude_code_npm.py) 直接静态解析 `@anthropic-ai/claude-code` 的 `sdk-tools.d.ts` 及 `linux-x64` ELF `.bun` 段内嵌 JS（仅读取字节与 SHA 校验，从不执行二进制），并以 `primary: true` 作为该 Harness README 的主来源，社区快照降级为补充来源；其余来自 `asgeirtj` 并入各官方厂商目录的文本及脚本亦保留各自来源声明与固定提交溯源，使用前请核对对应上游许可条款。
+- **Python 上游只解析不导入**：[pystatic.py](prompt_archive/pystatic.py) 以 `ast.parse` 构建语法树来读取 Mistral Vibe 的 Python 源码（类定义、参数模型、模块常量与 f-string 占位符），从不导入或执行上游代码；跨模块继承的 `BaseTool` 参数/结果模型通过内建工具目录的 import 图解析。
 
 ## 上游变化和 CI
 

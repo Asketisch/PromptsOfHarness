@@ -1,8 +1,10 @@
 ---
 tool: McpTaskCheck
 harness: claude-code
-source_path: Anthropic/claude-code/claude-code-fable-5.1.md
+source_path: Anthropic/claude-code/claude-code-cloud-fable-5.2.md
 evidence_paths:
+  - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
+  - Anthropic/claude-code/claude-code-desktop-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -20,6 +22,8 @@ evidence_paths:
 schema_origin: json-schema-snapshot
 output_contract: unstructured-text
 models:
+  - cloud-fable-5.2
+  - desktop-fable-5.2
   - fable-5.1
   - fable-5.2
   - fable-5

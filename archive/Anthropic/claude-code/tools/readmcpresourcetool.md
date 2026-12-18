@@ -4,7 +4,6 @@ harness: claude-code
 source_path: package/sdk-tools.d.ts
 evidence_paths:
   - package/sdk-tools.d.ts
-  - Anthropic/claude-code/claude-code-cloud-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.1.md
   - Anthropic/claude-code/claude-code-fable-5.2.md
   - Anthropic/claude-code/claude-code-fable-5.md
@@ -22,7 +21,6 @@ evidence_paths:
 schema_origin: sdk-tools-dts
 output_contract: structured-output-schema
 models:
-  - cloud-fable-5.2
   - fable-5.1
   - fable-5.2
   - fable-5
@@ -47,7 +45,7 @@ models:
 
 Official `@anthropic-ai/claude-code` schema `ReadMcpResourceInput` / `ReadMcpResourceOutput`.
 
-### cloud-fable-5.2
+### fable-5.1
 
 Reads a specific resource from an MCP server, identified by server name and resource URI.
 

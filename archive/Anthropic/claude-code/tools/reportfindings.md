@@ -104,6 +104,10 @@ export interface ReportFindingsInput {
      */
     severity?: "important" | "pre_existing" | "nit";
     /**
+     * Set ONLY when the review instructions ask for it
+     */
+    branch?: string;
+    /**
      * Set when a verify pass ran; absent on inline-only reviews
      */
     verdict?: "CONFIRMED" | "PLAUSIBLE";
@@ -168,6 +172,10 @@ export interface ReportFindingsOutput {
      * Set when the review instructions ask for it. important: a bug the change adds or makes worse; pre_existing: a bug that was there before the change; nit: a minor issue
      */
     severity?: "important" | "pre_existing" | "nit";
+    /**
+     * Set ONLY when the review instructions ask for it
+     */
+    branch?: string;
     /**
      * Set when a verify pass ran; absent on inline-only reviews
      */

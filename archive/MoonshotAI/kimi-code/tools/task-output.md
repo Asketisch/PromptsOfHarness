@@ -1,11 +1,11 @@
 ---
 tool: task-output
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/task/task-output/task-output.md
+source_path: packages/agent-core-v2/src/features/task/tools/task-output/task-output.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/task/task-output/task-output.md
-  - packages/agent-core-v2/src/agent/tools/task/task-output/task-output.ts
-  - packages/agent-core-v2/src/agent/tools/task/task-output/taskOutputTool.ts
+  - packages/agent-core-v2/src/features/task/tools/task-output/task-output.md
+  - packages/agent-core-v2/src/features/task/tools/task-output/task-output.ts
+  - packages/agent-core-v2/src/features/task/tools/task-output/taskOutputTool.ts
 schema_origin: markdown-and-zod
 output_contract: tool-result-with-metadata
 ---

@@ -75,7 +75,7 @@ Query forms:
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `query` | `string` | Yes | `-` | Query to find deferred tools. Use "select:<tool_name>" for direct selection, or keywords to search. |
-| `max_results` | `number` | Yes | `-` | Maximum number of results to return (default: 5) |
+| `max_results` | `number` | No | `-` | Maximum number of results to return (default: 5) |
 
 <details>
 <summary>Raw Input Schema / Source Contract</summary>
@@ -96,8 +96,7 @@ Query forms:
     }
   },
   "required": [
-    "query",
-    "max_results"
+    "query"
   ],
   "additionalProperties": false
 }

@@ -1,12 +1,14 @@
 """Extract built-in subagents into paired `subagents/<slug>/{prompt.md,tool-config.md}` files."""
 from __future__ import annotations
 
+import ast
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import PurePosixPath
 import re
 import tomllib
 
+from . import pystatic
 from .common import (
     JS_STRING_RE,
     decode_js_string,
@@ -58,6 +60,38 @@ def _split_csv_or_list(value: object) -> list[str] | str | None:
     if text.startswith('All tools except '):
         return text
     return [part.strip() for part in text.split(',') if part.strip()]
+
+
+def _vibe_enum_values(source: str, class_name: str) -> dict[str, str]:
+    """Map the members of a `StrEnum` to their values.
+
+    `StrEnum` members declared with `auto()` carry the lowercased member name
+    as their value, which is what the runtime writes into configuration files.
+    """
+    result: dict[str, str] = {}
+    class_def = pystatic.class_definitions(source).get(class_name)
+    if class_def is None:
+        return result
+    for node in class_def.body:
+        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
+            continue
+        target = node.targets[0]
+        if not isinstance(target, ast.Name):
+            continue
+        if isinstance(node.value, ast.Call) and ast.unparse(node.value.func) == 'auto':
+            result[target.id] = target.id.lower()
+        elif isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+            result[target.id] = node.value.value
+    return result
+
+
+def _vibe_resolve_ref(expression: str, enum_values: dict[str, str]) -> str:
+    """Resolve `Enum.MEMBER` references to the member's value."""
+    text = expression.strip()
+    if '.' in text:
+        member = text.rsplit('.', 1)[1]
+        return enum_values.get(member, member)
+    return enum_values.get(text, text)
 
 
 def _render_subagent_pair(spec: SubagentSpec) -> list[dict]:
@@ -824,6 +858,108 @@ def _extract_leaks(read_blob: Reader, paths: list[str]) -> list[dict]:
     return records
 
 
+def _extract_mistral_vibe(read_blob: Reader) -> list[dict]:
+    """Extract the built-in Vibe agent profiles from their Python definitions."""
+    models_path = 'vibe/core/agents/models.py'
+    enums_path = 'vibe/agents.py'
+    source = read_utf8(read_blob, models_path)
+    if not source:
+        return []
+    enum_source = read_utf8(read_blob, enums_path)
+
+    enum_values: dict[str, str] = {}
+    for enum_name in ('BuiltinAgentName', 'AgentType', 'AgentSafety'):
+        enum_values.update(_vibe_enum_values(source, enum_name))
+    enum_values.update(_vibe_enum_values(enum_source, 'AgentType'))
+    enum_values.update(_vibe_enum_values(enum_source, 'AgentSafety'))
+
+    assignments = pystatic.module_assignments(source)
+    builtin = assignments.get('BUILTIN_AGENTS')
+    entries: list[tuple[str, str]] = []
+    if isinstance(builtin, ast.Dict):
+        for key, value in zip(builtin.keys, builtin.values):
+            if isinstance(key, ast.Attribute) and isinstance(value, ast.Name):
+                member = key.attr
+                entries.append((enum_values.get(member, member.lower()), value.id))
+
+    specs: list[SubagentSpec] = []
+    for agent_slug, variable in entries:
+        node = assignments.get(variable)
+        if not isinstance(node, ast.Call) or ast.unparse(node.func) != 'AgentProfile':
+            continue
+        keywords = {kw.arg: kw.value for kw in node.keywords if kw.arg}
+        positional = list(node.args)
+
+        def pick(index: int, keyword: str) -> ast.AST | None:
+            if len(positional) > index:
+                return positional[index]
+            return keywords.get(keyword)
+
+        name_node = pick(0, 'name')
+        display_node = pick(1, 'display_name')
+        description_node = pick(2, 'description')
+        safety_node = pick(3, 'safety')
+        type_node = pick(4, 'agent_type')
+        overrides_node = pick(5, 'overrides')
+
+        if name_node is None:
+            continue
+        name = _vibe_resolve_ref(ast.unparse(name_node), enum_values)
+        display_name = (
+            pystatic.literal_text(display_node) if display_node is not None else name
+        )
+        description = pystatic.literal_text(description_node) if description_node is not None else ''
+        safety = _vibe_resolve_ref(ast.unparse(safety_node), enum_values) if safety_node is not None else ''
+        agent_type = _vibe_resolve_ref(ast.unparse(type_node), enum_values) if type_node is not None else 'agent'
+
+        overrides: dict[str, object] = {}
+        if overrides_node is not None:
+            try:
+                loaded = ast.literal_eval(overrides_node)
+            except (ValueError, SyntaxError):
+                loaded = None
+            if isinstance(loaded, dict):
+                overrides = loaded
+
+        prompt_id = overrides.get('system_prompt_id')
+        prompt_body = ''
+        prompt_path = ''
+        if isinstance(prompt_id, str):
+            candidate = f'vibe/core/prompts/{prompt_id}.md'
+            body = read_utf8(read_blob, candidate)
+            if body.strip():
+                prompt_body = body.strip()
+                prompt_path = candidate
+
+        enabled_tools = overrides.get('enabled_tools')
+        tools = [str(item) for item in enabled_tools] if isinstance(enabled_tools, list) else None
+
+        notes = [
+            f'- 内置 agent profile 名称：`{name}`；安全等级：`{safety}`；类型：`{agent_type}`。',
+            '- 内置 profile 定义在 `vibe/core/agents/models.py`，由 `vibe/core/agents/registry.py` 负责发现与覆盖。',
+        ]
+        if prompt_path:
+            notes.append(f'- 该 profile 的系统提示词由 `system_prompt_id: "{prompt_id}"` 指向 `{prompt_path}`。')
+        if agent_type == 'subagent':
+            notes.append('- 子代理由 `task` 工具派生，默认允许的子代理为 `explore`（`TaskToolConfig.allowlist`）。')
+
+        specs.append(SubagentSpec(
+            slug=slugify(agent_slug),
+            name=display_name or agent_slug,
+            harness='mistral-vibe',
+            source_path=models_path,
+            description=description.strip(),
+            prompt_body=prompt_body,
+            evidence_paths=[path for path in (prompt_path, enums_path) if path],
+            tools=tools,
+            read_only=(agent_type == 'subagent'),
+            mode=f'builtin-{agent_type}',
+            extra_config={'agent': agent_slug, 'safety': safety},
+            notes=notes,
+        ))
+    return [rec for s in specs for rec in _render_subagent_pair(s)]
+
+
 def extract_subagents(source_id: str, read_blob: Reader, paths: list[str]) -> list[dict]:
     """Extract built-in subagent prompt and tool-config pairs across supported harnesses."""
     handlers = {
@@ -838,6 +974,7 @@ def extract_subagents(source_id: str, read_blob: Reader, paths: list[str]) -> li
         'minimax-code': lambda: _extract_minimax(read_blob),
         'step-code': lambda: _extract_step(read_blob, paths),
         'system-prompts-leaks': lambda: _extract_leaks(read_blob, paths),
+        'mistral-vibe': lambda: _extract_mistral_vibe(read_blob),
     }
     fn = handlers.get(source_id)
     return fn() if fn else []

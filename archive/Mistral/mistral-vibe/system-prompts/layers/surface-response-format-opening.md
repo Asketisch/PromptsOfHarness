@@ -1,0 +1,1 @@
+**Response format.** Default to concise prose. Use structure only when it makes the answer easier to read, such as a hierarchy, a comparison or a multi-step flow.

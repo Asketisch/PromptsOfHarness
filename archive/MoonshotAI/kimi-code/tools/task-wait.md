@@ -1,12 +1,12 @@
 ---
 tool: task-wait
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/task/task-wait/task-wait.md
+source_path: packages/agent-core-v2/src/features/task/tools/task-wait/task-wait.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/task/task-wait/task-wait.md
-  - packages/agent-core-v2/src/agent/tools/task/task-wait/flag.ts
-  - packages/agent-core-v2/src/agent/tools/task/task-wait/task-wait.ts
-  - packages/agent-core-v2/src/agent/tools/task/task-wait/taskWaitTool.ts
+  - packages/agent-core-v2/src/features/task/tools/task-wait/task-wait.md
+  - packages/agent-core-v2/src/features/task/tools/task-wait/flag.ts
+  - packages/agent-core-v2/src/features/task/tools/task-wait/task-wait.ts
+  - packages/agent-core-v2/src/features/task/tools/task-wait/taskWaitTool.ts
 schema_origin: markdown-and-zod
 output_contract: tool-result-with-metadata
 ---

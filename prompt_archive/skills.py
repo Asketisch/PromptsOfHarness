@@ -71,6 +71,13 @@ SKILL_ROOTS: dict[str, tuple[SkillRootSpec, ...]] = {
             dest_prefix='dynamic-resources/',
         ),
     ),
+    'mistral-vibe': (
+        SkillRootSpec('vibe/plugins/builtins/vibe/skills/', dest_prefix='builtin-vibe/'),
+        SkillRootSpec('vibe/plugins/cli/vibe-cli/skills/', dest_prefix='builtin-vibe-cli/'),
+        SkillRootSpec('vibe/plugins/cli/herdr/skills/', dest_prefix='builtin-herdr/'),
+        SkillRootSpec('.vibe/skills/', dest_prefix='repo-vibe/'),
+        SkillRootSpec('.agents/skills/', dest_prefix='repo-agents/'),
+    ),
     'system-prompts-leaks': (
         SkillRootSpec('Anthropic/claude-code/skills/', target=('Anthropic', 'claude-code')),
         SkillRootSpec('Anthropic/claude-design/skills/', target=('Anthropic', 'claude-design')),

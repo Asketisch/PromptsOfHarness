@@ -28,6 +28,7 @@ Dynamically built via `[
 | `in_place` | `boolean` | No | `-` | --in-place (prepare): fix in the user's own checkout of the PR head branch — foreground, nothing ever discarded (attended unless prepared with autonomous: true and authorCanPush: true). |
 | `auto_workspace` | `boolean` | No | `-` | --auto-workspace (prepare): automatically select in-place in a clean PR linked worktree (or attachable detached HEAD) or fall back to an isolated worktree inside the session workspace. |
 | `watch` | `boolean` | No | `-` | --watch (prepare, with --in-place or --auto-workspace): record consent for scheduled rounds. |
+| `strict` | `boolean` | No | `-` | --strict (prepare): require full-PR audits and real-environment verification without changing approval mode. |
 | `autonomous` | `boolean` | No | `-` | --autonomous (prepare): authorize autonomous execution without per-round prompts (requires authorCanPush === true). |
 | `task` | `string` | No | `-` | The round's task id (snapshot, ci-log, push, sync, reply, rerun, round-begin, round-finish): --task. |
 | `run_id` | `string` | No | `-` | The workflow run id (ci-log, rerun). |
@@ -87,6 +88,11 @@ Dynamically built via `[
             type: 'boolean',
             description:
               '--watch (prepare, with --in-place or --auto-workspace): record consent for scheduled rounds.',
+          },
+          strict: {
+            type: 'boolean',
+            description:
+              '--strict (prepare): require full-PR audits and real-environment verification without changing approval mode.',
           },
           autonomous: {
             type: 'boolean',

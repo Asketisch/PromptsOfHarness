@@ -3,7 +3,7 @@ harness: claude-code
 vendor: Anthropic
 kind: third-party
 source_repo: "https://github.com/anthropics/claude-code"
-commit: npm-2.1.347-e8d3c5d59c80
+commit: npm-2.1.352-340c3de33557
 message_role: system
 injection_order:
   - system_prompt
@@ -15,8 +15,8 @@ injection_order:
 
 # `Anthropic / claude-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/anthropics/claude-code` (`npm-2.1.347-e8d3c5d59c80`)
-- **Merged Additional Sources**: `https://github.com/asgeirtj/system_prompts_leaks` (`77abb3399f95`)
+- **Source Kind**: `third-party` · `https://github.com/anthropics/claude-code` (`npm-2.1.352-340c3de33557`)
+- **Merged Additional Sources**: `https://github.com/asgeirtj/system_prompts_leaks` (`b57717ff367f`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot: single long `system` prompt embeds `## Agents`, `## MCP Server Instructions`, `## Skills`, auto-mode note, date, then `# Tools` XML/JSONSchema definitions.
 
@@ -39,9 +39,9 @@ flowchart TD
 | ---: | --- | --- | --- | --- | --- |
 | 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (57) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (18) | `## Agents` summary list in system prompt; `agents/*.md` defines prompt & tool policy |
-| 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (38) | Per-server instructions in `## MCP Server Instructions` + `mcp__*` tool schemas |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (761) | `## Skills` trigger list in system prompt; `Skill` tool loads `SKILL.md` |
-| 5 | `tools` | `inline-# Tools-JSONSchema / API tools` | eager core tools + deferred MCP via `ToolSearch` | `tools/` (66) | Function definitions & parameter schemas |
+| 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (35) | Per-server instructions in `## MCP Server Instructions` + `mcp__*` tool schemas |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (780) | `## Skills` trigger list in system prompt; `Skill` tool loads `SKILL.md` |
+| 5 | `tools` | `inline-# Tools-JSONSchema / API tools` | eager core tools + deferred MCP via `ToolSearch` | `tools/` (67) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown
 

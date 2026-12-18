@@ -1,13 +1,13 @@
 ---
 tool: agent
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/agent/agent-background-disabled.md
+source_path: packages/agent-core-v2/src/features/subagent/tools/agent/agent-background-disabled.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/agent/agent-background-disabled.md
-  - packages/agent-core-v2/src/agent/tools/agent/agent-background-enabled.md
-  - packages/agent-core-v2/src/agent/tools/agent/agent.md
-  - packages/agent-core-v2/src/agent/tools/agent/agent.ts
-  - packages/agent-core-v2/src/agent/tools/agent/agentTool.ts
+  - packages/agent-core-v2/src/features/subagent/tools/agent/agent-background-disabled.md
+  - packages/agent-core-v2/src/features/subagent/tools/agent/agent-background-enabled.md
+  - packages/agent-core-v2/src/features/subagent/tools/agent/agent.md
+  - packages/agent-core-v2/src/features/subagent/tools/agent/agent.ts
+  - packages/agent-core-v2/src/features/subagent/tools/agent/agentTool.ts
 schema_origin: markdown-and-zod
 output_contract: structured-and-rendered
 ---

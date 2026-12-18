@@ -21,7 +21,7 @@ Official `@anthropic-ai/claude-code` schema `GlobInput` / `GlobOutput`.
 
 ### cloud-fable-5.2
 
-Fast file pattern matching. Supports glob patterns like "**/*.js" or "src/**/*.ts". Returns matching file paths sorted by modification time.
+Fast file pattern matching. Supports glob patterns like "**/*.js" or "src/**/*.ts". Returns matching file paths sorted by modification time, oldest first.
 
 ## 2. Input Schema（入参）
 

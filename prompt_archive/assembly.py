@@ -194,6 +194,30 @@ HARNESS_SPECS: dict[str, HarnessAssemblySpec] = {
             '`core/skills.ts` injects readable skills section in core prompt builder',
         ),
     ),
+    'mistral-vibe': HarnessAssemblySpec(
+        message_role='system',
+        cache_boundary='`vibe/app_server/_runtime.py` builds one `system` message: product prompt variant -> client-surface block -> Rust core guidance/sections -> project context -> AGENTS.md docs; tool schemas travel beside it.',
+        tools_injection='Pydantic argument models rendered as JSON Schema by `BaseTool.get_parameters()`; model-visible description comes from the sibling `prompts/<tool>.md` file, falling back to the class-level `description`.',
+        mcp_injection='MCP servers are configured in the host config (`MCPServer` = stdio/http/streamable-http + `MCPOAuth`); `MCPRegistry` discovers them and builds proxy tool classes named `<alias>_<tool>`. No MCP system-prompt fragment exists.',
+        skill_injection='`SkillManager` discovers `<dir>/<name>/SKILL.md`; the Rust core renders `## Available Skills` plus a `## Skill catalog` of name/description pairs, and the `skill` tool loads the body on demand.',
+        subagent_injection='`BUILTIN_AGENTS` in `vibe/core/agents/models.py` defines `default` and the read-only `explore` subagent; the `task` tool spawns `explore` by default.',
+        evidence_paths=(
+            'vibe/app_server/_runtime.py',
+            'vibe/app_server/_surface_instructions.py',
+            'vibe/core/prompts/__init__.py',
+            'vibe/core/tools/base.py',
+            'vibe/core/tools/mcp/registry.py',
+            'vibe/core/skills/manager.py',
+            'vibe/core/agents/models.py',
+            'harness/core/src/core/prompt/default_prompts.json',
+        ),
+        slots=_std_slots(
+            'system', 'pydantic-json-schema tool schemas', 'eager per session (tool set resolved at startup)',
+            'MCP proxy tools `<alias>_<tool>`; per-server `prompt` field appended as a hint, no MCP prompt section',
+            'Built-in `explore` subagent advertised through the `task` tool and the agent catalog',
+            'Rust core renders `## Available Skills` + `## Skill catalog`; `skill` tool loads `SKILL.md`',
+        ),
+    ),
     'claude-code': HarnessAssemblySpec(
         message_role='system',
         cache_boundary='Third-party snapshot: single long `system` prompt embeds `## Agents`, `## MCP Server Instructions`, `## Skills`, auto-mode note, date, then `# Tools` XML/JSONSchema definitions.',
@@ -443,6 +467,27 @@ def extract_mcp_protocols(source_id: str, read_blob: Reader, paths: list[str]) -
                 '',
             ]),
             'description': 'Step Code MCP 环境变量白名单与凭据注入机制。',
+        }]
+    if source_id == 'mistral-vibe' and 'vibe/core/tools/mcp/registry.py' in files:
+        p = 'vibe/core/tools/mcp/registry.py'
+        naming = 'harness/runtimes/python/python/mistralai_vibe_local_harness/vibe/_mcp_naming.py'
+        return [{
+            'category': 'mcp', 'name': 'mcp-protocol', 'rel_path': 'protocol.md',
+            'source_path': p,
+            'text': '\n'.join([
+                '# Mistral Vibe MCP Protocol & Tool Naming',
+                '',
+                '- MCP servers are declared in the host config as `MCPServer` (stdio / http / streamable-http) with optional `MCPOAuth`; each entry carries a `name` alias, an optional `prompt` usage hint, and a `disabled` / `disabled_tools` filter.',
+                '- `MCPRegistry` resolves authorization, caches the raw remote descriptors (`LegacyMCPDescriptorCache`) and builds one proxy tool class per remote tool.',
+                '- Legacy path: the published name is `<alias>_<remote_tool>` and the description is `[<alias>] ` + the remote description + `\\nHint: <server prompt>`.',
+                '- Unified Harness path: `mcp_tool_config_name(server_name, remote_name)` yields `<server>_<remote>`; the server `prompt` becomes the whole tool-group description.',
+                '- There is no MCP system-prompt fragment. The only MCP mention in the product prompt is the instruction-hierarchy line `Skills / MCP output`, which ranks MCP output below user messages and AGENTS.md.',
+                '- `ToolManager._integrate_mcp_async` merges the discovered tools into the session tool set; `suspend_mcp` withdraws a source or a single remote tool.',
+                '',
+                f'Evidence: `{p}`, `{naming}`',
+                '',
+            ]),
+            'description': 'Mistral Vibe MCP 服务器发现、工具命名与描述拼接协议。',
         }]
     if source_id == 'gemini-cli' and 'packages/core/src/prompts/mcp-prompts.ts' in files:
         p = 'packages/core/src/prompts/mcp-prompts.ts'

@@ -36,7 +36,6 @@ evidence_paths:
   - snapshots/session/product-subagent-oar/tool-schemas.expected.json
   - snapshots/session/product-subagent-result-diagnostic/tool-schemas.expected.json
   - snapshots/session/pty-tools-sandbox-backend/tool-schemas.expected.json
-  - snapshots/session/ralph-loop/tool-schemas.expected.json
   - snapshots/session/session-list-tools/tool-schemas.expected.json
   - snapshots/session/session-query-spill/tool-schemas.expected.json
   - snapshots/session/subagent-acp-diagnostic/tool-schemas.expected.json
@@ -49,6 +48,7 @@ evidence_paths:
   - snapshots/session/timeline-plan/tool-schemas.expected.json
   - snapshots/session/web-fetch/tool-schemas.expected.json
   - snapshots/session/workspace-dependencies/tool-schemas.expected.json
+  - snapshots/session/worktree-change-host/tool-schemas.expected.json
   - snapshots/session/worktree/tool-schemas.expected.json
 schema_origin: dsl
 output_contract: unstructured-text
@@ -162,8 +162,6 @@ Create a persisted goal that keeps this session working across automatic continu
 
 - Included in initial session snapshot `snapshots/session/pty-tools-sandbox-backend/tool-schemas.expected.json`.
 
-- Included in initial session snapshot `snapshots/session/ralph-loop/tool-schemas.expected.json`.
-
 - Included in initial session snapshot `snapshots/session/session-list-tools/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/session-query-spill/tool-schemas.expected.json`.
@@ -187,5 +185,7 @@ Create a persisted goal that keeps this session working across automatic continu
 - Included in initial session snapshot `snapshots/session/web-fetch/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/workspace-dependencies/tool-schemas.expected.json`.
+
+- Included in initial session snapshot `snapshots/session/worktree-change-host/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/worktree/tool-schemas.expected.json`.

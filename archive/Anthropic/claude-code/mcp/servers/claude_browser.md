@@ -98,8 +98,8 @@ Mouse/keyboard automation in the Browser pane. Clicks accept either `coordinate`
     "duration": {
       "type": "number",
       "minimum": 0,
-      "maximum": 10,
-      "description": "The number of seconds to wait. Required for `wait`. Maximum 10 seconds."
+      "maximum": 30,
+      "description": "Seconds to wait, at most 10. Required for `wait`, but not with an until_ field, where it is the longest wait: at most 30, the default."
     },
     "scroll_direction": {
       "type": "string",
@@ -144,11 +144,27 @@ Mouse/keyboard automation in the Browser pane. Clicks accept either `coordinate`
       "description": "Number of times to repeat the key sequence. Only applicable for `key` action. Must be a positive integer between 1 and 100. Default is 1. Useful for navigation tasks like pressing arrow keys multiple times."
     },
     "ref": {
-      "description": "Element reference ID from read_page or find tools (e.g., "ref_1", "ref_2"). Required for `scroll_to` action. Can be used as alternative to `coordinate` for click actions.",
+      "description": "Element reference ID from read_page or find tools (e.g., "ref_38", "ref_412877"). Required for `scroll_to` action. Can be used as alternative to `coordinate` for click actions.",
       "type": "string"
     },
     "modifiers": {
       "description": "Modifier keys for click actions. Supports: "ctrl", "shift", "alt", "cmd" (or "meta"), "win" (or "windows"). Can be combined with "+" (e.g., "ctrl+shift", "cmd+alt"). Optional.",
+      "type": "string"
+    },
+    "serverId": {
+      "description": "To take a screenshot of an artifact you published or opened: its serverId from preview_list.",
+      "type": "string"
+    },
+    "until_text": {
+      "description": "For `wait`: end once the page shows this text, e.g. "Order placed". Use an until_ field rather than a guessed duration when you know what will change. If it is not met in time, a browser_batch stops before its next action. Text in frames and form fields is not seen.",
+      "type": "string"
+    },
+    "until_text_gone": {
+      "description": "For `wait`: end once this text is gone, e.g. "Loading".",
+      "type": "string"
+    },
+    "until_url": {
+      "description": "For `wait`: end once the tab's address contains this.",
       "type": "string"
     },
     "action_summary": {
@@ -158,6 +174,51 @@ Mouse/keyboard automation in the Browser pane. Clicks accept either `coordinate`
   },
   "required": [
     "action"
+  ],
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```
+
+#### `mcp__Claude_Browser__file_upload`
+
+Set one local file, 10 MB at most, on the file input identified by `ref`; give its absolute path in `paths`. File inputs are often hidden: call find with the query `type="file"` to get the ref. Don't click file inputs or upload buttons instead: that opens an OS file picker you cannot see.
+
+```yaml
+{
+  "type": "object",
+  "properties": {
+    "origin": {
+      "description": "Exact origin of the page you mean to upload to (e.g., "https://mail.example.com"); refused if the tab is on another.",
+      "type": "string"
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "One absolute path, in an array."
+    },
+    "ref": {
+      "description": "Element reference ID of the file input from read_page or find (e.g., "ref_1").",
+      "type": "string"
+    },
+    "tabId": {
+      "description": "Tab to act on within the preview context. Omit for the fronted tab; get ids from tabs_context.",
+      "type": "string"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": {}
+      },
+      "description": "Set by Claude Code from `paths` after it reads the file; do not set this yourself."
+    }
+  },
+  "required": [
+    "origin",
+    "ref"
   ],
   "$schema": "http://json-schema.org/draft-07/schema#"
 }
@@ -200,7 +261,7 @@ Set the value of a form element identified by `ref` (from read_page/find). Handl
       "type": "string"
     },
     "ref": {
-      "description": "Element reference ID from the read_page tool (e.g., "ref_1", "ref_2")",
+      "description": "Element reference ID from read_page or find tools (e.g., "ref_38", "ref_412877")",
       "type": "string"
     },
     "value": {
@@ -274,7 +335,7 @@ Execute JavaScript in the Browser pane's page for DEBUGGING and INSPECTION only.
 
 #### `mcp__Claude_Browser__navigate`
 
-Navigate the Browser pane to a URL, or go "back"/"forward" in history. If the Browser pane isn't open yet, this opens it at the URL (no dev server needed).
+Navigate the Browser pane to a URL, or go "back"/"forward" in history. If the Browser pane isn't open yet, this opens it at the URL (no dev server needed). A page of a site needs its full URL: a bare path is not resolved against the current site. A text file, or any file outside the project folder, opens for the user only: page tools can't reach it.
 
 ```yaml
 {
@@ -289,8 +350,11 @@ Navigate the Browser pane to a URL, or go "back"/"forward" in history. If the Br
       "type": "string"
     },
     "force": {
-      "description": "If the page shows a "Leave site?" dialog because of unsaved changes, discard those changes and navigate anyway. Defaults to false.",
+      "description": "No effect here: the Browser pane shows no "Leave site?" dialog, so leaving a page discards what was typed into it. To keep that, use a new tab.",
       "type": "boolean"
+    },
+    "attestation": {
+      "description": "Leave out unless a Browser tool said the site needs it. "user_requested_site": the user asked for this specific site. "user_has_access_rights": the user said they have the right to access and use its content."
     }
   },
   "required": [
@@ -379,6 +443,9 @@ Set "runtimeExecutable" to the command (e.g. "npm"), "runtimeArgs" to the argume
     "url": {
       "description": "URL to open in the Browser pane without a dev server (instead of starting one by `name`).",
       "type": "string"
+    },
+    "attestation": {
+      "description": "Leave out unless a Browser tool said the site needs it. "user_requested_site": the user asked for this specific site. "user_has_access_rights": the user said they have the right to access and use its content."
     }
   },
   "$schema": "http://json-schema.org/draft-07/schema#"
@@ -500,6 +567,26 @@ Read the current page in the Browser pane as a YAML-style accessibility tree. Ea
 }
 ```
 
+#### `mcp__Claude_Browser__request_access`
+
+Ask the person to let a browser use a site in this session, for up to 24 hours; there is no scope to choose. Call this only when a browser tool says to, with the address it names, then retry that tool.
+
+```yaml
+{
+  "type": "object",
+  "properties": {
+    "url": {
+      "description": "The site to allow.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "url"
+  ],
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
+```
+
 #### `mcp__Claude_Browser__resize_window`
 
 Emulate a viewport size in the Browser pane tab. Presets: mobile (375x812), tablet (768x1024), or desktop, which clears the size emulation and returns the tab to the pane's own responsive size. Custom sizes need both width and height. An emulated size applies to that tab across reloads and navigation (scaled down to fit when it is larger than the pane): reset it with preset "desktop" as soon as you finish testing. The desktop app may also clear a size you set when your turn ends, so set it again in a later turn if you still need it. A size the user picked from the pane's own Viewport menu is theirs and stays until they or you change it; leave it unless they ask. colorScheme (light/dark) emulates prefers-color-scheme on that tab; it survives reloads and preset "desktop" does not touch it, but the pane re-syncs the tab to the app's light/dark theme when that theme changes or the pane reopens; local documents and static HTML previews always render light. The mobile preset (and any width < 768) also emulates a mobile device: Android Chrome user agent and 5 touch points, so pages detect a touch phone; your clicks still arrive as mouse clicks. Reload the page after switching so load-time device gates re-run.
@@ -560,7 +647,7 @@ Close one Browser pane tab. Closing the last tab closes the Browser pane itself 
 
 #### `mcp__Claude_Browser__tabs_context`
 
-List every Browser pane tab (origin only — titles are page-authored). Returns {browserOpen, tabs: [{tabId, origin, isActive}]} plus a line saying whether the pane is currently displayed or hidden (a hidden pane still works, but its page runs as a background page, so timing and performance numbers from it can be off; prefer `read_page` / `get_page_text` over screenshots while it is hidden). browserOpen is false (and tabs empty) until `preview_start` or `navigate` opens the pane, so you don't need to call this before opening it.
+List every Browser pane tab (origin only — titles are page-authored). Returns {browserOpen, tabs: [{tabId, origin, isActive}]} plus a line saying whether the pane is currently displayed or hidden (a hidden pane still works, but its page runs as a background page, so timing and performance numbers from it can be off; prefer `read_page` / `get_page_text` over screenshots while it is hidden). browserOpen is false (and tabs empty) until `preview_start` or `navigate` opens the pane, so you don't need to call this before opening it. A saved tab of the user's that has not been opened yet is left out.
 
 ```yaml
 {
@@ -589,7 +676,7 @@ Open a fresh blank Browser pane tab; returns the new tabId. Opens in the backgro
 
 #### `mcp__Claude_Browser__tabs_select`
 
-Front the given Browser pane tab. Background tabs keep running while you drive them, so front one only when the user should look — or for a page that pauses itself while hidden (e.g. a video player).
+Front the given Browser pane tab. Background tabs keep running while you drive them, so front one only when the user should look — or for a page that pauses itself while hidden (e.g. a video player). This picks the tab inside the Browser pane and does not bring the pane on screen: `mcp__ccd_view__show_pane` with pane "preview" does.
 
 ```yaml
 {

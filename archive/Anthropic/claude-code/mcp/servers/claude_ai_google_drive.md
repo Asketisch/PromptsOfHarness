@@ -520,6 +520,8 @@ Query terms & operators:
  - `folderProperties` (`'value' in folderProperties`): `'syncedComputer'`, `'syncFolder'`.
  - `followUp` (ops: `=`, `!=`): `'assignedcomments'` (aliases `'todos'`, `'actionitems'`), `'suggestions'`, `'any'`.
  - `properties`, `appProperties` (op: `has` with `{ key = '<name>' and value = '<value>' }`): exact match on public (`properties`) or app-private (`appProperties`) `appProperties` entries. Both `key` and `value` are required (use `''` for name-only properties).
+ - `labels` (`'labels/<labelId>' in labels`). IDs: `labels[].id`.
+ - `labels/<labelId>.<fieldId>` (ops: `=`, `!=`, `<`, `<=`, `>`, `>=`, `contains`, `in`, `is null`). IDs: `labels[].fields[].id`. Quote non-integers; dates `YYYY-MM-DD`; selection: choice IDs; multi-choice: `'<id>' in`.
  - `trashed` (ops: `=`, `!=`). `true` or `false` (default `false`).
 
 Other operators: `and`, `or`, `not`, `in`, `has`.

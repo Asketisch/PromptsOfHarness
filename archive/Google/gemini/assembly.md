@@ -3,7 +3,7 @@ harness: gemini
 vendor: Google
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: 77abb3399f95b1c4750784609bfb088cea909436
+commit: b57717ff367f0f988335ababa7c1078e0f6e5402
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Google / gemini` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`77abb3399f95`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`b57717ff367f`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot archive; see `system-prompts/` and upstream repository sources.
 

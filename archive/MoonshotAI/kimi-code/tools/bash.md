@@ -61,7 +61,7 @@ z.object({
       .positive()
       .default(DEFAULT_TIMEOUT_S)
       .describe(
-        `Optional timeout in seconds for the command to execute. Foreground default ${String(DEFAULT_TIMEOUT_S)}s, max ${String(MAX_TIMEOUT_S)}s. Background default ${String(DEFAULT_BACKGROUND_TIMEOUT_S)}s, max ${String(MAX_BACKGROUND_TIMEOUT_S)}s. Ignored for background commands when disable_timeout=true.`,
+        `Optional timeout in seconds for the command to execute. Foreground default ${String(DEFAULT_TIMEOUT_S)}s, max ${String(MAX_TIMEOUT_S)}s. Background commands have no timeout by default; pass timeout on a run_in_background command to set a custom background limit (max ${String(MAX_BACKGROUND_TIMEOUT_S)}s).`,
       )
       .optional(),
     description: z
@@ -78,7 +78,7 @@ z.object({
       .boolean()
       .optional()
       .describe(
-        'If true, do not apply a timeout to the command. Only applies when run_in_background is true.',
+        'If true, do not apply a timeout to a background command. Background commands already have no timeout by default, so this is only needed to override a configured timeout.',
       ),
   })
 ```

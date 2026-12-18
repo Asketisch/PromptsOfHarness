@@ -4,6 +4,7 @@ harness: deepseek-harness
 source_path: packages/experimental/tool-worktree/src/index.ts
 evidence_paths:
   - packages/experimental/tool-worktree/src/index.ts
+  - snapshots/session/worktree-change-host/tool-schemas.expected.json
   - snapshots/session/worktree/tool-schemas.expected.json
 schema_origin: dsl
 output_contract: structured-and-rendered
@@ -45,5 +46,7 @@ Change this session's working directory from the worktree it is in back to the c
 </details>
 
 ## 4. Runtime Guidance & Variants（运行时注入引导与模型变体）
+
+- Included in initial session snapshot `snapshots/session/worktree-change-host/tool-schemas.expected.json`.
 
 - Included in initial session snapshot `snapshots/session/worktree/tool-schemas.expected.json`.

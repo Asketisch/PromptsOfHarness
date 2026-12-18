@@ -694,7 +694,7 @@ Note: An empty JSON object `{}` represents zero matching items, not an error.
   "description": "Request message for ListDrafts RPC.",
   "properties": {
     "pageSize": {
-      "description": "Optional. The maximum number of drafts to return. If unspecified, defaults to 20. The maximum allowed value is 50.",
+      "description": "Optional. The maximum number of drafts to return. If unspecified or 0, defaults to 20. The maximum allowed value is 50.",
       "format": "int32",
       "type": "integer"
     },
@@ -910,7 +910,7 @@ Note: An empty JSON object `{}` represents zero matching items, not an error.
       "type": "boolean"
     },
     "pageSize": {
-      "description": "Optional. The maximum number of threads to return. If unspecified, defaults to 20. The maximum allowed value is 50.",
+      "description": "Optional. The maximum number of threads to return. If unspecified or 0, defaults to 20. The maximum allowed value is 50.",
       "format": "int32",
       "type": "integer"
     },

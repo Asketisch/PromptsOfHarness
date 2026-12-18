@@ -127,7 +127,7 @@ class ArchiveFixtures:
             "notes": ["Fixture provenance"],
         }
 
-    def run_archive(self, *sources):
+    def run_archive(self, *sources, real_extractors=False):
         config_file = self.config / "sources-test.json"
         config_file.write_text(json.dumps(sources), encoding="utf-8")
         stdout, stderr = StringIO(), StringIO()
@@ -141,6 +141,19 @@ class ArchiveFixtures:
             patch.object(assembled_b, "extract", return_value=[]),
             patch.object(assembled_c, "extract", return_value=[]),
         ):
+            code = archive.main([
+                "--sources-dir", str(self.sources),
+                "--config-dir", str(self.config),
+                "--output", str(self.output),
+            ])
+        return code, stderr.getvalue()
+
+    def run_archive_unpatched(self, *sources):
+        """Run the archive CLI with every source's own extractors."""
+        config_file = self.config / "sources-test.json"
+        config_file.write_text(json.dumps(sources), encoding="utf-8")
+        stdout, stderr = StringIO(), StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
             code = archive.main([
                 "--sources-dir", str(self.sources),
                 "--config-dir", str(self.config),
@@ -363,6 +376,50 @@ class ArchiveTests(ArchiveFixtures, unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("invalid primary flag", stderr)
         self.assertFalse(self.output.exists())
+
+
+class MistralVibeArchiveTests(ArchiveFixtures, unittest.TestCase):
+    """The Mistral Vibe source runs its real extractors, without the fixtures."""
+
+    def test_vibe_sources_are_extracted_into_the_vendor_directory(self):
+        self.make_repo("mistral-vibe", {
+            "vibe/core/prompts/cli.md": b"You are Mistral Vibe.\n",
+            "vibe/core/prompts/explore.md": b"You are a senior engineer.\n",
+            "vibe/core/tools/builtins/read_file.py": (
+                b"from pydantic import BaseModel, Field\n"
+                b"from vibe.core.tools.base import BaseTool, BaseToolConfig, BaseToolState\n\n\n"
+                b"class ReadFileArgs(BaseModel):\n"
+                b"    file_path: str = Field(description=\"The absolute path\")\n\n\n"
+                b"class ReadFileResult(BaseModel):\n"
+                b"    content: str\n\n\n"
+                b"class ReadFile(BaseTool[ReadFileArgs, ReadFileResult, BaseToolConfig, BaseToolState]):\n"
+                b"    pass\n"
+            ),
+            "vibe/core/tools/builtins/prompts/read_file.md": b"Read a file. Use absolute paths.\n",
+            "vibe/plugins/builtins/vibe/skills/vibe/SKILL.md": b"---\nname: vibe\n---\n\nBody.\n",
+        })
+        source = self.source(
+            "mistral-vibe",
+            self.rule("vibe/core/prompts/*.md"),
+            self.rule("vibe/core/tools/builtins/*.py", category="tool-definitions"),
+            self.rule("vibe/core/tools/builtins/prompts/*.md", category="tool-definitions"),
+            self.rule("vibe/plugins/builtins/vibe/skills/**", category="skills"),
+        )
+
+        code, stderr = self.run_archive_unpatched(source)
+
+        self.assertEqual(code, 0, stderr)
+        index = load_manifest((self.output / "INDEX.md").read_text(encoding="utf-8"))
+        entry, = [s for s in index["sources"] if s["id"] == "mistral-vibe"]
+        paths = {file["path"] for file in entry["files"]}
+        self.assertIn("TestVendor/mistral-vibe/system-prompts/cli.md", paths)
+        self.assertIn("TestVendor/mistral-vibe/tools/read_file.md", paths)
+        self.assertIn("TestVendor/mistral-vibe/skills/builtin-vibe/vibe/SKILL.md", paths)
+        tool = next(file for file in entry["files"] if file["path"].endswith("tools/read_file.md"))
+        self.assertEqual(tool["source_path"], "vibe/core/tools/builtins/read_file.py")
+        exported = self.output / tool["path"]
+        self.assertIn("Read a file. Use absolute paths.", exported.read_text(encoding="utf-8"))
+        self.assertIn("| `file_path` | `string` | Yes |", exported.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1 @@
+<system>A user message was removed here: the model provider rejected the request that carried it, for example because of an image it could not read.</system>

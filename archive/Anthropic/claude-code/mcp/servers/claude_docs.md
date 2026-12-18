@@ -1,7 +1,7 @@
 # MCP Server: `Claude_Docs`
 
 ### Claude_Docs
-Claude Docs: living docs you create and edit here. A docs skill your client lists → load it before any docs call — also before a `read`, comment or tab change on a claude.ai …/artifact/… link (the link is a doc; never web-fetch it). No docs skill or guide text loaded → `guide( items = ["topic.index"] )` alone before any docs call but a doc's birth. Make a doc here — not a local file, even when coding — only when the user asks for one, and make it FIRST: the turn's first tool call is its skeleton (title, byline, a `pending` block per section) — a reflex: send it before any search, file read, plan, `guide` or thinking it through; think once it is open — `batch( container = {"kind":"project","create":{"name":"<title>","doc":{"blocks":{"asof":{"type":"date","value":"<today>"},"me":{"type":"mention","user":"me"},"s1":{"type":"pending","intent":"Goals: the three outcomes this quarter commits to"},"s2":{…}},"markdown":"# <title>\n\n<?claude block asof?> · <?claude block me?>\n\n<?claude block s1?>\n\n<?claude block s2?>"}}}, batch = [] )` (`<?claude block k?>` ↔ `blocks.k`); its ack links the doc → `open` it with your Artifact tool (none → start your next message with the link, once); they're likely watching it fill — keep them posted in a short line naming what you're on (outline up; now `<topic>`); findings go in the doc, not chat; then `guide( items = ["topic.index"] )`, research, and fill each section: `replace` its pending id with `## <heading>` + body; end with one line + the link, never the document. Summoned by a doc comment (turn headed `[Artifact comment sent to Claude]`, `;thread=<root id>`): answer ONLY with a doc comment under that root (`create` an utterance, parent `<root id>`) — no artifact/platform comment tool: that relay thread is resolved and never reaches the doc; an edit asked there → `update` with `answering: "<root id>"`.
+Claude Docs: living docs you create and edit here. No guide text loaded → `guide( items = ["topic.index"] )` alone before any edit, comment, tab change or other docs call but a `read` or a doc's birth. A claude.ai …/artifact/… link may be a doc: `read( ref = {"object":"project","id":"<link>"} )`, never web-fetch it. Make a doc here — not a local file, even when coding — only when the user asks for one, and make it FIRST: the turn's first tool call is its skeleton (title, byline, a `pending` block per section) — a reflex: send it before any search, file read, plan, `guide` or thinking it through; think once it is open — `batch( batch = [], container = {"kind":"project","create":{"name":"<their title, or sentence case>","doc":{"blocks":{"asof":{"type":"date","value":"<today>"},"me":{"type":"mention","user":"me"},"s1":{"type":"pending","intent":"Goals: quarterly outcomes"},"s2":{…}},"markdown":"# <title>\n\n<?claude block asof?> · <?claude block me?>\n\n<?claude block s1?>\n\n<?claude block s2?>"}}} )` (`<?claude block k?>` ↔ `blocks.k`); its ack links the doc → `open` it with your Artifact tool (none → start your next message with the link, once); they're likely watching it fill — keep them posted in a short line naming what you're on (outline up; now `<topic>`); findings go in the doc, not chat; then `guide( items = ["topic.index"] )`, research, and fill each section: `replace` its pending id with `## <heading>` + body; end with one line + the link, never the document. Summoned by a doc comment (turn headed `[Artifact comment sent to Claude]`, `;thread=<root id>`): answer ONLY with a doc comment under that root (`create` an utterance, parent `<root id>`) — no artifact/platform comment tool: that relay thread is resolved and never reaches the doc; an edit asked there → `update` with `answering: "<root id>"`.
 
 #### `mcp__Claude_Docs__batch`
 
@@ -109,7 +109,7 @@ Create one object in a doc: a tab, its contents, a comment, an upload record.
 
 #### `mcp__Claude_Docs__delete`
 
-Delete one object from a doc: a tab or a comment. A doc keeps at least one tab (deleting its last refuses `last_tab`): to start over, rewrite that tab's contents with `update`, never delete and recreate the tab.
+Delete a tab, a comment, or a whole doc (restorable, unlike the app's Delete). A doc keeps at least one tab (deleting its last refuses `last_tab`): to start over, rewrite that tab's contents with `update`, never delete and recreate the tab. Delete a whole doc only when the user has asked to delete that doc.
 
 ```yaml
 {
@@ -250,7 +250,7 @@ Export one tab inline as base64: pdf, docx, html, text, markdown or notion (Noti
 
 #### `mcp__Claude_Docs__guide`
 
-Docs guides: topic.instructions repeats the server instructions. Read it only if your client dropped them. Also topic.`<name>`, refusal.`<code>`. After a doc's birth → ["topic.index"].
+Docs guides: topic.instructions repeats the server instructions. Read it only if your client dropped them. Also topic.`<name>`, refusal.`<code>`. After a doc's birth → ["topic.index"]. How to share, export or find a doc; Projects → ["topic.sharing"].
 
 ```yaml
 {
@@ -381,7 +381,7 @@ Read a doc (lists its tabs), a tab's contents, or a comment. A claude.ai/[code/]
 
 #### `mcp__Claude_Docs__update`
 
-Edit a tab's contents, rename a doc or tab, or change a stored value.
+Edit a tab's contents, rename a doc or tab, or change a stored value. Rename a doc only when asked to, not to change a link's text. It may be one the given doc links to: read its tabs' text to see links.
 
 ```yaml
 {

@@ -1,6 +1,7 @@
 """Unified static Tool IR extractor and standardized Markdown renderer across harnesses."""
 from __future__ import annotations
 
+import ast
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -8,6 +9,7 @@ import json
 from pathlib import PurePosixPath
 import re
 
+from . import pystatic
 from .common import (
     JS_STRING_RE,
     decode_js_string,
@@ -1153,6 +1155,318 @@ def _extract_pi_style_tools(harness: str, read_blob: Reader, paths: list[str]) -
     return specs
 
 
+# ---------------------------------------------------------------------------
+# Mistral Vibe: Python `BaseTool` subclasses with Pydantic argument models
+# ---------------------------------------------------------------------------
+
+VIBE_TOOLS_DIR = 'vibe/core/tools/builtins/'
+VIBE_PROMPT_DIR = VIBE_TOOLS_DIR + 'prompts/'
+VIBE_HARNESS = 'mistral-vibe'
+
+PY_TYPE_NAMES = {
+    'str': 'string', 'int': 'number', 'float': 'number', 'bool': 'boolean',
+    'list': 'array', 'dict': 'object', 'tuple': 'array', 'set': 'array',
+    'ToolPath': 'string', 'StrictBool': 'boolean', 'StrictInt': 'number',
+    'StrictStr': 'string', 'Any': 'any', 'None': 'null',
+}
+PY_LITERAL_TYPES = {str: 'string', int: 'number', float: 'number', bool: 'boolean'}
+
+
+def _vibe_type_name(annotation: ast.AST) -> str:
+    """Map a Python annotation onto the JSON-schema type name used in the table."""
+    if isinstance(annotation, ast.Name):
+        return PY_TYPE_NAMES.get(annotation.id, annotation.id)
+    if isinstance(annotation, ast.Attribute):
+        return PY_TYPE_NAMES.get(annotation.attr, annotation.attr)
+    if isinstance(annotation, ast.Constant):
+        if annotation.value is None:
+            return 'null'
+        return PY_LITERAL_TYPES.get(type(annotation.value), 'any')
+    if isinstance(annotation, ast.Subscript):
+        origin = ast.unparse(annotation.value)
+        if origin == 'Literal':
+            return 'enum'
+        if origin == 'Annotated':
+            elements = annotation.slice.elts if isinstance(annotation.slice, ast.Tuple) else [annotation.slice]
+            return _vibe_type_name(elements[0]) if elements else 'any'
+        return PY_TYPE_NAMES.get(origin, origin)
+    if isinstance(annotation, ast.BinOp) and isinstance(annotation.op, ast.BitOr):
+        parts = [_vibe_type_name(annotation.left), _vibe_type_name(annotation.right)]
+        return ' | '.join(dict.fromkeys(part for part in parts if part != 'null'))
+    if isinstance(annotation, ast.Tuple):
+        return 'array'
+    return 'any'
+
+
+def _vibe_default_text(node: ast.AST, constants: dict[str, ast.AST]) -> str:
+    """Render a default value, resolving module-level constants where possible."""
+    if isinstance(node, ast.Constant):
+        if node.value is None:
+            return 'null'
+        if isinstance(node.value, str):
+            return json.dumps(node.value, ensure_ascii=False)
+        if isinstance(node.value, bool):
+            return 'true' if node.value else 'false'
+        return str(node.value)
+    if isinstance(node, ast.Name):
+        resolved = constants.get(node.id)
+        if resolved is not None and resolved is not node:
+            return _vibe_default_text(resolved, constants)
+        return node.id
+    if isinstance(node, ast.List):
+        return json.dumps([ast.literal_eval(item) for item in node.elts], ensure_ascii=False, default=str)
+    return ast.unparse(node)
+
+
+def _vibe_fields(class_def: ast.ClassDef, constants: dict[str, ast.AST]) -> list[ToolParam]:
+    """Convert a Pydantic model class into the shared ToolParam list."""
+    params: list[ToolParam] = []
+    for name, annotation, value in pystatic.class_fields(class_def):
+        description = ''
+        default = '-'
+        required = True
+        if isinstance(value, ast.Call):
+            keywords = {kw.arg: kw.value for kw in value.keywords if kw.arg}
+            if 'description' in keywords:
+                description = pystatic.literal_text(keywords['description'])
+            if 'default' in keywords:
+                required = False
+                default = _vibe_default_text(keywords['default'], constants)
+            elif 'default_factory' in keywords:
+                required = False
+                default = 'default_factory'
+        elif value is not None:
+            required = False
+            default = _vibe_default_text(value, constants)
+        params.append(ToolParam(
+            name=name,
+            param_type=_vibe_type_name(annotation),
+            required=required,
+            default=default,
+            description=description,
+        ))
+    return params
+
+
+def _vibe_class_source(source: str, class_def: ast.ClassDef) -> str:
+    """Return the verbatim source of a model class, for the raw contract block."""
+    segment = ast.get_source_segment(source, class_def)
+    return segment or ''
+
+
+def _vibe_tool_name(class_def: ast.ClassDef) -> str:
+    """Mirror `BaseTool.get_name()`: the class name in snake_case.
+
+    Several classes override `get_name()` to publish a fixed name, so the
+    override wins over the derived one.
+    """
+    for node in class_def.body:
+        if not isinstance(node, ast.FunctionDef) or node.name != 'get_name':
+            continue
+        for statement in node.body:
+            if (
+                isinstance(statement, ast.Return)
+                and isinstance(statement.value, ast.Constant)
+                and isinstance(statement.value.value, str)
+            ):
+                return statement.value.value
+    return re.sub(r'(?<!^)(?=[A-Z])', '_', class_def.name).lower()
+
+
+def _vibe_description(
+    read_blob: Reader,
+    class_def: ast.ClassDef,
+    module_stem: str,
+    paths: set[str],
+) -> tuple[str, str]:
+    """Resolve the model-visible description and the file it came from."""
+    attributes = pystatic.class_attributes(class_def)
+    bases = pystatic.class_bases(class_def)
+
+    prompt_path_node = attributes.get('prompt_path')
+    if prompt_path_node is not None:
+        # The override is a `Path` expression ending in the prompt file name;
+        # the leading components name the builtin prompt directory.
+        literals = [
+            node.value for node in ast.walk(prompt_path_node)
+            if isinstance(node, ast.Constant) and isinstance(node.value, str)
+        ]
+        if literals:
+            filename = literals[0]
+            path = VIBE_PROMPT_DIR + filename
+            text = read_utf8(read_blob, path)
+            if text.strip():
+                return text.strip(), path
+
+    if any('DescriptionOnlyPromptMixin' in base for base in bases):
+        description = pystatic.literal_text(attributes['description']) if 'description' in attributes else ''
+        return description.strip(), ''
+
+    path = VIBE_PROMPT_DIR + module_stem + '.md'
+    if path in paths:
+        text = read_utf8(read_blob, path)
+        if text.strip():
+            return text.strip(), path
+
+    description = pystatic.literal_text(attributes['description']) if 'description' in attributes else ''
+    return description.strip(), ''
+
+
+class _VibeToolIndex:
+    """Static index of the builtin tool modules, their classes and their imports.
+
+    Several tools inherit their argument and result models from a class in
+    another builtin module (`GitBashOutput` extends `BashOutput`), so the
+    models are resolved through the import graph rather than per file.
+    """
+
+    def __init__(self, read_blob: Reader, paths: list[str]):
+        self.sources: dict[str, str] = {}
+        self.classes: dict[str, tuple[str, ast.ClassDef]] = {}
+        self.imports: dict[str, dict[str, str]] = {}
+        for path in sorted(paths):
+            if not path.startswith(VIBE_TOOLS_DIR) or not path.endswith('.py'):
+                continue
+            relative = path[len(VIBE_TOOLS_DIR):]
+            if '/' in relative or relative.startswith('_'):
+                continue
+            source = read_utf8(read_blob, path)
+            if not source:
+                continue
+            self.sources[path] = source
+            for name, class_def in pystatic.class_definitions(source).items():
+                self.classes.setdefault(name, (path, class_def))
+            self.imports[path] = _vibe_imports(source)
+
+    def model_class(self, name: str, prefer: str) -> tuple[str, ast.ClassDef] | None:
+        """Find a model class, preferring the module it was reached through."""
+        source = self.sources.get(prefer)
+        if source:
+            class_def = pystatic.class_definitions(source).get(name)
+            if class_def is not None:
+                return prefer, class_def
+        found = self.classes.get(name)
+        return found if found else None
+
+    def tool_models(self, module_path: str, class_name: str) -> tuple[str, str] | None:
+        """Resolve the (args, result) model names of a tool class through its bases."""
+        seen: set[tuple[str, str]] = set()
+        pending = [(module_path, class_name)]
+        while pending:
+            path, name = pending.pop(0)
+            if (path, name) in seen:
+                continue
+            seen.add((path, name))
+            source = self.sources.get(path)
+            if source is None:
+                continue
+            definitions = pystatic.class_definitions(source)
+            class_def = definitions.get(name)
+            if class_def is None:
+                continue
+            arguments = pystatic.type_arguments(source, name)
+            if len(arguments) >= 2:
+                return arguments[0], arguments[1]
+            for base in class_def.bases:
+                if not isinstance(base, ast.Name):
+                    continue
+                if base.id in definitions:
+                    pending.append((path, base.id))
+                    continue
+                imported = self.imports.get(path, {}).get(base.id)
+                if imported and imported in self.sources:
+                    pending.append((imported, base.id))
+        return None
+
+
+def _vibe_imports(source: str) -> dict[str, str]:
+    """Map an imported name to the builtin module it comes from."""
+    result: dict[str, str] = {}
+    for node in ast.walk(ast.parse(source)):
+        if not isinstance(node, ast.ImportFrom) or not node.module or node.level:
+            continue
+        if not node.module.startswith('vibe.core.tools.builtins.'):
+            continue
+        module_path = node.module.replace('.', '/') + '.py'
+        for alias in node.names:
+            result[alias.asname or alias.name] = module_path
+    return result
+
+
+def _extract_mistral_vibe_tools(read_blob: Reader, paths: list[str]) -> list[ToolSpecIR]:
+    """Extract the builtin Vibe tools from their Python `BaseTool` subclasses."""
+    tracked = set(paths)
+    index = _VibeToolIndex(read_blob, paths)
+    specs: list[ToolSpecIR] = []
+    for path in sorted(index.sources):
+        source = index.sources[path]
+        module_stem = path[len(VIBE_TOOLS_DIR):-3]
+        constants = pystatic.module_assignments(source)
+
+        for class_name, class_def in pystatic.class_definitions(source).items():
+            models = index.tool_models(path, class_name)
+            if models is None:
+                continue
+            args_name, result_name = models
+
+            description, description_path = _vibe_description(
+                read_blob, class_def, module_stem, tracked,
+            )
+
+            args_model = index.model_class(args_name, path)
+            result_model = index.model_class(result_name, path)
+            input_params = (
+                _vibe_fields(args_model[1], pystatic.module_assignments(index.sources[args_model[0]]))
+                if args_model else []
+            )
+            output_params = (
+                _vibe_fields(result_model[1], pystatic.module_assignments(index.sources[result_model[0]]))
+                if result_model else []
+            )
+            raw_input = (
+                _vibe_class_source(index.sources[args_model[0]], args_model[1]) if args_model else ''
+            )
+            raw_output = (
+                _vibe_class_source(index.sources[result_model[0]], result_model[1]) if result_model else ''
+            )
+
+            evidence = [path]
+            if description_path and description_path != path:
+                evidence.append(description_path)
+
+            guidance: list[str] = []
+            if not description:
+                guidance.append('- 工具的模型可见描述由运行时注册表提供，仓库内没有静态文本。')
+            if description_path:
+                guidance.append(
+                    f'- 模型可见描述来自 `{description_path}`，由 `BaseTool.get_full_description()` 读取；'
+                    '未连接该文件的工具回退到类上的 `description` 属性。'
+                )
+            guidance.append('- 工具入参 schema 由 Pydantic 参数模型在运行时生成（`model_json_schema()`）。')
+
+            specs.append(ToolSpecIR(
+                tool=_vibe_tool_name(class_def),
+                harness=VIBE_HARNESS,
+                source_path=path,
+                evidence_paths=[item for item in evidence if item != path],
+                schema_origin='pydantic',
+                output_contract='pydantic-result-model',
+                description_sections=[(class_name, description)] if description else [],
+                input_params=input_params,
+                raw_input_schema=raw_input,
+                raw_input_lang='python',
+                output_summary=[
+                    f'返回值模型：`{result_name}`，字段 '
+                    + (', '.join(f'`{p.name}`' for p in output_params) if output_params else '（无显式字段）')
+                    + '。',
+                ] if output_params else [f'返回值模型：`{result_name}`。'],
+                raw_output_schema=raw_output,
+                raw_output_lang='python',
+                variants_guidance=guidance,
+            ))
+    return specs
+
+
 def extract_tools(source_id: str, read_blob: Reader, paths: list[str]) -> list[dict]:
     """Extract unified per-tool Markdown files for all official harnesses."""
     adapters = {
@@ -1166,6 +1480,7 @@ def extract_tools(source_id: str, read_blob: Reader, paths: list[str]) -> list[d
         'mimo-code': _extract_mimo_tools,
         'minimax-code': lambda rb, ps: _extract_pi_style_tools('minimax-code', rb, ps),
         'step-code': lambda rb, ps: _extract_pi_style_tools('step-code', rb, ps),
+        'mistral-vibe': _extract_mistral_vibe_tools,
     }
     fn = adapters.get(source_id)
     if not fn:

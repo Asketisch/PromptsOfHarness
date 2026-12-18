@@ -1,11 +1,11 @@
 ---
 tool: task-stop
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/task/task-stop/task-stop.md
+source_path: packages/agent-core-v2/src/features/task/tools/task-stop/task-stop.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/task/task-stop/task-stop.md
-  - packages/agent-core-v2/src/agent/tools/task/task-stop/task-stop.ts
-  - packages/agent-core-v2/src/agent/tools/task/task-stop/taskStopTool.ts
+  - packages/agent-core-v2/src/features/task/tools/task-stop/task-stop.md
+  - packages/agent-core-v2/src/features/task/tools/task-stop/task-stop.ts
+  - packages/agent-core-v2/src/features/task/tools/task-stop/taskStopTool.ts
 schema_origin: markdown-and-zod
 output_contract: tool-result-with-metadata
 ---

@@ -1,0 +1,1 @@
+Do the requested work within the user’s stated scope. A request to prepare or review does not authorize publication, deployment, destructive changes or changes to shared systems. Clarify missing authorization before taking those actions.

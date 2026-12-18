@@ -19,7 +19,7 @@ RENDERER_EVIDENCE = {
     'codex-rs/prompts/src/model_instructions.rs':
         'e53d3d2b7196b5520ebfa0d9a010b07c6e5925c1d0ef2619d4b1ad5498e2b78f',
     'codex-rs/prompts/src/model_messages.rs':
-        '28b7dc35621fc87136981f7916c43ba56d1a58eab2025808a5b12f5f099ff120',
+        '6ea6d4f8c074110e34f9cc5bd8a51f72b692276b763a727934a03b90e408a1d6',
     'codex-rs/core/src/context/base_instructions.rs':
         '62a326271c0dc7f413c2ffc8e0d684b08fac6c3d4c6348f968344fcdc72bbf6c',
 }

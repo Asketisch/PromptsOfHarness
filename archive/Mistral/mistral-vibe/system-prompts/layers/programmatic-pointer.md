@@ -1,0 +1,1 @@
+discover additional tools with `search_tool_functions`, and call them using `run_typescript`

@@ -2,7 +2,7 @@
 
 #### `mcp__ccd_sidebar__create_group`
 
-Create a custom sidebar group and return its id. The group starts empty; file sessions into it with move_sessions. Group names are the user's own labels — use the name they asked for, and prefer moving sessions into an existing group (list_groups) over creating a near-duplicate.
+Same as create_section. The sidebar calls these "sections": use that word with the user, and prefer that tool.
 
 ```yaml
 {
@@ -22,7 +22,7 @@ Create a custom sidebar group and return its id. The group starts empty; file se
 
 #### `mcp__ccd_sidebar__create_section`
 
-Create a sidebar section the user can file sessions under (the same record as create_group: a custom group, shown as its own headed section where the sidebar lays sessions out in sections) and return its id. It starts empty; file sessions into it with move_sessions (section_id). Prefer an existing section (list_sections) over a near-duplicate, and use the name the user asked for.
+Create a sidebar section to file sessions under and return its id. It starts empty; file sessions into it with move_sessions. If a section already has that name, its id comes back with existed: true and nothing is created. Use the name the user asked for, and prefer an existing section (list_sections) over a near-duplicate. An older sidebar without sections switches its Group by to show it.
 
 ```yaml
 {
@@ -42,7 +42,7 @@ Create a sidebar section the user can file sessions under (the same record as cr
 
 #### `mcp__ccd_sidebar__delete_group`
 
-Delete a custom sidebar group. Its sessions are not touched — they fall back to Ungrouped. In default mode the app asks the user to approve each call; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks. Only call it when the user asked to remove that group.
+Same as delete_section; the sessions are kept. The sidebar calls these "sections": use that word with the user, and prefer that tool. In default mode the app asks the user to approve each call; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks. Only call it when the user asked to remove that section.
 
 ```yaml
 {
@@ -62,7 +62,7 @@ Delete a custom sidebar group. Its sessions are not touched — they fall back t
 
 #### `mcp__ccd_sidebar__delete_section`
 
-Delete a section you or the user created (kind "manual" in list_sections); its sessions move back to Sessions (Ungrouped) and nothing else is deleted. Built-ins cannot be deleted. Gated exactly as delete_group: only call it when the user asked to remove that section.
+Delete a section you or the user created (kind "manual" in list_sections); its sessions go back among the other sessions and nothing else is deleted. Built-ins cannot be deleted. In default mode the app asks the user to approve each call; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks. Only call it when the user asked to remove that section.
 
 ```yaml
 {
@@ -82,9 +82,9 @@ Delete a section you or the user created (kind "manual" in list_sections); its s
 
 #### `mcp__ccd_sidebar__list_groups`
 
-List the user's custom sidebar groups in the Code tab, in sidebar order.
+List the sections the user or you made in the Code-tab sidebar, in sidebar order. The sidebar calls these "sections": use that word with the user, and prefer list_sections, which also tells which are hidden.
 
-Returns a JSON array of {id, name, session_count, order}. `session_count` counts the local Code sessions filed under the group (a pinned session keeps its group). Use the ids with move_sessions / rename_group / delete_group, or match list_sessions' `group.id`. Fails while no app window has reported groups yet — that is unknown, not empty.
+Returns a JSON array of {id, name, session_count, order}. `session_count` counts the local Code sessions filed there, pinned and archived ones included. Cloud sessions and terminal sessions that the app has not taken over are not counted, so one with 0 can still hold some. The ids match list_sessions' `group.id`. Fails while no app window has reported them yet — that is unknown, not empty.
 
 ```yaml
 {
@@ -96,9 +96,9 @@ Returns a JSON array of {id, name, session_count, order}. `session_count` counts
 
 #### `mcp__ccd_sidebar__list_sections`
 
-List the Code-tab sidebar's sections in order: the built-in sections (ids "pinned", "routines" for scheduled tasks, and "sessions") plus one section per custom group (kind "manual"; its id is the group's id, so list_groups ids work here too).
+List the Code-tab sidebar's sections in order: the built-in ones (ids "pinned", "routines" for scheduled tasks, and "sessions", the list of all other sessions, headed Recents or by its grouping) plus each section the user or you made (kind "manual"; list_groups gives the same ids).
 
-Returns a JSON array of {id, kind, name, order, session_count, group_by, sort_by, ascending, collapsed, shown}. Built-ins have an empty name (the app labels them). shown is false for a section the user has switched off: the sidebar does not draw it, so don't point the user at it. Fails while no app window is open.
+Returns a JSON array of {id, kind, name, order, collapsed, shown} with the view in set_view's words (sort_by "user_order": the user dragged the rows into place) and, for manual sections only, session_count. Built-ins have an empty name (the app labels them). shown is false for a section that is switched off or that this sidebar lacks, so don't point the user at it; only the user can file into, rename, delete or show a hidden manual section. An empty section can also be out of sight while show_empty_groups is false. Fails while no app window is open.
 
 ```yaml
 {
@@ -110,14 +110,14 @@ Returns a JSON array of {id, kind, name, order, session_count, group_by, sort_by
 
 #### `mcp__ccd_sidebar__mark_completed`
 
-Acknowledge a session's "needs input" or "failed" sidebar dot so it reads as completed ("self" for this session), the same as the row menu's "Mark as completed". The dot comes back on its own if the session later needs attention again. Does not archive or stop anything.
+Acknowledge a session's "needs input" or "failed" sidebar dot so it reads as completed ("self" for this session), the same as the row menu's "Mark as completed". The dot comes back if the session needs attention again. Refused, as in the menu, while the session works or a prompt waits for the user, so "self" rarely applies. Also clears an unread dot; does not archive or stop anything.
 
 ```yaml
 {
   "type": "object",
   "properties": {
     "session_id": {
-      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode.",
+      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode; do it only when the user asked.",
       "type": "string"
     }
   },
@@ -130,7 +130,7 @@ Acknowledge a session's "needs input" or "failed" sidebar dot so it reads as com
 
 #### `mcp__ccd_sidebar__move_sessions`
 
-File one or more sessions under a custom sidebar group, or pass group_id null to move them back to Ungrouped. Accepts up to 100 session ids from list_sessions ("self" for this session). Moving any session but this one asks the user first in default mode. Moving a pinned session into a group unpins it so the move is visible; moving to Ungrouped keeps a pin. If the sidebar is not grouped in a way that shows custom groups, it switches to one that does. section_id may be passed instead of group_id: a section from list_sections that you or the user created (its id is its group's), or "sessions" for Ungrouped.
+File sessions under a sidebar section that you or the user made (section_id from list_sections; group_id takes the same ids), or take them out of theirs (section_id "sessions", or group_id null). Accepts up to 100 session ids from list_sessions ("self" for this session). Moving any session but this one asks the user first in default mode; do it only when the user asked. Filing a pinned session unpins it so the move is visible; taking it out keeps the pin. Rows nested under a moved session go along; the user can file a nested row on its own from its menu, this tool can't. Archived sessions, scheduled task runs that nobody wrote in and a nested session named without its parent stay where they are: the rest move, and the result says which stayed. An older sidebar without sections switches its Group by to show the move.
 
 ```yaml
 {
@@ -144,10 +144,10 @@ File one or more sessions under a custom sidebar group, or pass group_id null to
       "description": "Session ids from list_sessions ("self" for this session)."
     },
     "group_id": {
-      "description": "Destination group id from list_groups, or null for Ungrouped. Optional when section_id is given."
+      "description": "Destination id, or null to take the sessions out of their sections. Optional when section_id is given."
     },
     "section_id": {
-      "description": "Destination section id from list_sections (a "manual" section), or "sessions" for Ungrouped. Use instead of group_id.",
+      "description": "Destination section id from list_sections (a "manual" section), or "sessions" to take them out of their sections. Use instead of group_id.",
       "type": "string"
     }
   },
@@ -160,7 +160,7 @@ File one or more sessions under a custom sidebar group, or pass group_id null to
 
 #### `mcp__ccd_sidebar__rename_group`
 
-Rename a custom sidebar group. In default mode the app asks the user to approve each rename; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks.
+Same as rename_section. The sidebar calls these "sections": use that word with the user, and prefer that tool. In default mode the app asks the user to approve each call; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks. Only call it when the user asked to rename that section.
 
 ```yaml
 {
@@ -185,7 +185,7 @@ Rename a custom sidebar group. In default mode the app asks the user to approve 
 
 #### `mcp__ccd_sidebar__rename_section`
 
-Rename a section you or the user created (kind "manual" in list_sections); the built-in sections cannot be renamed. Asks the user exactly as rename_group does.
+Rename a section you or the user created (kind "manual" in list_sections); the built-in ones cannot be renamed. In default mode the app asks the user to approve each call; in auto mode the permission classifier decides, and in bypass permissions mode nothing asks. Only call it when the user asked to rename that section.
 
 ```yaml
 {
@@ -210,14 +210,14 @@ Rename a section you or the user created (kind "manual" in list_sections); the b
 
 #### `mcp__ccd_sidebar__set_pinned`
 
-Pin or unpin a session in the Code-tab sidebar ("self" for this session). A pinned session is shown under Pinned above every group and is kept out of automatic archiving.
+Pin or unpin a session in the Code-tab sidebar ("self" for this session). A pinned session is listed with the pins, along with the sessions nested under it, and is kept out of automatic archiving. A scheduled task's run that nobody wrote in, or a side chat that has no sidebar row, can't be pinned.
 
 ```yaml
 {
   "type": "object",
   "properties": {
     "session_id": {
-      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode.",
+      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode; do it only when the user asked.",
       "type": "string"
     },
     "pinned": {
@@ -234,14 +234,14 @@ Pin or unpin a session in the Code-tab sidebar ("self" for this session). A pinn
 
 #### `mcp__ccd_sidebar__set_unread`
 
-Mark a session unread (blue dot) or read in the sidebar ("self" for this session). Marking read also clears a dot the user set by hand.
+Mark a session unread (blue dot) or read in the sidebar ("self" for this session). Marking read also clears a dot the user set by hand. While a session works, its dot shows only once the turn ends.
 
 ```yaml
 {
   "type": "object",
   "properties": {
     "session_id": {
-      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode.",
+      "description": "A sessionId from list_sessions, or the literal string "self" for this session. Changing another session asks the user first in default mode; do it only when the user asked.",
       "type": "string"
     },
     "unread": {
@@ -258,14 +258,14 @@ Mark a session unread (blue dot) or read in the sidebar ("self" for this session
 
 #### `mcp__ccd_sidebar__set_view`
 
-Change how the Code-tab sidebar lists sessions — the same settings as its filter menu. Pass only the fields to change:
-- group_by: "date" | "project" | "state" | "custom" | "none" ("project" groups by folder, or by environment where the sidebar lays sessions out in sections; "custom" is refused in that layout, whose groups are always their own sections; "state" needs the status filter at "active" and sets it)
-- status: "active" | "archived" | "all" (only "active" where the sidebar lays sessions out in sections: archived sessions are on the Sessions page there, and another value is refused)
-- sort_by: "recency" | "alpha" | "created" (recency = last activity, alpha = name, created = date created)
-- last_activity: 0 | 1 | 3 | 7 | 30 days (0 = all; only applied while group_by is "state"; refused in the sections layout, which shows every age)
-- section_id: optional, from list_sections. Absent or "sessions" changes the whole list as above. A section you or the user created ("manual") and the built-in section with id "routines" take their own group_by ("date" | "state" | "none"; "project" is refused there, it groups the whole column) and sort_by, and in the sections layout list their rows that way. The built-in section with id "pinned" saves group_by and sort_by but does not apply them to its list. status / last_activity are refused with any section_id but "sessions". The result carries section_shown: false when the user has that section switched off.
+Change how the Code-tab sidebar lists sessions: its Group and sort menu. Pass only the fields to change:
+- group_by: "date" | "state" (Status) | "project" (Folder) | "environment" | "none". It arranges the sessions outside the user's sections, which keep their own place.
+- sort_by: "recency" (Last updated) | "created" | "alpha" (Name); ascending: true for oldest first or A to Z (send sort_by with it: the direction applies to whichever sort is set). A section in "user_order" keeps that order.
+- show_metadata, show_empty_groups, show_side_chats: boxes of the Show menu. Only the user shows or hides Scheduled or a section.
+- section_id: optional, from list_sections. A "manual" section, and "routines", take their own group_by ("date" | "state" | "none"), sort_by and ascending; a manual one show_metadata too. The result carries section_shown: false when that section is switched off.
 
-Returns the settings as they stand afterwards.
+The sidebar lists active sessions only; archived ones are on the Sessions page. group_by "custom", status and last_activity (days, 0 = all, with group_by "state") belong to an older sidebar without sections, which in turn refuses "environment", ascending and the Show boxes.  
+Returns the settings as they stand afterwards; not_applied names what this window does not offer.
 
 ```yaml
 {
@@ -275,10 +275,11 @@ Returns the settings as they stand afterwards.
       "type": "string",
       "enum": [
         "date",
-        "project",
         "state",
-        "custom",
-        "none"
+        "project",
+        "environment",
+        "none",
+        "custom"
       ]
     },
     "status": {
@@ -299,6 +300,18 @@ Returns the settings as they stand afterwards.
     },
     "last_activity": {
       "type": "number"
+    },
+    "ascending": {
+      "type": "boolean"
+    },
+    "show_metadata": {
+      "type": "boolean"
+    },
+    "show_empty_groups": {
+      "type": "boolean"
+    },
+    "show_side_chats": {
+      "type": "boolean"
     },
     "section_id": {
       "description": "Optional section id from list_sections.",

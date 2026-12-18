@@ -1,0 +1,172 @@
+[
+  {
+    "id": "mistral-vibe",
+    "vendor": "Mistral",
+    "repo": "https://github.com/mistralai/mistral-vibe",
+    "local": "mistral-vibe",
+    "kind": "official",
+    "license": "Apache-2.0",
+    "candidate_roots": [
+      "vibe/core/prompts",
+      "vibe/core/tools",
+      "vibe/core/agents",
+      "vibe/core/skills",
+      "vibe/plugins",
+      "harness/core/src/core/prompt",
+      "harness/core/src/core/tools"
+    ],
+    "notes": [
+      "Vibe ships two prompt stacks: the Python product layer under `vibe/` and the Rust Unified Harness core under `harness/core/`. The Rust core owns the generic prompt guidance, the agent-message templates and the programmatic-tool-calling instructions; the Python layer owns the product prompt variants, the surface block and the project/AGENTS.md sections.",
+      "The product prompt variants (`cli.md` and its dated successors) are mutually exclusive: a session uses exactly one, selected by `system_prompt_id`. They are archived side by side instead of being merged.",
+      "Builtin tool descriptions live in sibling `prompts/<tool>.md` files next to the tool class; `BaseTool.get_full_description()` prefers that file over the class-level `description` attribute.",
+      "`.vibe/skills/` and `.agents/skills/` hold the skills used while developing Vibe itself; the plugin skills under `vibe/plugins/` ship with the product. Both are archived under distinct prefixes so the two origins stay distinguishable.",
+      "The `mistralai-vibe-harness` PyPI dependency owns the default prompt text in released builds; this archive records the in-repository prompt sources and the Rust core defaults, not the published wheel."
+    ],
+    "rules": [
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "vibe/core/prompts/cli.md",
+          "vibe/core/prompts/cli_2026-07_v2.md",
+          "vibe/core/prompts/cli_2026-08_v3.md",
+          "vibe/core/prompts/cli_ml4_2026-10_v2.md",
+          "vibe/core/prompts/explore.md",
+          "vibe/core/prompts/minimal.md",
+          "vibe/core/prompts/tests.md"
+        ],
+        "required": true,
+        "description": "产品系统提示词变体：一次会话只启用其中之一，按 `system_prompt_id` 选择。",
+        "classification": "source-template"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "vibe/core/prompts/agents_doc.md",
+          "vibe/core/prompts/project_context.md",
+          "vibe/core/prompts/dangerous_directory.md",
+          "vibe/core/prompts/session_title.md",
+          "vibe/core/prompts/turn_summary.md",
+          "vibe/core/prompts/vision_describe.md",
+          "vibe/core/prompts/worktree_name.md"
+        ],
+        "required": true,
+        "description": "按需注入的辅助提示词层：AGENTS.md 文档、项目上下文、会话标题、回合摘要等。",
+        "classification": "source-template"
+      },
+      {
+        "category": "prompt-assembly",
+        "patterns": [
+          "vibe/core/prompts/__init__.py",
+          "vibe/core/system_prompt.py",
+          "vibe/app_server/_surface_instructions.py",
+          "vibe/app_server/_runtime.py"
+        ],
+        "required": true,
+        "description": "提示词装载、客户端 surface 区块与项目上下文/AGENTS.md 段的组装顺序。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "system-prompts",
+        "patterns": [
+          "harness/core/src/core/prompt/default_prompts.json",
+          "harness/core/src/core/prompt/guidance.rs",
+          "harness/core/src/core/prompt/system.rs",
+          "harness/core/src/core/prompt/settings.rs",
+          "harness/core/src/core/prompt/instruction_snapshots.rs",
+          "harness/core/src/core/prompt/context_snapshot.rs",
+          "harness/core/src/core/prompt/mod.rs",
+          "harness/core/src/core/features/skills/prompt.rs",
+          "harness/core/src/core/features/subagents/prompts.rs"
+        ],
+        "required": true,
+        "description": "Rust 统一 Harness 内核的提示词默认值、通用引导文本、系统消息分段，以及技能目录与子代理目录的模型可见模板。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "snapshots",
+        "patterns": [
+          "harness/core/src/core/prompt/snapshots/*.snap"
+        ],
+        "required": true,
+        "description": "内核对内置工具段落、系统消息分段与初始 LLM 请求的官方快照。",
+        "classification": "test-fixture"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "vibe/core/tools/base.py",
+          "vibe/core/tools/models.py",
+          "vibe/core/tools/manager.py",
+          "vibe/core/tools/arity.py",
+          "vibe/core/tools/permissions.py",
+          "vibe/core/tools/utils.py",
+          "vibe/core/tools/builtins/*.py",
+          "vibe/core/tools/builtins/prompts/*.md"
+        ],
+        "required": true,
+        "description": "内置工具类、参数/结果模型、权限模型，以及工具的模型可见 description（`prompts/<tool>.md`）。",
+        "classification": "tool-definition"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "vibe/plugins/builtins/vibe/skills/**",
+          "vibe/plugins/cli/vibe-cli/skills/**",
+          "vibe/plugins/cli/herdr/skills/**",
+          ".vibe/skills/**",
+          ".agents/skills/**"
+        ],
+        "required": true,
+        "description": "随产品分发的插件技能，以及仓库自身开发用的 `.vibe`/`.agents` 技能。",
+        "classification": "skill-content"
+      },
+      {
+        "category": "skills",
+        "patterns": [
+          "vibe/core/skills/manager.py",
+          "vibe/core/skills/parser.py",
+          "vibe/core/skills/models.py",
+          "vibe/core/skills/registry/*.py"
+        ],
+        "required": true,
+        "description": "技能发现、SKILL.md 前置元数据解析与注册表服务。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "agent-workflows",
+        "patterns": [
+          "vibe/core/agents/models.py",
+          "vibe/core/agents/registry.py",
+          "vibe/core/agents/_migration.py",
+          "vibe/core/tools/builtins/task.py"
+        ],
+        "required": true,
+        "description": "内置 agent profile、审批策略与 task 工具对子代理的声明。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "tool-definitions",
+        "patterns": [
+          "vibe/core/tools/mcp/*.py",
+          "vibe/core/tools/mcp_settings.py",
+          "vibe/core/tools/remote.py",
+          "vibe/core/config/models.py",
+          "harness/runtimes/python/python/mistralai_vibe_local_harness/vibe/_mcp_naming.py"
+        ],
+        "required": true,
+        "description": "MCP 服务器注册、鉴权、工具暴露与延迟加载协议。",
+        "classification": "runtime-source"
+      },
+      {
+        "category": "licenses",
+        "patterns": [
+          "LICENSE",
+          "NOTICE"
+        ],
+        "required": true,
+        "description": "上游许可与第三方声明。",
+        "classification": "legal"
+      }
+    ]
+  }
+]

@@ -88,7 +88,7 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
 | --- | --- | --- | --- | --- |
 | `prompt` | `string` | Yes | `-` | The prompt to run. Give a new sub-session all the context |
 | `completion` | `string` | No | `-` | 'first-turn' (default) waits for this prompt's turn and |
-| `model` | `string` | No | `-` | Optional model service id for the sub-session. Omit to use the |
+| `model` | `string` | No | `-` | Optional model service id. Omit to use the target workspace sub-session policy; |
 | `name` | `string` | No | `-` | Optional display name for the sub-session in the session list. |
 | `isolation` | `string` | No | `-` | New local session only. Create a separate Git checkout from the parent HEAD without uncommitted edits. Omit workspace, daemon and sessionId. Not a filesystem sandbox. |
 | `baseSessionId` | `string` | No | `-` | Stack on another session in this workspace: create the worktree at that session's committed HEAD and record its branch as the base, so the change overview shows only this session's own work. Requires isolation: "worktree". Mutually exclusive with baseRef. The session must be in this workspace with a live Git checkout; it is never resumed or modified. |
@@ -122,8 +122,10 @@ Run a prompt in a separate sub-session. Omit `sessionId` to create ' +
           model: {
             type: 'string',
             description:
-              'Optional model service id for the sub-session. Omit to use the ' +
-              'default model. Must be a non-empty string of at most ' +
+              'Optional model service id. Omit to use the target workspace sub-session policy; ' +
+              'when no policy overrides it, local same-workspace launches inherit the current ' +
+              'model and reasoning effort (including worktrees), while other workspaces or ' +
+              'daemons use destination defaults. Must be a non-empty string of at most ' +
               `${MAX_CRON_TASK_ROUTING_ID_LENGTH} characters without control ` +
               'characters; the daemon rejects the call otherwise.',
           },

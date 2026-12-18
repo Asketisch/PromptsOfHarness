@@ -1,11 +1,11 @@
 ---
 tool: task-list
 harness: kimi-code
-source_path: packages/agent-core-v2/src/agent/tools/task/task-list/task-list.md
+source_path: packages/agent-core-v2/src/features/task/tools/task-list/task-list.md
 evidence_paths:
-  - packages/agent-core-v2/src/agent/tools/task/task-list/task-list.md
-  - packages/agent-core-v2/src/agent/tools/task/task-list/task-list.ts
-  - packages/agent-core-v2/src/agent/tools/task/task-list/taskListTool.ts
+  - packages/agent-core-v2/src/features/task/tools/task-list/task-list.md
+  - packages/agent-core-v2/src/features/task/tools/task-list/task-list.ts
+  - packages/agent-core-v2/src/features/task/tools/task-list/taskListTool.ts
 schema_origin: markdown-and-zod
 output_contract: tool-result-with-metadata
 ---

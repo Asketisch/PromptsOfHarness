@@ -3,7 +3,7 @@ harness: claude
 vendor: Anthropic
 kind: third-party
 source_repo: "https://github.com/asgeirtj/system_prompts_leaks"
-commit: 77abb3399f95b1c4750784609bfb088cea909436
+commit: b57717ff367f0f988335ababa7c1078e0f6e5402
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Anthropic / claude` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`77abb3399f95`)
+- **Source Kind**: `third-party` · `https://github.com/asgeirtj/system_prompts_leaks` (`b57717ff367f`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot archive; see `system-prompts/` and upstream repository sources.
 
@@ -36,10 +36,10 @@ flowchart TD
 
 | Order | Slot | Delivery Channel | Loading Strategy | Directory | Notes |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (148) | Core instructions & persona/environment layers |
+| 1 | `system_prompt` | `system` | eager (session start / prefix cached) | `system-prompts/` (176) | Core instructions & persona/environment layers |
 | 2 | `subagents` | `system-or-task-tool` | metadata eager; child prompt lazy on spawn | `subagents/` (0) | per-harness built-in subagents |
 | 3 | `mcp_instructions` | `system-section-or-tool` | dynamic per connected MCP server | `mcp/` (0) | dynamic if configured |
-| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (72) | bundled skills catalog + lazy load |
+| 4 | `skills_catalog` | `system-or-reminder` | name+description catalog eager; SKILL.md lazy on trigger | `skills/` (86) | bundled skills catalog + lazy load |
 | 5 | `tools` | `tools` | per-harness | `tools/` (8) | Function definitions & parameter schemas |
 
 ## 2. Mechanism Breakdown
