@@ -34,6 +34,7 @@ Official `@anthropic-ai/claude-code` schema `ArtifactInput` / `ArtifactOutput`.
 | `file_paths` | `[string, ...string[]]` | No | `-` | upload_asset: several local image, video, PDF, font, stylesheet or script files in place of `file_path`, up to 25 in one call, all into the artifact that `url` names; one approval covers the call, and the result lists each file's id and url, or why it was not uploaded. A CSV, Markdown, JSON or plain-text file, a symbolic or hard link, and a file outside the working directory each go in a call of their own with `file_path`. @minItems 1 @maxItems 25 |
 | `asset_id` | `string` | No | `-` | read_asset and delete_asset: the asset's id (32 hex characters), from a list_assets or upload_asset result. |
 | `after` | `string` | No | `-` | list_assets only: the `next` value from a previous list_assets result, to continue that listing. |
+| `origin` | `"person"` | No | `-` | upload_asset only: set to "person" when the file, or every file in `file_paths`, is one the person attached or shared, even if you cut, converted or re-encoded it. Leave it out otherwise. |
 | `capabilities` | `{ [k: string]: unknown; }` | No | `-` | Runtime capabilities this page declares, as {name: config}. The control plane is the authority on valid names and config shapes. An empty object clears any previously stored declaration; omit the field on a redeploy to carry the stored declaration forward unchanged. Before declaring any capability, load the `artifact-capabilities` skill for the current contract and per-capability guidance. |
 | `contract` | `"latest" | string` | No | `-` | The artifact's runtime version. Omit to keep its current version (the default); 'latest' to upgrade; a specific version to pin or roll back. Changing it changes how the published page behaves — pass only when the author explicitly intends the change, never as a side effect of editing. |
 
@@ -134,6 +135,10 @@ export interface ArtifactInput {
    * list_assets only: the `next` value from a previous list_assets result, to continue that listing.
    */
   after?: string;
+  /**
+   * upload_asset only: set to "person" when the file, or every file in `file_paths`, is one the person attached or shared, even if you cut, converted or re-encoded it. Leave it out otherwise.
+   */
+  origin?: "person";
   /**
    * Runtime capabilities this page declares, as {name: config}. The control plane is the authority on valid names and config shapes. An empty object clears any previously stored declaration; omit the field on a redeploy to carry the stored declaration forward unchanged. Before declaring any capability, load the `artifact-capabilities` skill for the current contract and per-capability guidance.
    */

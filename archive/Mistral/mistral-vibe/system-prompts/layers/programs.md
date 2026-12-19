@@ -10,7 +10,7 @@ The `run_typescript` tool executes TypeScript code in a sandbox environment. Thi
 ### Sandbox capabilities and durability model
 
 - The sandbox is a replayable TypeScript workflow environment, not a general-purpose Node.js runtime. Use it for orchestration, tool-call wiring, and local data transformation.
-- It supports standard JavaScript/TypeScript computation such as async/await, Promises, JSON, Array/Object/Map/Set operations, RegExp, and console output for debugging.
+- It supports standard JavaScript/TypeScript computation such as async/await, Promises, JSON, Array/Object/Map/Set operations, RegExp, UTF-8 `TextEncoder`/`TextDecoder`, base64 `atob()`/`btoa()`, and console output for debugging.
 - It does not provide ambient filesystem access, Node.js packages, browser APIs, DOM APIs, or direct network I/O. Reach external systems only through the provided `tools.<group>.<function>` functions.
 - Execution may pause while tool calls are pending and later replay from the beginning. Local code can therefore run more than once; keep it to pure orchestration, pure data transforms, and tool-call wiring.
 - Time, randomness, and promise-selection APIs are recorded automatically and replay deterministically. This includes `Date()`, `new Date()`, `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()`, `crypto.getRandomValues()`, `Promise.race()`, and `Promise.any()`.
@@ -33,7 +33,7 @@ The `run_typescript` tool executes TypeScript code in a sandbox environment. Thi
 - Use `try/catch` or `.catch(...)` and branch on `error.code` to recover or keep partial results; otherwise let errors propagate to the tool result.
 - AVOID using console.log or console.error to read the output of functions. Rely on the main function's returned value instead. Only use console for debugging.
 - For independent calls, prefer `Promise.allSettled(...)`. Use `Promise.all(...)` only when all must succeed; avoid sequential awaits when calls can run concurrently.
-- You MUST NOT use `fetch()`, `setInterval()`, `atob()`, `btoa()`, `DOMParser`, `Buffer`, `require()`, `import()`, or `export` — they do not exist. Tool functions are already available under the `tools` namespace.
+- You MUST NOT use `fetch()`, `setInterval()`, `DOMParser`, `Buffer`, `require()`, `import()`, or `export` — they do not exist. Tool functions are already available under the `tools` namespace.
 - When a string contains double quotes, you MUST use single quotes for the outer string.
   WRONG: `await tools.web_search.web_search({ query: ""Sample Topic" TV date" });`
   CORRECT: `await tools.web_search.web_search({ query: '"Sample Topic" TV date' });`
@@ -75,7 +75,7 @@ The `run_typescript` tool executes TypeScript code in a sandbox environment. Thi
 ### Sandbox capabilities and durability model
 
 - The sandbox is a replayable TypeScript workflow environment, not a general-purpose Node.js runtime. Use it for orchestration, tool-call wiring, and local data transformation.
-- It supports standard JavaScript/TypeScript computation such as async/await, Promises, JSON, Array/Object/Map/Set operations, RegExp, and console output for debugging.
+- It supports standard JavaScript/TypeScript computation such as async/await, Promises, JSON, Array/Object/Map/Set operations, RegExp, UTF-8 `TextEncoder`/`TextDecoder`, base64 `atob()`/`btoa()`, and console output for debugging.
 - It does not provide ambient filesystem access, Node.js packages, browser APIs, DOM APIs, or direct network I/O. Reach external systems only through the provided `tools.<group>.<function>` functions.
 - Execution may pause while tool calls are pending and later replay from the beginning. Local code can therefore run more than once; keep it to pure orchestration, pure data transforms, and tool-call wiring.
 - Time, randomness, and promise-selection APIs are recorded automatically and replay deterministically. This includes `Date()`, `new Date()`, `Date.now()`, `performance.now()`, `Math.random()`, `crypto.randomUUID()`, `crypto.getRandomValues()`, `Promise.race()`, and `Promise.any()`.
@@ -98,7 +98,7 @@ The `run_typescript` tool executes TypeScript code in a sandbox environment. Thi
 - Use `try/catch` or `.catch(...)` and branch on `error.code` to recover or keep partial results; otherwise let errors propagate to the tool result.
 - AVOID using console.log or console.error to read the output of functions. Rely on the main function's returned value instead. Only use console for debugging.
 - For independent calls, prefer `Promise.allSettled(...)`. Use `Promise.all(...)` only when all must succeed; avoid sequential awaits when calls can run concurrently.
-- You MUST NOT use `fetch()`, `setInterval()`, `atob()`, `btoa()`, `DOMParser`, `Buffer`, `require()`, `import()`, or `export` — they do not exist. Tool functions are already available under the `tools` namespace.
+- You MUST NOT use `fetch()`, `setInterval()`, `DOMParser`, `Buffer`, `require()`, `import()`, or `export` — they do not exist. Tool functions are already available under the `tools` namespace.
 - When a string contains double quotes, you MUST use single quotes for the outer string.
   WRONG: `await tools.web_search.web_search({ query: ""Sample Topic" TV date" });`
   CORRECT: `await tools.web_search.web_search({ query: '"Sample Topic" TV date' });`

@@ -34,7 +34,9 @@ Dynamically built via `[
 | `run_id` | `string` | No | `-` | The workflow run id (ci-log, rerun). |
 | `job_ids` | `array` | No | `-` | Failed Actions job ids from `ci_failed.jobId` (ci-log --job-ids) to fetch directly without listing every job of the run. |
 | `lines` | `integer` | No | `-` | ci-log / round-begin --lines. |
-| `plan` | `string` | No | `-` | Path of the reply plan (reply, round-finish). |
+| `no_brief` | `boolean` | No | `-` | round-begin --no-brief: disable automatic generation of .qwen/tmp/autofix-pr-<pr>-brief.md. |
+| `plan` | `string` | No | `-` | Path of the reply plan (reply, round-finish). Omit when passing inline `plan_data`. |
+| `plan_data` | `object` | No | `-` | Inline reply plan JSON object (reply, round-finish); atomically written to .qwen/tmp/autofix-pr-<pr>-plan.json when `plan` is omitted. |
 | `no_post` | `boolean` | No | `-` | reply / round-finish --no-post. |
 | `no_resolve` | `boolean` | No | `-` | reply / round-finish / schedule --no-resolve. |
 | `discard` | `boolean` | No | `-` | sync / round-begin / round-finish (with skip_push) --discard. |
@@ -118,9 +120,20 @@ Dynamically built via `[
             type: 'integer',
             description: 'ci-log / round-begin --lines.',
           },
+          no_brief: {
+            type: 'boolean',
+            description:
+              'round-begin --no-brief: disable automatic generation of .qwen/tmp/autofix-pr-<pr>-brief.md.',
+          },
           plan: {
             type: 'string',
-            description: 'Path of the reply plan (reply, round-finish).',
+            description:
+              'Path of the reply plan (reply, round-finish). Omit when passing inline `plan_data`.',
+          },
+          plan_data: {
+            type: 'object',
+            description:
+              'Inline reply plan JSON object (reply, round-finish); atomically written to .qwen/tmp/autofix-pr-<pr>-plan.json when `plan` is omitted.',
           },
           no_post: {
             type: 'boolean',

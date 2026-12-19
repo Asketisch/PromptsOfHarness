@@ -3,7 +3,7 @@ harness: claude-code
 vendor: Anthropic
 kind: third-party
 source_repo: "https://github.com/anthropics/claude-code"
-commit: npm-2.1.352-340c3de33557
+commit: npm-2.1.353-e7330524da31
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Anthropic / claude-code` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `third-party` · `https://github.com/anthropics/claude-code` (`npm-2.1.352-340c3de33557`)
+- **Source Kind**: `third-party` · `https://github.com/anthropics/claude-code` (`npm-2.1.353-e7330524da31`)
 - **Merged Additional Sources**: `https://github.com/asgeirtj/system_prompts_leaks` (`b57717ff367f`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: Third-party snapshot: single long `system` prompt embeds `## Agents`, `## MCP Server Instructions`, `## Skills`, auto-mode note, date, then `# Tools` XML/JSONSchema definitions.

@@ -145,7 +145,7 @@ export interface TaskUpdateInput {
 ## 3. Output / Return Contract（出参 / 返回语义）
 
 - Typed contract `TaskUpdateOutput` defined in official `@anthropic-ai/claude-code` `sdk-tools.d.ts`.
-- Output fields: `success` (`boolean`), `taskId` (`string`), `updatedFields` (`string[]`), `error` (`string`), `statusChange` (`{ from: string; to: string; }`)
+- Output fields: `success` (`boolean`), `taskId` (`string`), `updatedFields` (`string[]`), `error` (`string`), `statusChange` (`{ from: string; to: string; }`), `openBlockers` (`string[]`)
 - Snapshot captured at system prompt layer; runtime `tool_result` return formatting is handled by the harness.
 
 <details>
@@ -161,6 +161,10 @@ export interface TaskUpdateOutput {
     from: string;
     to: string;
   };
+  /**
+   * With agent teams on, the IDs of unfinished tasks that block the task this call assigned or started
+   */
+  openBlockers?: string[];
 }
 ```
 

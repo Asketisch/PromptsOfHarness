@@ -14,8 +14,6 @@ ${AGENT_DESCRIPTION_FIRST_LINE}
 
 The Agent tool launches specialized agents (subprocesses) that autonomously handle complex tasks. Each agent type has specific capabilities and tools available to it.
 
-Available agent types and the tools they have access to:
-
 ## 2. Input Schema（入参）
 
 *(No parameters or schema dynamically composed at runtime.)*

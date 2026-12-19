@@ -2,7 +2,7 @@
 
 ## Agents
 
-You can start child agents and orchestrate their work with the functions in `tools.agents`, called through `run_typescript`. Delegate to a child when the work:
+You can start child agents and orchestrate their work with the functions in `tools.agents`, called through `run_typescript`. These functions reach only the agents of this Session Tree, under '/root'. Delegate to a child when the work:
 - splits into parts that can run in parallel: one child per part;
 - is a search through many files, pages or results where you need only the answer, not the steps;
 - needs an independent review or verification: a child that tries to prove a result wrong, yours included;
@@ -11,7 +11,7 @@ A child is cheap: when in doubt, delegate. Before your first call to a `tools.ag
 
 ## guidance
 
-At spawn, the child immediately receives your `message` as its first message: no need to call send_message again, unless you need to follow-up. You can make a child inherit some or all of your context, when relevant. Spawn does not wait for the answer: use wait for that. Each child's result arrives later as a message for you.
+At spawn, the child immediately receives your `message` as its first message: no need to call send_message again, unless you need to follow-up. You can make a child inherit some or all of your context, when relevant. Spawn does not wait for the answer: use wait for that. wait does not hear MCP or other external tasks. Each child's result arrives later as a message for you.
 
 ## wait_guidance
 
@@ -93,7 +93,7 @@ Create an independent child and send its first message. This does not block or w
 
 ## send_message
 
-Send a message to another agent by agent_path: absolute, such as /root/researcher, or relative to you, such as researcher for a direct child. A message to an agent whose Turn has ended starts a new Turn only when you may wake it: by default, only when you are its parent. Otherwise the result is `queued`: the agent reads the message only in its next Turn, so do not wait for its reply.
+Send a message to another agent of this Session Tree by agent_path: absolute, such as /root/researcher, or relative to you, such as researcher for a direct child. A message to an agent whose Turn has ended starts a new Turn only when you may wake it: by default, only when you are its parent. Otherwise the result is `queued`: the agent reads the message only in its next Turn, so do not wait for its reply.
 
 ## interrupt
 

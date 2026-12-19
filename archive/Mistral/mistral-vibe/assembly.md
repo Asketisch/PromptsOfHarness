@@ -3,7 +3,7 @@ harness: mistral-vibe
 vendor: Mistral
 kind: official
 source_repo: "https://github.com/mistralai/mistral-vibe"
-commit: c4b1c91aad74874eee7e2d8f19b75ad73b7d9f60
+commit: c3b1461b22133d2b6154b2ad0c54ca74c6c6320b
 message_role: system
 injection_order:
   - system_prompt
@@ -15,7 +15,7 @@ injection_order:
 
 # `Mistral / mistral-vibe` Prompt & Tool Assembly Protocol
 
-- **Source Kind**: `official` · `https://github.com/mistralai/mistral-vibe` (`c4b1c91aad74`)
+- **Source Kind**: `official` · `https://github.com/mistralai/mistral-vibe` (`c3b1461b2213`)
 - **Primary Instruction Role**: `system`
 - **Prefix / Cache Boundary**: `vibe/app_server/_runtime.py` builds one `system` message: product prompt variant -> client-surface block -> Rust core guidance/sections -> project context -> AGENTS.md docs; tool schemas travel beside it.
 
